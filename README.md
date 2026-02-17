@@ -1,16 +1,114 @@
-# React + Vite
+# Rachel Kenyani Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal portfolio website built with React and Vite to showcase experience, selected projects, and contact channels.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19
+- Vite 7
+- Sass
+- Bootstrap + React Bootstrap
+- Framer Motion
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Single-page portfolio with smooth section navigation
+- Animated hero, experience timeline, projects grid, and contact section
+- Project filtering and sorting
+- Project action buttons: `View Research Doc` and `View on Behance`
+- Resume preview via PDF link
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+- Node.js 18+ (recommended LTS)
+- npm or yarn
+
+### Install
+
+```bash
+npm install
+```
+
+or
+
+```bash
+yarn
+```
+
+### Run in Development
+
+```bash
+npm run dev
+```
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+```text
+src/
+  components/
+    Hero/
+    TopNav/
+    Experience/
+      data/experience.js
+    Projects/
+      data/projects.js
+      ui/ProjectCard.jsx
+    Contact/
+  assets/
+  App.jsx
+  main.jsx
+```
+
+## Content Updates
+
+Common places to edit content:
+
+- Projects data: `src/components/Projects/data/projects.js`
+- Experience entries: `src/components/Experience/data/experience.js`
+- Hero intro and resume link: `src/components/Hero/Hero.jsx`
+- Contact links/email: `src/components/Contact/Contact.jsx`
+
+### Project Link Fields
+
+Each project supports these optional fields:
+
+- `researchDoc`: Link to PDF/drive docs for research/case study details
+- `href`: Main project link (used for Behance in current entries)
+- `behance`: Optional explicit Behance URL (recommended for clarity)
+
+If a project has either `researchDoc` or a PDF `href`, the UI shows `View Research Doc`.
+If a project has a Behance URL (`behance` or Behance `href`), the UI shows `View on Behance`.
+
+## Assets
+
+Place images and PDFs in `src/assets/` and reference them in component/data files using `/src/assets/...`.
+
+## Deployment
+
+This app is static and can be deployed to platforms like:
+
+- Vercel
+- Netlify
+- GitHub Pages (with Vite-compatible config)
+
+Build output is generated in `dist/`.
