@@ -1,3 +1,10 @@
+import arithmeTickCaseStudy from "../../../assets/ArithmeTick Case Study.pdf";
+import booksImage from "../../../assets/BOOKS.jpg";
+import etakaImage from "../../../assets/Etaka.png";
+import mtrhImage from "../../../assets/MTRH.png";
+import nafakaAgricImage from "../../../assets/NafakaAgric.png";
+import royalTechImage from "../../../assets/RoyalTech.png";
+
 export const projects = [
   {
     title: "Revamped MTRH Website",
@@ -5,8 +12,7 @@ export const projects = [
     subtitle: "Healthcare website redesign focused on accessibility, clarity, and trust",
     tags: ["Health", "Web Design"],
     href: "https://www.behance.net/gallery/215276351/Revamped-Moi-Teaching-And-Referral-Hospital-Website",
-    image:
-      "/src/assets/MTRH.png",
+    image: mtrhImage,
   },
   {
     title: "RoyalTech Laptops",
@@ -14,8 +20,7 @@ export const projects = [
     subtitle: "Conversion-focused marketing website for laptop rentals and sales",
     tags: ["Laptops for Hire", "Web Design"],
     href: "https://www.behance.net/gallery/215275559/Royal-Tech-Laptops",
-    image:
-      "/src/assets/RoyalTech.png",
+    image: royalTechImage,
   },
   {
     title: "NafakaAgric: Post-Harvest Loss Case Study",
@@ -24,8 +29,7 @@ export const projects = [
     tags: ["Agriculture", "Case Study", "Web Design"],
     researchDoc:"",
     href: "https://www.behance.net/gallery/220910485/NafakaAgric",
-    image:
-      "/src/assets/NafakaAgric.png",
+    image: nafakaAgricImage,
   },
   {
     title: "Etaka: E-waste Management Case Study",
@@ -34,17 +38,15 @@ export const projects = [
     tags: ["Sustainability", "Case Study", "Web Design", "Mobile Design"],
     href: "https://www.behance.net/gallery/201952137/E-Taka-Waste-Management",
     researchDoc:"https://drive.google.com/drive/folders/1FtlsHdXapCSnm3z96vq8jT54i5yY0zOD?usp=sharing",
-    image:
-      "/src/assets/Etaka.png",
+    image: etakaImage,
   },
   {
     title: "ArithmeTick: A Gamified Learning Ecosystem Case Study",
     year: "August 2025",
     subtitle: "Gamified math learning designed to improve numeracy skills",
     tags: ["Education", "Case Study", "Web Design", "Game Design"],
-    href: "/src/assets/ArithmeTick Case Study.pdf",
-    researchDoc:"/src/assets/ArithmeTick Case Study.pdf",
-    image:
-      "/src/assets/BOOKS.jpg",
+    href: arithmeTickCaseStudy,
+    researchDoc: arithmeTickCaseStudy,
+    image: booksImage,
   },
 ];
