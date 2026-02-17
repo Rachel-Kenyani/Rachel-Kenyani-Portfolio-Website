@@ -101,7 +101,7 @@ If a project has a Behance URL (`behance` or Behance `href`), the UI shows `View
 
 ## Assets
 
-Place images and PDFs in `src/assets/` and reference them in component/data files using `/src/assets/...`.
+Place images and PDFs in `src/` and reference them in component/data files using `/src/...`.
 
 ## Deployment
 

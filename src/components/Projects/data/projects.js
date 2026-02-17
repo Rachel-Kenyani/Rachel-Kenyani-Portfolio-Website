@@ -1,9 +1,9 @@
-import arithmeTickCaseStudy from "../../../assets/ArithmeTick Case Study.pdf";
-import booksImage from "../../../assets/BOOKS.jpg";
-import etakaImage from "../../../assets/Etaka.png";
-import mtrhImage from "../../../assets/MTRH.png";
-import nafakaAgricImage from "../../../assets/NafakaAgric.png";
-import royalTechImage from "../../../assets/RoyalTech.png";
+import arithmeTickCaseStudy from "/ArithmeTick Case Study.pdf";
+import booksImage from "/BOOKS.jpg";
+import etakaImage from "/Etaka.png";
+import mtrhImage from "/MTRH.png";
+import nafakaAgricImage from "/NafakaAgric.png";
+import royalTechImage from "/RoyalTech.png";
 
 export const projects = [
   {

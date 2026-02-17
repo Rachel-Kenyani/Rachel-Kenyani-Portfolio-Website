@@ -1,7 +1,5 @@
 import { motion } from "framer-motion";
 import { Container } from "react-bootstrap";
-import heroBgImage from "../../assets/IMG_6890.png";
-import resumePdf from "../../assets/Rachel Kenyani CV.pdf";
 import "./Hero.scss";
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -16,7 +14,7 @@ export default function Hero({ isActive, onGoProjects }) {
     >
       <img
         className="hero-bg position-absolute object-fit-cover"
-        src={heroBgImage}
+        src={"/IMG_6890.png"}
         alt="An image of Rachel Kenyani wearing glasses, a navy striped button-up shirt over a dark top, and light jeans stands on a balcony, leaning against a white railing with lush green trees and climbing plants in the background."
       />
       <div className="hero-overlay position-absolute" />
@@ -53,7 +51,7 @@ export default function Hero({ isActive, onGoProjects }) {
 
           <div className="hero-actions d-flex flex-column align-items-center">
             <a
-              href={resumePdf}
+              href={"/Rachel Kenyani CV.pdf"}
               target="_blank"
               rel="noreferrer"
               className="pill-btn border my-4 d-inline-flex align-items-center justify-content-center px-4 py-2 rounded-pill text-decoration-none text-light bg-dark bg-opacity-25"
