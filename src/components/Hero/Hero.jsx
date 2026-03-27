@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Container } from "react-bootstrap";
+import { trackEvent } from "../../lib/analytics.js";
 import "./Hero.scss";
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -55,6 +56,12 @@ export default function Hero({ isActive, onGoProjects }) {
               target="_blank"
               rel="noreferrer"
               className="pill-btn border my-4 d-inline-flex align-items-center justify-content-center px-4 py-2 rounded-pill text-decoration-none text-light bg-dark bg-opacity-25"
+              onClick={() =>
+                trackEvent("resume_click", {
+                  file_name: "Rachel Kenyani CV.pdf",
+                  link_location: "hero",
+                })
+              }
             >
               View My Resume
             </a>
@@ -85,7 +92,7 @@ export default function Hero({ isActive, onGoProjects }) {
 
           <button
             className="scroll-cue"
-            onClick={onGoProjects}
+            onClick={() => onGoProjects("projects", "hero_scroll_cue")}
             aria-label="Scroll to projects"
           >
             <span className="scroll-dot" />

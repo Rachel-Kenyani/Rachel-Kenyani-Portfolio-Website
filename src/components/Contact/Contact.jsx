@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Container } from "react-bootstrap";
 import { motion, useInView } from "framer-motion";
+import { trackEvent } from "../../lib/analytics.js";
 
 import "./Contact.scss";
 
@@ -39,6 +40,12 @@ export default function Contact({ isActive }) {
               <a
                 className="text-decoration-none text-light text-center"
                 href="mailto:rachelkenyani@gmail.com"
+                onClick={() =>
+                  trackEvent("contact_link_click", {
+                    contact_method: "email",
+                    link_location: "contact_section",
+                  })
+                }
               >
                 Email me
               </a>
@@ -50,6 +57,12 @@ export default function Contact({ isActive }) {
                 href="https://www.upwork.com/freelancers/~015a91e602316eb878"
                 target="_blank"
                 rel="noreferrer"
+                onClick={() =>
+                  trackEvent("contact_link_click", {
+                    contact_method: "upwork",
+                    link_location: "contact_section",
+                  })
+                }
               >
                 Hire me on UpWork
               </a>

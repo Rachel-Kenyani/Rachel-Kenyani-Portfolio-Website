@@ -8,15 +8,21 @@ export default function TopNav({ onGo }) {
         <Navbar.Brand
           className="brand"
           role="button"
-          onClick={() => onGo("hero")}
+          onClick={() => onGo("hero", "navbar_brand")}
         >
           Kenyani
         </Navbar.Brand>
 
         <Nav className="flex-row gap-3 flex-nowrap">
-          <Nav.Link onClick={() => onGo("experience")}>Experience</Nav.Link>
-          <Nav.Link onClick={() => onGo("projects")}>Work</Nav.Link>
-          <Nav.Link onClick={() => onGo("contact")}>Contact</Nav.Link>
+          <Nav.Link onClick={() => onGo("experience", "navbar_link")}>
+            Experience
+          </Nav.Link>
+          <Nav.Link onClick={() => onGo("projects", "navbar_link")}>
+            Work
+          </Nav.Link>
+          <Nav.Link onClick={() => onGo("contact", "navbar_link")}>
+            Contact
+          </Nav.Link>
         </Nav>
       </Container>
     </Navbar>

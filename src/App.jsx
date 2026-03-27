@@ -5,6 +5,7 @@ import TopNav from "./components/TopNav";
 import Contact from "./components/Contact";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
+import { trackEvent } from "./lib/analytics.js";
 
 export default function App() {
   const heroRef = useRef(null);
@@ -24,9 +25,14 @@ export default function App() {
     [],
   );
 
-  const goTo = (key) => {
+  const goTo = (key, source = "app") => {
     const el = sectionRefs[key]?.current;
     if (!el) return;
+
+    trackEvent("section_navigation", {
+      section_name: key,
+      navigation_source: source,
+    });
 
     setActive(key);
     const y = el.getBoundingClientRect().top + window.scrollY - 56; // navbar height

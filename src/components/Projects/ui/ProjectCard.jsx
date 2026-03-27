@@ -1,3 +1,5 @@
+import { trackEvent } from "../../../lib/analytics.js";
+
 function ProjectCard({ p }) {
   const behanceLink =
     p.behance || (p.href && p.href.includes("behance.net") ? p.href : "");
@@ -30,6 +32,13 @@ function ProjectCard({ p }) {
               href={researchDocLink}
               target="_blank"
               rel="noreferrer"
+              onClick={() =>
+                trackEvent("project_link_click", {
+                  project_title: p.title,
+                  link_type: "research_doc",
+                  link_url: researchDocLink,
+                })
+              }
             >
               View Research Doc
             </a>
@@ -40,6 +49,13 @@ function ProjectCard({ p }) {
               href={behanceLink}
               target="_blank"
               rel="noreferrer"
+              onClick={() =>
+                trackEvent("project_link_click", {
+                  project_title: p.title,
+                  link_type: "behance",
+                  link_url: behanceLink,
+                })
+              }
             >
               View on Behance
             </a>
