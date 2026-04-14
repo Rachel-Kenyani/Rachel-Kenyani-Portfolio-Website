@@ -1,0 +1,421 @@
+.nafaka-page {
+  --nafaka-bg: #0a1010;
+  --nafaka-panel: rgba(255, 255, 255, 0.05);
+  --nafaka-border: rgba(255, 255, 255, 0.12);
+  --nafaka-accent: #9be564;
+  --nafaka-accent-soft: rgba(155, 229, 100, 0.14);
+  --nafaka-highlight: #ffd166;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(155, 229, 100, 0.14), transparent 34%),
+    radial-gradient(circle at top right, rgba(255, 209, 102, 0.1), transparent 28%),
+    linear-gradient(180deg, #101614 0%, var(--nafaka-bg) 38%, #080b0a 100%);
+  color: var(--text);
+  padding: 36px 0 72px;
+}
+
+.nafaka-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.nafaka-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.nafaka-back-link,
+.nafaka-back-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nafaka-back-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--nafaka-border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nafaka-tagline {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.nafaka-hero {
+  padding: 42px;
+  border-radius: 28px;
+  border: 1px solid var(--nafaka-border);
+  background:
+    linear-gradient(135deg, rgba(155, 229, 100, 0.14), rgba(255, 209, 102, 0.08)),
+    rgba(255, 255, 255, 0.04);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.nafaka-kicker {
+  display: inline-flex;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(11, 11, 13, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.nafaka-hero h1 {
+  margin: 18px 0 16px;
+  max-width: 860px;
+  font-size: clamp(2.4rem, 5.8vw, 4.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+
+.nafaka-hero p {
+  max-width: 740px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.08rem;
+}
+
+.nafaka-role {
+  position: relative;
+  margin: 18px 0 0;
+  padding: 18px 22px 18px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    linear-gradient(135deg, rgba(155, 229, 100, 0.12), rgba(255, 209, 102, 0.08)),
+    rgba(255, 255, 255, 0.04);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+
+.nafaka-role::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--nafaka-accent), var(--nafaka-highlight));
+}
+
+.nafaka-role-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--nafaka-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nafaka-role-label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--nafaka-accent);
+  box-shadow: 0 0 18px rgba(155, 229, 100, 0.55);
+}
+
+.nafaka-role p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.65;
+}
+
+.nafaka-section {
+  margin-top: 30px;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid var(--nafaka-border);
+  background: var(--nafaka-panel);
+  backdrop-filter: blur(10px);
+}
+
+.nafaka-section h2 {
+  margin: 0 0 18px;
+  font-size: 1.5rem;
+}
+
+.nafaka-problem-grid,
+.nafaka-context-grid,
+.nafaka-decision-grid,
+.nafaka-results-grid,
+.nafaka-multi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nafaka-signal-card,
+.nafaka-info-card,
+.nafaka-result-card,
+.nafaka-role-card,
+.nafaka-persona-card,
+.nafaka-scenario-card,
+.nafaka-learning-item {
+  border-radius: 20px;
+  border: 1px solid var(--nafaka-border);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 18px;
+}
+
+.nafaka-signal-icon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  color: #101114;
+  background: linear-gradient(135deg, var(--nafaka-accent), #d9ed92);
+  font-weight: 700;
+}
+
+.nafaka-signal-card h3,
+.nafaka-persona-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.nafaka-signal-card p,
+.nafaka-info-card p,
+.nafaka-result-card p,
+.nafaka-role-card p,
+.nafaka-scenario-card p,
+.nafaka-persona-card p,
+.nafaka-insight-row p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.55;
+}
+
+.nafaka-info-card span,
+.nafaka-role-card span,
+.nafaka-result-card strong,
+.nafaka-persona-badge,
+.nafaka-scenario-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--nafaka-accent);
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nafaka-insight-stack,
+.nafaka-scenario-stack,
+.nafaka-learning-list {
+  display: grid;
+  gap: 14px;
+}
+
+.nafaka-insight-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--nafaka-border);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 18px;
+}
+
+.nafaka-insight-label,
+.nafaka-mini-columns span {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--nafaka-highlight);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nafaka-scenario-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 16px;
+}
+
+.nafaka-persona-card ul {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  color: rgba(255, 255, 255, 0.78);
+  display: grid;
+  gap: 6px;
+}
+
+.nafaka-mini-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.nafaka-flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.nafaka-flow-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nafaka-flow-step span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 154px;
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: var(--nafaka-accent-soft);
+  border: 1px solid rgba(155, 229, 100, 0.24);
+}
+
+.nafaka-flow-step i {
+  width: 36px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.nafaka-system-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nafaka-system-core {
+  background:
+    linear-gradient(135deg, rgba(155, 229, 100, 0.14), rgba(255, 209, 102, 0.08)),
+    rgba(255, 255, 255, 0.04);
+}
+
+.nafaka-system-wide {
+  grid-column: span 3;
+}
+
+.nafaka-diagram-frame {
+  margin: 0;
+  padding: 16px;
+  border-radius: 22px;
+  border: 1px solid var(--nafaka-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+    rgba(255, 255, 255, 0.03);
+}
+
+.nafaka-pdf-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.nafaka-pdf-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.nafaka-pdf-link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.11);
+  color: var(--text);
+}
+
+.nafaka-pdf-preview {
+  display: block;
+  width: 100%;
+  min-height: 840px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nafaka-diagram-frame figcaption {
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+.nafaka-learning-item {
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+  .nafaka-problem-grid,
+  .nafaka-context-grid,
+  .nafaka-decision-grid,
+  .nafaka-results-grid,
+  .nafaka-multi-grid,
+  .nafaka-insight-row,
+  .nafaka-scenario-layout,
+  .nafaka-system-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nafaka-system-wide {
+    grid-column: auto;
+  }
+
+  .nafaka-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 576px) {
+  .nafaka-page {
+    padding-top: 22px;
+  }
+
+  .nafaka-hero,
+  .nafaka-section {
+    padding: 22px;
+  }
+
+  .nafaka-hero h1 {
+    font-size: 2.35rem;
+    line-height: 1.03;
+  }
+
+  .nafaka-mini-columns,
+  .nafaka-pdf-toolbar {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .nafaka-pdf-link {
+    width: 100%;
+  }
+
+  .nafaka-pdf-preview {
+    min-height: 520px;
+  }
+}

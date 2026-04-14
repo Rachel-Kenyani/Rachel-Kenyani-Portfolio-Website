@@ -1,4 +1,5 @@
 import { trackEvent } from "../../../lib/analytics.js";
+import { Link } from "react-router-dom";
 
 function ProjectCard({ p }) {
   const behanceLink =
@@ -6,6 +7,8 @@ function ProjectCard({ p }) {
   const researchDocLink =
     p.researchDoc ||
     (p.href && p.href.toLowerCase().endsWith(".pdf") ? p.href : "");
+  const internalCaseStudyLink =
+    p.href && p.href.startsWith("/") && !p.href.toLowerCase().endsWith(".pdf");
 
   return (
     <article className="project-card">
@@ -26,6 +29,21 @@ function ProjectCard({ p }) {
           ))}
         </div>
         <div className="project-actions">
+          {internalCaseStudyLink && (
+            <Link
+              className="project-action-btn"
+              to={p.href}
+              onClick={() =>
+                trackEvent("project_link_click", {
+                  project_title: p.title,
+                  link_type: "internal_case_study",
+                  link_url: p.href,
+                })
+              }
+            >
+              View Case Study
+            </Link>
+          )}
           {researchDocLink && (
             <a
               className="project-action-btn"
