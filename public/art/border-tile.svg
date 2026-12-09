@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <g id="edge">
+      <rect width="32" height="32" fill="#7A1E33"/>
+      <path d="M4 0 L16 15 L28 0 Z" fill="#F2B8C6"/>
+      <path d="M10 0 L16 7 L22 0 Z" fill="#7A1E33"/>
+      <circle cx="16" cy="23" r="3.2" fill="#F6F1E9"/>
+      <rect y="29" width="32" height="3" fill="#141012"/>
+    </g>
+    <g id="corner">
+      <rect width="32" height="32" fill="#2F5D3A"/>
+      <path d="M16 4 L28 16 L16 28 L4 16 Z" fill="#F2B8C6"/>
+      <circle cx="16" cy="16" r="4" fill="#7A1E33"/>
+    </g>
+  </defs>
+  <rect width="96" height="96" fill="#F6F1E9"/>
+  <use href="#corner"/>
+  <use href="#corner" x="64"/>
+  <use href="#corner" y="64"/>
+  <use href="#corner" x="64" y="64"/>
+  <use href="#edge" x="32"/>
+  <use href="#edge" transform="translate(96 32) rotate(90)"/>
+  <use href="#edge" transform="translate(64 96) rotate(180)"/>
+  <use href="#edge" transform="translate(0 64) rotate(-90)"/>
+</svg>
