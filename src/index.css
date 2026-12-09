@@ -4187,3 +4187,15 @@ html[data-scene="foot"] { --scene-bg: var(--night); }
 .menu__strand--3 { height: 16vh; }
 .menu__strand--2 img, .menu__strand--3 img { width: 52px; height: 52px; bottom: -32px; }
 
+/* Marquee separators: the illustrated cowrie rosette */
+.marquee__track i {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: url("/art/cowries.svg") center / contain no-repeat;
+  border-radius: 0;
+  opacity: 1;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+.marquee__track > span > span:nth-child(even) i { transform: rotate(36deg); }
+@media (max-width: 760px) { .marquee__track i { width: 32px; height: 32px; } }
