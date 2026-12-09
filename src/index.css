@@ -4177,3 +4177,13 @@ html[data-scene="foot"] { --scene-bg: var(--night); }
   .tuongee__cowrie--small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .tuongee__cowrie { animation: none; } }
+
+/* Shorter welcome: the hero pins for well under a screen of scrolling before the intro lands */
+.karibu { height: 170svh; }
+/* Nine menu items: slightly smaller type, inner cords kept above the words */
+.menu__links { font-size: clamp(2rem, min(6.4vw, 7.4vh), 5rem); }
+.menu__extra { margin-top: clamp(12px, 2.4vh, 28px); }
+.menu__strand--2 { height: 12vh; }
+.menu__strand--3 { height: 16vh; }
+.menu__strand--2 img, .menu__strand--3 img { width: 52px; height: 52px; bottom: -32px; }
+

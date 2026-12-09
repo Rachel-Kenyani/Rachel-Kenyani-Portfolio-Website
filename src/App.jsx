@@ -34,11 +34,12 @@ const mood = (file) => `/media/mood/${file}`;
 const MENU_LINKS = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
   { label: "Work", href: "#work" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "Experience", href: "#experience" },
+  { label: "How I design", href: "#approach" },
   { label: "Services", href: "#services" },
   { label: "Tools", href: "#skills" },
-  { label: "Testimonials", href: "#testimonials" },
   { label: "Let's talk", href: "#contact" },
 ];
 
@@ -480,7 +481,7 @@ function Home() {
   });
   // Function transforms keep these on the main thread, so the fade tracks the scroll exactly.
   const welcomeOpacity = useTransform(stageProgress, (v) =>
-    Math.min(1, Math.max(0, (0.36 - v) / 0.14)),
+    Math.min(1, Math.max(0, (0.3 - v) / 0.12)),
   );
   // The hero fades while it un-pins, so the shared background shows through as About fades in.
   const stageOpacity = useTransform(heroProgress, (v) =>
@@ -488,13 +489,13 @@ function Home() {
   );
   const welcomeY = useTransform(
     stageProgress,
-    [0, 0.36],
+    [0, 0.3],
     [0, reduce ? 0 : -80],
   );
   const introOpacity = useTransform(stageProgress, (v) =>
-    Math.min(1, Math.max(0, (v - 0.3) / 0.2)),
+    Math.min(1, Math.max(0, (v - 0.22) / 0.16)),
   );
-  const introY = useTransform(stageProgress, [0.3, 0.5], [reduce ? 0 : 80, 0]);
+  const introY = useTransform(stageProgress, [0.22, 0.38], [reduce ? 0 : 80, 0]);
 
   useEffect(() => {
     document.title = "Rachel Kenyani | Product Designer";
@@ -638,6 +639,56 @@ function Home() {
         </section>
 
         <section
+          id="work"
+          data-scene="sand"
+          className="work2"
+          aria-labelledby="work-title"
+        >
+          <Reveal className="section-head">
+            <h2 id="work-title">Selected Work</h2>
+            <p>
+              Explore my latest products, which I designed and built on my own
+              from first research to the live app.
+            </p>
+          </Reveal>
+          <div className="work2__grid">
+            {PROJECTS.map((project) => (
+              <ProjectCard key={project.key} project={project} />
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="testimonials"
+          data-scene="cream"
+          className="words"
+          aria-labelledby="testimonials-title"
+        >
+          <Reveal className="section-head">
+            <h2 id="testimonials-title">Testimonials</h2>
+          </Reveal>
+          <Reveal>
+            <TestimonialDeck items={testimonials} />
+          </Reveal>
+        </section>
+
+        <section
+          id="experience"
+          data-scene="cream"
+          className="xp"
+          aria-labelledby="xp-title"
+        >
+          <Reveal className="section-head xp__head">
+            <h2 id="xp-title">Where I've worked</h2>
+            <p>
+              Five roles across EdTech and SaaS, from games for early learners
+              to production web and mobile code.
+            </p>
+          </Reveal>
+          <Experience />
+        </section>
+
+        <section
           id="approach"
           data-scene="green"
           className="approach"
@@ -687,42 +738,6 @@ function Home() {
               </p>
             </div>
           </Reveal>
-        </section>
-
-        <section
-          id="experience"
-          data-scene="cream"
-          className="xp"
-          aria-labelledby="xp-title"
-        >
-          <Reveal className="section-head xp__head">
-            <h2 id="xp-title">Where I've worked</h2>
-            <p>
-              Five roles across EdTech and SaaS, from games for early learners
-              to production web and mobile code.
-            </p>
-          </Reveal>
-          <Experience />
-        </section>
-
-        <section
-          id="work"
-          data-scene="sand"
-          className="work2"
-          aria-labelledby="work-title"
-        >
-          <Reveal className="section-head">
-            <h2 id="work-title">Selected Work</h2>
-            <p>
-              Explore my latest products, which I designed and built on my own
-              from first research to the live app.
-            </p>
-          </Reveal>
-          <div className="work2__grid">
-            {PROJECTS.map((project) => (
-              <ProjectCard key={project.key} project={project} />
-            ))}
-          </div>
         </section>
 
         <section
@@ -806,21 +821,6 @@ function Home() {
             ))}
           </div>
         </section>
-
-        <section
-          id="testimonials"
-          data-scene="cream"
-          className="words"
-          aria-labelledby="testimonials-title"
-        >
-          <Reveal className="section-head">
-            <h2 id="testimonials-title">Testimonials</h2>
-          </Reveal>
-          <Reveal>
-            <TestimonialDeck items={testimonials} />
-          </Reveal>
-        </section>
-
       </main>
 
       <div className="home-foot" data-scene="foot">
