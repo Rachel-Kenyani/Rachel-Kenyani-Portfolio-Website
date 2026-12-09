@@ -1,0 +1,72 @@
+/**
+ * Roles, newest first. Dates are "YYYY-MM"; end: null means the role is current.
+ * PixelEdge stays to tech stack and high-level responsibilities (NDA).
+ */
+export const experience = [
+  {
+    company: "PixelEdge",
+    role: "Software Developer",
+    type: "Full-time",
+    start: "2023-11",
+    end: null,
+    logo: "/media/logos/pixeledge.webp",
+    points: [
+      "Act as the client-facing technical point of contact, turning business requirements into clear workflows and interfaces.",
+      "Implement UI/UX designs as production code across web and mobile with React, React Native and TypeScript.",
+      "Build and maintain backend features in PHP alongside the frontend.",
+      "Write automated tests so releases ship with confidence.",
+    ],
+  },
+  {
+    company: "Elimu Shop",
+    role: "UI/UX Designer",
+    start: "2025-08",
+    end: "2025-11",
+    logo: "/media/logos/elimu-shop.webp",
+    points: [
+      "Redesigned a gamified maths learning experience, making it easier for early learners through visual-first interactions.",
+      "Designed teacher and parent dashboards that track progress without daily micromanagement.",
+      "Created original mascots and a visual system to keep learners motivated.",
+      "Designed an admin dashboard that brings engagement data from the student, teacher and parent platforms into one place.",
+    ],
+  },
+  {
+    company: "Recess",
+    role: "Product Designer",
+    type: "Contract",
+    start: "2025-04",
+    end: "2026-01",
+    logo: "/media/logos/recess.webp",
+    points: [
+      "Designed student learning features and admin workflows for assessments, communication and performance tracking.",
+      "Led the UX of a research and analytics dashboard with regional and school-level insights.",
+      "Built flows for multi-curriculum support, leaderboards and content consumption tracking.",
+      "Kept design tokens in line with the frontend code and worked closely with engineering on accessibility and consistency.",
+    ],
+  },
+  {
+    company: "Angaza Elimu",
+    role: "Product Designer Associate",
+    start: "2025-03",
+    end: "2025-04",
+    logo: "/media/logos/angaza-elimu.webp",
+    points: [
+      "Led the UI/UX of a personalised literacy and numeracy game for early learners.",
+      "Brought African cultural elements into the visuals, characters and backgrounds so children could see themselves in it.",
+      "Applied gamification, such as rewards, progress tracking and playful feedback, to keep learners going.",
+      "Ran usability reviews to make navigation and gameplay intuitive for children.",
+    ],
+  },
+  {
+    company: "Esoma Kids",
+    role: "UI/UX Designer",
+    start: "2024-08",
+    end: "2024-10",
+    logo: "/media/logos/esoma-kids.webp",
+    points: [
+      "Designed a gamified literacy and numeracy app for low-bandwidth phones, contributing to a 25% increase in user retention.",
+      "Created diagnostic flows, quizzes and personalised learning paths that support skill progression.",
+      "Worked with product stakeholders to design more than 10 core features aligned with educational goals.",
+    ],
+  },
+];
