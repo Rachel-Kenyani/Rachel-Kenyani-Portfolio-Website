@@ -1,420 +1,127 @@
-import { useEffect } from "react";
-import { Container } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { PhoneLoop } from "../components/soft.jsx";
+import CaseStudy from "./CaseStudy.jsx";
 
-import "./ArithmeTickCaseStudy.scss";
+const m = (file) => `/media/arithmetick/${file}`;
 
-const problemPoints = [
-  {
-    icon: "↗",
-    title: "Early drop-off",
-    text: "Children lost confidence during first-session play.",
-  },
-  {
-    icon: "!",
-    title: "Guessing over reasoning",
-    text: "Limited options pushed learners to trial-and-error behavior.",
-  },
-  {
-    icon: "◎",
-    title: "Adult dependence",
-    text: "Students needed help when friction interrupted the learning loop.",
-  },
-];
-
-const contextCards = [
-  {
-    label: "Users",
-    value:
-      "Primary school children, teachers, and parents across home and classroom contexts.",
-  },
-  {
-    label: "Environment",
-    value:
-      "Shared mobile devices, variable bandwidth, and short after-school play sessions.",
-  },
-  {
-    label: "Constraints",
-    value:
-      "Low reading proficiency, curriculum alignment, and support for independent use.",
-  },
-];
-
-const researchRows = [
-  {
-    observation: "Children tapped instead of dragged.",
-    insight:
-      "The physical game mechanic did not map cleanly to digital gestures.",
-    implication:
-      "Shift to tap-first interaction with clearer visual affordances.",
-  },
-  {
-    observation: "Students guessed after repeated failure.",
-    insight:
-      "A dead-end failure state increased frustration instead of learning.",
-    implication:
-      "Add fail-safe feedback that escalates from encouragement to guidance.",
-  },
-  {
-    observation: "Parents asked about confidence, not scores.",
-    insight:
-      "Progress signals needed to be understandable and emotionally legible.",
-    implication:
-      "Surface trends, milestones, and retry behavior instead of raw performance alone.",
-  },
-];
-
-const designDecisions = [
-  {
-    title: "Diagnostic leveling",
-    text: "A short entry activity places learners into the right difficulty range before full play begins.",
-  },
-  {
-    title: "Fail-safe feedback",
-    text: "Wrong answers trigger encouragement first, then guided strategy support after repeated attempts.",
-  },
-  {
-    title: "No leaderboards",
-    text: "The system avoids anxiety-producing competition and reinforces mastery through persistence.",
-  },
-];
-
-const results = [
-  {
-    metric: "↑ Confidence",
-    text: "Observed during testing as learners completed tasks without adult intervention.",
-  },
-  {
-    metric: "↓ Frustration",
-    text: "Guided recovery reduced stalled sessions during first use.",
-  },
-  {
-    metric: "↑ Retry behavior",
-    text: "Feedback loops encouraged learners to try again instead of quitting.",
-  },
-];
-
-const learnings = [
-  "Remove friction without removing challenge.",
-  "Design the service across child, teacher, and parent touchpoints.",
-  "Confidence-building feedback is more durable than competitive motivation.",
-];
+const study = {
+  name: "ArithmeTick",
+  navKey: "arithmetick",
+  tone: "green",
+  status: "In closed testing on Google Play",
+  lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. It uses no camera and works fully offline on low-cost phones.",
+  heroArt: (
+    <>
+      <PhoneLoop
+        screens={[
+          { src: m("profiles.webp"), alt: "ArithmeTick's welcome screen, where each child picks their own profile" },
+          { src: m("map.webp"), alt: "The level map a child moves along" },
+          { src: m("level.webp"), alt: "Brijo the owl reading out a take-away word problem" },
+        ]}
+      />
+      <img className="case-hero__mascot" src="/art/brijo.svg" alt="" aria-hidden="true" />
+    </>
+  ),
+  facts: [
+    ["Role", "Sole designer and mobile developer"],
+    ["Timeline", "Nov 2023 – present"],
+    ["Built with", "Figma, React Native, Expo"],
+    ["Status", "14-day closed test, 12 testers"],
+  ],
+  delivered:
+    "The product strategy, brand, the owl mascot Brijo and its cast, a child-friendly design system, and the working Android app, now in Google Play's closed test.",
+  galleryIntro: "Real screens from the build in testing.",
+  gallery: [
+    { src: m("profiles.webp"), alt: "Two child profiles, Jabali in grade 1 and Tessa in grade 2", caption: "Each child has their own profile and grade." },
+    { src: m("map.webp"), alt: "The level map", caption: "A map shows the child how far they've come." },
+    { src: m("level.webp"), alt: "Brijo reading a word problem aloud", caption: "Brijo reads every problem aloud, with a button to hear it again." },
+    { src: m("badges.webp"), alt: "Badges a child has earned", caption: "Badges reward steady practice, not speed." },
+    { src: m("report.webp"), alt: "A weekly email report for parents", caption: "Parents get a weekly email with an idea to try at home." },
+  ],
+  problem: (
+    <>
+      <p>
+        Many Kenyan children fall behind in early maths, and the Usawa FLANA assessments show
+        how wide that gap is. Maths builds on itself. A child who misses counting and place value
+        struggles with every topic that comes after, and the anxiety that follows makes them stop
+        trying.
+      </p>
+      <p>
+        The families I designed for have low-cost phones that are often offline. The app had to
+        work on that hardware, follow the CBC curriculum, and keep each child's data private.
+      </p>
+    </>
+  ),
+  decisionsIntro: "Each choice protects a child's confidence or privacy, and each one gave something up.",
+  decisions: [
+    {
+      title: "Learning happens on the table, not only on the screen",
+      what: "Children count bottle caps and fingers on the table with an adult. The app sets the task and checks understanding through taps, without using the camera.",
+      usual: "Most maths apps leave the child alone with the screen. This one puts the learning on the table and makes the adult part of it.",
+      cost: "It works best with an adult nearby, and since the app can't see the counting, it checks understanding afterwards.",
+      shot: { src: m("grade3-tablet.webp"), alt: "A subtraction task with a place-value grid and bottle caps", frame: "tablet" },
+    },
+    {
+      title: "Hints instead of error messages",
+      what: "A wrong answer gets a hint instead of a red cross. The child tries again with the quantity in front of them, on drag-and-drop ten-frames or bottle caps.",
+      usual: "Most apps mark a wrong answer and move on, which teaches children that maths is about being caught out.",
+      cost: "Reaching the answer can take longer, and every hint has to guide the child without giving the answer away.",
+      shot: { src: m("level.webp"), alt: "Brijo reading a word problem aloud", frame: "phone" },
+    },
+    {
+      title: "Fully offline on low-cost phones",
+      what: "Everything runs on the phone, including a log of the child's answers that will power adaptive learning later.",
+      cost: "There's no cloud sync or live analytics yet. Adaptive learning will have to be built from what each phone records on its own.",
+      shot: { src: m("profiles.webp"), alt: "Child profiles stored on the phone", frame: "phone" },
+    },
+    {
+      title: "Parents see progress without opening the app",
+      what: "A weekly email tells each parent how their child did, what's strong, what's still growing, and one thing to try at home with bottle tops.",
+      cost: "It needs the parent's email, the only personal data the app asks for, and the copy has to stay warm and useful.",
+      shot: { src: m("report.webp"), alt: "The weekly parent email", frame: "phone" },
+    },
+  ],
+  minor: [
+    {
+      title: "Taps, not photos",
+      what: "I turned down photo-based rewards to stay within Kenya's Data Protection Act 2019.",
+      cost: "a less showy reward moment.",
+    },
+    {
+      title: "Brijo and the cast",
+      what: "I drew the brand, Brijo and the supporting animals, and built design tokens and a child-friendly UI to WCAG guidelines.",
+      cost: "one more system to keep consistent as the app grows.",
+    },
+  ],
+  built: [
+    "Designed in Figma, from flows and a design system to the final screens.",
+    "Built in React Native with Expo, with all data stored on the phone and no account needed to play.",
+    "Tested on the oldest phones I could find, because those are what the families have.",
+    "Every problem can be heard as well as read, for children still learning to read.",
+  ],
+  resultsTitle: "Testing, and what's next",
+  results: (
+    <>
+      <p>
+        ArithmeTick is in Google Play's required 14-day closed test with 12 testers: parents of
+        children aged 6 to 10. Google reviews the app after the test, before the public launch.
+      </p>
+      <p>During the test, I'm watching for:</p>
+      <ul>
+        <li>whether children finish a session, and where they stop</li>
+        <li>which tasks trigger hints, and whether the hints help</li>
+        <li>how parents describe playing together, and what gets in the way</li>
+        <li>how the app runs on the oldest phones in the group</li>
+      </ul>
+      <p className="pending">
+        <b>Results pending</b>
+        I'll add findings and numbers here when the closed test ends. I won't publish anything
+        before there's real data.
+      </p>
+    </>
+  ),
+  next: { name: "Quiz Night Drama", href: "/projects/quiz-night-drama" },
+};
 
 export default function ArithmeTickCaseStudy() {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }, []);
-
-  return (
-    <main className="arithmetick-page">
-      <Container>
-        <div className="case-study-shell">
-          <div className="case-study-nav">
-            <Link to="/" className="case-back-link">
-              Back to portfolio
-            </Link>
-            <span className="case-study-tagline">
-              Learning system and service design case study
-            </span>
-          </div>
-
-          <section className="case-hero">
-            <div className="case-kicker">ArithmeTick Case Study</div>
-            <h1>
-              Designing a learning system that builds math confidence through
-              play
-            </h1>
-            <p>
-              Designed to reduce early frustration and increase independent
-              problem-solving in first-session play for primary school learners.
-            </p>
-          </section>
-
-          <section className="role-note" aria-label="Role and ownership">
-            <span className="role-note-label">Role & Ownership</span>
-            <p>
-              Led UX strategy, interaction design, and system design across the
-              student experience and supporting dashboards.
-            </p>
-          </section>
-
-          <section className="case-section">
-            <h2>Problem</h2>
-            <div className="problem-grid">
-              {problemPoints.map((item) => (
-                <article key={item.title} className="signal-card">
-                  <span className="signal-icon">{item.icon}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="case-section">
-            <h2>Context & Constraints</h2>
-            <div className="context-grid">
-              {contextCards.map((item) => (
-                <article key={item.label} className="info-card">
-                  <span>{item.label}</span>
-                  <p>{item.value}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="case-section">
-            <h2>From Research to Design Decisions</h2>
-            <div className="insight-stack">
-              {researchRows.map((row) => (
-                <article key={row.observation} className="insight-row">
-                  <div>
-                    <span className="insight-label">Observation</span>
-                    <p>{row.observation}</p>
-                  </div>
-                  <div>
-                    <span className="insight-label">Insight</span>
-                    <p>{row.insight}</p>
-                  </div>
-                  <div>
-                    <span className="insight-label">Design implication</span>
-                    <p>{row.implication}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="case-section">
-            <h2>User Journey</h2>
-            <div className="journey-flow" aria-label="User journey">
-              {["Login", "Diagnostic", "Play", "Feedback", "Reward"].map(
-                (step, index, list) => (
-                  <div key={step} className="journey-step">
-                    <span>{step}</span>
-                    {index < list.length - 1 && <i aria-hidden="true" />}
-                  </div>
-                ),
-              )}
-            </div>
-          </section>
-
-          <section className="case-section">
-            <h2>Customer & Scenario</h2>
-            <div className="scenario-layout">
-              <article className="persona-card">
-                <span className="persona-badge">Primary user</span>
-                <h3>Amina, age 8</h3>
-                <ul>
-                  <li>Grade 3 student</li>
-                  <li>Uses a shared family smartphone</li>
-                  <li>Basic reading level</li>
-                  <li>Plays at home after school</li>
-                </ul>
-                <div className="mini-columns">
-                  <div>
-                    <span>Needs</span>
-                    <p>
-                      Understand math without heavy reading and solve problems
-                      independently.
-                    </p>
-                  </div>
-                  <div>
-                    <span>Challenges</span>
-                    <p>
-                      Gets frustrated when stuck and usually relies on adults
-                      for support.
-                    </p>
-                  </div>
-                </div>
-              </article>
-
-              <div className="scenario-stack">
-                <article className="scenario-card">
-                  <span className="scenario-label">
-                    Scenario: First-Time Independent Play at Home
-                  </span>
-                  <p>
-                    Amina logs in with a class code on a shared device,
-                    completes a short diagnostic, and starts solving equation
-                    puzzles at the right difficulty level. When she gets stuck,
-                    the system first encourages a retry, then introduces a
-                    visual strategy guide. She succeeds without adult help,
-                    earns a reward, and keeps playing with more confidence.
-                  </p>
-                </article>
-
-                <article className="scenario-card">
-                  <span className="scenario-label">
-                    Scenario: Teacher Monitoring Progress
-                  </span>
-                  <p>
-                    A teacher checks the dashboard, identifies which learners
-                    are struggling, and uses those signals to plan targeted
-                    support during class time.
-                  </p>
-                </article>
-              </div>
-            </div>
-          </section>
-
-          <section className="case-section">
-            <h2>System Diagram</h2>
-            <figure className="diagram-frame">
-              <img
-                src="/arithmetick-system-diagram.png"
-                alt="ArithmeTick ecosystem diagram showing the child interface, teacher and parent dashboards, learning engine, adaptive feedback loop, and curriculum content system."
-                className="diagram-image"
-              />
-              <ul className="diagram-legend mt-3">
-                <li>
-                  <strong>Child:</strong> Inputs answers and receives adaptive
-                  feedback
-                </li>
-                <li>
-                  <strong>Learning Engine:</strong> Adjusts difficulty and
-                  triggers guidance
-                </li>
-                <li>
-                  <strong>Teacher Dashboard:</strong> Surfaces struggling
-                  learners
-                </li>
-                <li>
-                  <strong>Parent Dashboard:</strong> Shows progress trends
-                </li>
-              </ul>
-            </figure>
-          </section>
-
-          <section className="case-section">
-            <h2>Service Blueprint</h2>
-            <figure className="diagram-frame">
-              <div className="pdf-toolbar">
-                <a
-                  href="/service.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pdf-tool-link"
-                >
-                  Open PDF
-                </a>
-              </div>
-              <object
-                data="/service.pdf"
-                type="application/pdf"
-                className="pdf-preview"
-                aria-label="ArithmeTick service blueprint PDF preview"
-              >
-                <p>
-                  PDF preview unavailable in this browser.{" "}
-                  <a href="/service.pdf" target="_blank" rel="noreferrer">
-                    Open the service blueprint PDF
-                  </a>
-                  .
-                </p>
-              </object>
-
-              <figcaption>
-                Service blueprint showing the learner journey, frontstage
-                touchpoints, backstage logic, stakeholder support systems, and
-                delivery constraints.
-              </figcaption>
-            </figure>
-          </section>
-
-          <section className="case-section">
-            <h2>Design Principles</h2>
-            <div className="decision-grid">
-              <article className="info-card">
-                <span>Reduce friction, not challenge</span>
-                <p>Maintain cognitive effort while simplifying interaction.</p>
-              </article>
-              <article className="info-card">
-                <span>Design for independence</span>
-                <p>Enable children to progress without adult intervention.</p>
-              </article>
-              <article className="info-card">
-                <span>Make progress visible</span>
-                <p>Prioritize confidence signals over raw performance data.</p>
-              </article>
-            </div>
-          </section>
-
-          <section className="case-section">
-            <h2>Key Design Decisions</h2>
-            <div className="decision-grid">
-              {designDecisions.map((item) => (
-                <article key={item.title} className="info-card">
-                  <span>{item.title}</span>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="case-section">
-            <h2>Trade-offs</h2>
-            <div className="info-card">
-              <span>No competitive leaderboards</span>
-              <p>
-                Chosen to avoid anxiety and support mastery-based progression,
-                prioritizing long-term confidence over short-term engagement
-                spikes.
-              </p>
-            </div>
-          </section>
-
-          <section className="case-section">
-            <h2>Multi-User System</h2>
-            <div className="multi-user-grid">
-              <article className="role-card">
-                <span>Child</span>
-                <p>
-                  Gets level-appropriate play, guided recovery, and rewards for
-                  persistence.
-                </p>
-              </article>
-              <article className="role-card">
-                <span>Teacher</span>
-                <p>
-                  Sees struggling learners quickly and uses signals to guide
-                  in-class support.
-                </p>
-              </article>
-              <article className="role-card">
-                <span>Parent</span>
-                <p>
-                  Understands progress through visible trends and
-                  confidence-building milestones.
-                </p>
-              </article>
-            </div>
-          </section>
-
-          <section className="case-section">
-            <h2>Results</h2>
-            <div className="results-grid">
-              {results.map((item) => (
-                <article key={item.metric} className="result-card">
-                  <strong>{item.metric}</strong>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="case-section">
-            <h2>Learnings</h2>
-            <div className="learning-list">
-              {learnings.map((item) => (
-                <article key={item} className="learning-item">
-                  {item}
-                </article>
-              ))}
-            </div>
-          </section>
-        </div>
-      </Container>
-    </main>
-  );
+  return <CaseStudy study={study} />;
 }
