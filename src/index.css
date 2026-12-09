@@ -4199,3 +4199,6 @@ html[data-scene="foot"] { --scene-bg: var(--night); }
 }
 .marquee__track > span > span:nth-child(even) i { transform: rotate(36deg); }
 @media (max-width: 760px) { .marquee__track i { width: 32px; height: 32px; } }
+/* Hero no longer needs scroll to swap panels: one screen tall */
+.karibu { height: 100svh; }
+

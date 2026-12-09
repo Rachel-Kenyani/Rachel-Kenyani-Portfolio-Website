@@ -475,27 +475,25 @@ function Home() {
     offset: ["start start", "end start"],
   });
   useSceneScroll();
-  const { scrollYProgress: stageProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end end"],
-  });
-  // Function transforms keep these on the main thread, so the fade tracks the scroll exactly.
-  const welcomeOpacity = useTransform(stageProgress, (v) =>
-    Math.min(1, Math.max(0, (0.3 - v) / 0.12)),
-  );
   // The hero fades while it un-pins, so the shared background shows through as About fades in.
   const stageOpacity = useTransform(heroProgress, (v) =>
     Math.min(1, Math.max(0, (0.8 - v) / 0.2)),
   );
-  const welcomeY = useTransform(
-    stageProgress,
-    [0, 0.3],
-    [0, reduce ? 0 : -80],
-  );
-  const introOpacity = useTransform(stageProgress, (v) =>
-    Math.min(1, Math.max(0, (v - 0.22) / 0.16)),
-  );
-  const introY = useTransform(stageProgress, [0.22, 0.38], [reduce ? 0 : 80, 0]);
+  // Welcome shows briefly on arrival, then the intro takes over on its own
+  // (sooner if the visitor starts scrolling), so nobody has to scroll to learn whose site this is.
+  const [showIntro, setShowIntro] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowIntro(true), reduce ? 900 : 1600);
+    const onScroll = () => {
+      if (window.scrollY > 8) setShowIntro(true);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [reduce]);
+  const swap = { duration: reduce ? 0.2 : 0.6, ease: [0.22, 1, 0.36, 1] };
 
   useEffect(() => {
     document.title = "Rachel Kenyani | Product Designer";
@@ -528,7 +526,14 @@ function Home() {
           <div className="karibu__panels">
             <MotionDiv
               className="karibu__panel"
-              style={{ opacity: welcomeOpacity, y: welcomeY }}
+              initial={false}
+              animate={
+                showIntro
+                  ? { opacity: 0, y: reduce ? 0 : -60 }
+                  : { opacity: 1, y: 0 }
+              }
+              transition={swap}
+              aria-hidden={showIntro}
             >
               <MotionDiv
                 className="karibu__words"
@@ -537,12 +542,18 @@ function Home() {
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Headline reduce={reduce} />
-                <p className="karibu__sub">Karibu Sana — You're welcome.</p>
+                <p className="karibu__sub">Karibu Sana — welcome to my portfolio.</p>
               </MotionDiv>
             </MotionDiv>
             <MotionDiv
               className="karibu__panel"
-              style={{ opacity: introOpacity, y: introY }}
+              initial={false}
+              animate={
+                showIntro
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: reduce ? 0 : 60 }
+              }
+              transition={{ ...swap, delay: showIntro && !reduce ? 0.15 : 0 }}
             >
               <div className="karibu__words karibu__words--intro">
                 <p className="karibu__intro">
