@@ -4202,3 +4202,123 @@ html[data-scene="foot"] { --scene-bg: var(--night); }
 /* Hero no longer needs scroll to swap panels: one screen tall */
 .karibu { height: 100svh; }
 
+/* ===== How I design: a winding journey, a sisal cord with cowrie waypoints ===== */
+.journey { position: relative; margin-top: clamp(28px, 4vh, 48px); }
+.journey .thread { margin-top: 0; }
+.journey__path, .journey__cowrie { display: none; }
+@media (min-width: 1001px) {
+  .journey .thread::before { display: none; }
+  .journey .thread { position: relative; z-index: 1; }
+  .journey .thread__step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .journey .thread__step:nth-child(even) { margin-top: 110px; }
+  .journey .thread__step p { max-width: 17rem; }
+  .journey__path {
+    display: block;
+    position: absolute; left: 0; right: 0; top: 0;
+    width: 100%; height: 202px;
+    overflow: visible; pointer-events: none;
+  }
+  .journey__cord {
+    fill: none; stroke: #c9a877; stroke-width: 7; stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 3px 3px rgba(0, 61, 43, 0.2));
+  }
+  .journey__stitch {
+    fill: none; stroke: #5a2e1c; stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .journey__cowrie {
+    display: block;
+    position: absolute; top: 101px; z-index: 1;
+    width: 52px; height: 52px; max-width: none;
+    transform: translate(-50%, -50%) rotate(var(--turn, 0deg));
+    filter: drop-shadow(0 6px 8px rgba(0, 61, 43, 0.25));
+    pointer-events: none;
+  }
+  .journey__cowrie:nth-of-type(odd) { --turn: 36deg; }
+}
+/* mobile: the vertical guide becomes the same cord */
+@media (max-width: 1000px) {
+  .journey .thread::before {
+    border-left: 0;
+    width: 7px; left: 42px; border-radius: 4px;
+    background: #c9a877;
+    box-shadow: inset 0 0 0 1px rgba(90, 46, 28, 0.35);
+  }
+}
+/* Journey rope: the same twisted sisal tile as the Experience cord and footer, laid along each leg */
+.journey { position: relative; }
+.journey__rope { display: none; }
+@media (min-width: 1001px) {
+  .journey__rope { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .journey__strand {
+    position: absolute; height: 16px;
+    transform-origin: 0 50%;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='16' viewBox='0 0 26 16'><g fill='none' stroke='%235a2e1c' stroke-width='1.6' stroke-linecap='round'><path d='M0 4.5C4.5 12 8.5 12.5 13 8C17.4 3.6 21.6 4 26 11.5' fill='%23c9a877'/><path d='M0 11.5C4.5 4 8.6 3.6 13 8C17.4 12.4 21.4 12 26 4.5' fill='%23b08d5a'/><path d='M5.5 7l1.2 2.2M19.2 7.4l1.1 2.4' stroke-width='1' opacity='.6'/></g></svg>") left center / 26px 16px repeat-x;
+    filter: drop-shadow(0 3px 3px rgba(0, 61, 43, 0.18));
+  }
+  .journey .journey__cowrie { z-index: 1; }
+}
+
+/* How I design: each step's words sit in a card under its stop on the rope */
+.thread__card {
+  position: relative; z-index: 1;
+  margin-top: 18px;
+  padding: 18px 18px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(0, 61, 43, 0.1);
+  box-shadow: 0 16px 30px -24px rgba(0, 61, 43, 0.45);
+}
+.thread__card h3 { margin: 0 0 8px; }
+.journey .thread__step .thread__card h3 { margin-top: 0; }
+@media (min-width: 1001px) {
+  .journey .thread__card { width: 100%; }
+  .journey .thread__step p { max-width: none; }
+}
+/* mobile: the vertical guide is the same twisted rope tile as Experience */
+@media (max-width: 1000px) {
+  .journey .thread::before {
+    width: 16px; left: 38px; border-radius: 0; box-shadow: none; opacity: 1;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'><g fill='none' stroke='%235a2e1c' stroke-width='1.6' stroke-linecap='round'><path d='M4.5 0C12 4.5 12.5 8.5 8 13C3.6 17.4 4 21.6 11.5 26' fill='%23c9a877'/><path d='M11.5 0C4 4.5 3.6 8.6 8 13C12.4 17.4 12 21.4 4.5 26' fill='%23b08d5a'/><path d='M7 5.5l2.2 1.2M6.6 19.2l2.4 1.1' stroke-width='1' opacity='.6'/></g></svg>") center top / 16px 26px repeat-y;
+  }
+  .journey .thread__step { align-items: start; }
+  .journey .thread__step .thread__art { grid-row: auto; }
+  .journey .thread__card { margin-top: 0; }
+}
+
+/* How I design as a winding trail: 1→2→3 along the top, a bend, then 4←5 back along the second row */
+@media (min-width: 1001px) {
+  .journey { padding-inline: 8px; }
+  .journey .thread {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: clamp(40px, 5vw, 72px);
+    row-gap: clamp(48px, 6vh, 72px);
+  }
+  .journey .thread__step,
+  .journey .thread__step:nth-child(even) { margin-top: 0; }
+  .journey .thread__step:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .journey .thread__step:nth-child(5) { grid-column: 2; grid-row: 2; }
+  .journey .thread__card { text-align: left; padding: 20px 22px 22px; }
+  .journey .thread__card p { max-width: none; }
+  .journey__cowrie--end { width: 76px; height: 76px; --turn: 18deg; }
+}
+/* Second row: Build and Measure share the full width */
+@media (min-width: 1001px) {
+  .journey .thread { grid-template-columns: repeat(6, 1fr); }
+  .journey .thread__step:nth-child(1) { grid-column: 1 / span 2; grid-row: 1; }
+  .journey .thread__step:nth-child(2) { grid-column: 3 / span 2; grid-row: 1; }
+  .journey .thread__step:nth-child(3) { grid-column: 5 / span 2; grid-row: 1; }
+  .journey .thread__step:nth-child(4) { grid-column: 4 / span 3; grid-row: 2; }
+  .journey .thread__step:nth-child(5) { grid-column: 1 / span 3; grid-row: 2; }
+}
+/* Every step card the same height: equal rows, cards fill their step */
+@media (min-width: 1001px) {
+  .journey .thread { grid-auto-rows: 1fr; align-items: stretch; }
+  .journey .thread__step { height: 100%; }
+  .journey .thread__card { flex: 1; }
+}
+/* Each row sizes to its own tallest card */
+@media (min-width: 1001px) {
+  .journey .thread { grid-auto-rows: auto; }
+}

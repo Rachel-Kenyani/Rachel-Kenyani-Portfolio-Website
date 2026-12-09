@@ -25,6 +25,7 @@ import ProjectCard from "./components/ProjectCard.jsx";
 import { CV_PATH, Kiondo, Reveal } from "./components/soft.jsx";
 import { testimonials } from "./data/testimonials.js";
 import TestimonialDeck from "./components/TestimonialDeck.jsx";
+import JourneyRope from "./components/JourneyRope.jsx";
 
 const MotionDiv = motion.div;
 const MotionSpan = motion.span;
@@ -470,6 +471,7 @@ function useSceneScroll() {
 function Home() {
   const reduce = useReducedMotion();
   const heroRef = useRef(null);
+  const journeyRef = useRef(null);
   const { scrollYProgress: heroProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -713,6 +715,8 @@ function Home() {
               build it with engineering and learn from how it is used.
             </p>
           </Reveal>
+          <div className="journey" ref={journeyRef}>
+            <JourneyRope containerRef={journeyRef} />
           <ol className="thread">
             {HOW_I_WORK.map((step, index) => {
               const StepIcon = step.Icon;
@@ -727,12 +731,15 @@ function Home() {
                     <StepIcon />
                     <span className="thread__num">{index + 1}</span>
                   </span>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
+                  <div className="thread__card">
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
                 </Reveal>
               );
             })}
           </ol>
+          </div>
           <Reveal className="thread__through">
             <span className="thread__art thread__art--small">
               <AccessIcon />
