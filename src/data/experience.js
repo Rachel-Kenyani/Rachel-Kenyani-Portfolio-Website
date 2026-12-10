@@ -34,8 +34,8 @@ export const experience = [
     company: "Recess",
     role: "Product Designer",
     type: "Contract",
-    start: "2025-04",
-    end: "2026-01",
+    start: "2025-03",
+    end: "2025-12",
     logo: "/media/logos/recess.webp",
     points: [
       "Designed student learning features and admin workflows for assessments, communication and performance tracking.",
