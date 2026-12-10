@@ -1,0 +1,16 @@
+# Rachel Kenyani, Product Designer
+
+> Rachel Kenyani is a Product Designer and Software Developer based in Nairobi, Kenya, designing and building EdTech and SaaS systems, bridging Figma, UX and code. She designs products end to end (research, UX, UI, design systems, prototyping and accessibility) and builds them herself in React, React Native and TypeScript. Open to product design roles, remote or in Nairobi.
+
+## Case studies
+
+- [ArithmeTick](https://rachelkenyani.com/projects/arithmetick): A maths app for Kenyan children aged 6 to 10 that works fully offline on low-cost phones. Sole designer and mobile developer (Figma, React Native, Expo). In closed testing on Google Play.
+- [Quiz Night Drama](https://rachelkenyani.com/projects/quiz-night-drama): A live pub-quiz system for a Kenyan quiz club, with a host dashboard, a team phone app and a venue screen. Sole designer and developer (Next.js, TypeScript, Supabase, OpenAI). Live product: https://quiz-night-drama.vercel.app/login
+
+## Profile
+
+- [Portfolio](https://rachelkenyani.com/)
+- [CV (PDF)](https://rachelkenyani.com/Rachel%20Kenyani%20CV.pdf)
+- [LinkedIn](https://www.linkedin.com/in/rachel-kenyani/)
+- [Behance](https://www.behance.net/rachelkenyani)
+- [GitHub](https://github.com/Rachel-Kenyani)
