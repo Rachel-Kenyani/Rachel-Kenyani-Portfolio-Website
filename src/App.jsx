@@ -8,6 +8,7 @@ import {
 } from "framer-motion";
 import { useReducedMotion } from "./lib/motion.js";
 import { openCv } from "./lib/cv.js";
+import { useSectionHash } from "./lib/useSectionHash.js";
 
 import Cursor from "./components/Cursor.jsx";
 import Marquee from "./components/Marquee.jsx";
@@ -513,6 +514,8 @@ function Home() {
     };
   }, [reduce]);
   const swap = { duration: reduce ? 0.2 : 0.6, ease: [0.22, 1, 0.36, 1] };
+
+  useSectionHash();
 
   useEffect(() => {
     document.title = "Rachel Kenyani | Product Designer";
