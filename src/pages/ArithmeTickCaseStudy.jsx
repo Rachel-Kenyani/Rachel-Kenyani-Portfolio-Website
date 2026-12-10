@@ -1,4 +1,4 @@
-import { PhoneLoop } from "../components/soft.jsx";
+import { Phone, PhoneLoop } from "../components/soft.jsx";
 import CaseStudy from "./CaseStudy.jsx";
 
 const m = (file) => `/media/arithmetick/${file}`;
@@ -7,20 +7,30 @@ const study = {
   name: "ArithmeTick",
   navKey: "arithmetick",
   tone: "green",
+  theme: "arithmetick",
   status: "In closed testing on Google Play",
   lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. It uses no camera and works fully offline on low-cost phones.",
   heroArt: (
-    <>
+    <div className="devices">
+      <Phone
+        className="phone--tablet devices__tablet"
+        src={m("grade3-tablet.webp")}
+        alt="ArithmeTick on a tablet: a Grade 3 subtraction with a place-value grid and bottle caps"
+      />
       <PhoneLoop
+        className="devices__phone"
         screens={[
           { src: m("profiles.webp"), alt: "ArithmeTick's welcome screen, where each child picks their own profile" },
           { src: m("map.webp"), alt: "The level map a child moves along" },
           { src: m("level.webp"), alt: "Brijo the owl reading out a take-away word problem" },
         ]}
       />
-      <img className="case-hero__mascot" src="/art/brijo.svg" alt="" aria-hidden="true" />
-    </>
+    </div>
   ),
+  heroLinks: [
+    { label: "Visit the ArithmeTick site", href: "https://arithmetick.rachelkenyani.com/", primary: true },
+    { label: "See how it works", href: "https://arithmetick.rachelkenyani.com/how-it-works" },
+  ],
   facts: [
     ["Role", "Sole designer and mobile developer"],
     ["Timeline", "Sep 2026 – present"],
@@ -51,6 +61,54 @@ const study = {
       </p>
     </>
   ),
+  deliveredItems: [
+    "Product strategy",
+    "Brand",
+    "Brijo the owl and its cast",
+    "A child-friendly design system",
+    "The working Android app, now in Google Play's closed test",
+  ],
+  problemParts: [
+    {
+      icon: "gap",
+      title: "The gap",
+      lead: "Maths builds on itself.",
+      text: "Many Kenyan children fall behind in early maths, and the Usawa FLANA assessments show how wide that gap is. A child who misses counting and place value struggles with every topic that comes after, and the anxiety that follows makes them stop trying.",
+    },
+    {
+      icon: "phone",
+      title: "The constraints",
+      lead: "The families I designed for have low-cost phones that are often offline.",
+      tags: [
+        { icon: "phone", label: "Low-cost phones" },
+        { icon: "wifiOff", label: "Often offline" },
+        { icon: "book", label: "Follows the CBC curriculum" },
+        { icon: "lock", label: "Each child's data stays private" },
+      ],
+    },
+  ],
+  minorIcons: ["camera", "palette"],
+  builtSteps: [
+    { icon: "pen", label: "Design", text: "Designed in Figma, from flows and a design system to the final screens." },
+    { icon: "code", label: "Build", text: "Built in React Native with Expo, with all data stored on the phone and no account needed to play." },
+    { icon: "test", label: "Test", text: "Tested on the oldest phones I could find, because those are what the families have." },
+    { icon: "ear", label: "Listen", text: "Every problem can be heard as well as read, for children still learning to read." },
+  ],
+  testing: {
+    intro: "ArithmeTick is in Google Play's required 14-day closed test with 12 testers: parents of children aged 6 to 10.",
+    stages: [
+      { label: "Closed test", detail: "14 days · 12 testers", state: "now" },
+      { label: "Google review", detail: "After the test", state: "next" },
+      { label: "Public launch", detail: "On Google Play", state: "later" },
+    ],
+    watching: [
+      "whether children finish a session, and where they stop",
+      "which tasks trigger hints, and whether the hints help",
+      "how parents describe playing together, and what gets in the way",
+      "how the app runs on the oldest phones in the group",
+    ],
+    pending: "I'll add findings and numbers here when the closed test ends. I won't publish anything before there's real data.",
+  },
   decisionsIntro: "Each choice protects a child's confidence or privacy, and each one gave something up.",
   decisions: [
     {

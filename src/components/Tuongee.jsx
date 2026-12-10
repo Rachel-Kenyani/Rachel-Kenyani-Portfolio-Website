@@ -13,9 +13,10 @@ export default function Tuongee({
   location = "footer",
   next,
   compact = false,
+  tone,
 }) {
   return (
-    <footer id="contact" className={`tuongee ${compact ? "tuongee--compact" : ""}`} aria-labelledby="contact-title">
+    <footer id="contact" className={`tuongee ${compact ? "tuongee--compact" : ""} ${tone ? `tuongee--${tone}` : ""}`} aria-labelledby="contact-title">
       <div className="tuongee__inner">
         <h2 id="contact-title">{title}</h2>
         <p>{lede}</p>

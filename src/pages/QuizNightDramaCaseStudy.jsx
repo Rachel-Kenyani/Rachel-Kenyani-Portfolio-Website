@@ -7,13 +7,21 @@ const study = {
   name: "Quiz Night Drama",
   navKey: "quiz",
   tone: "pink",
+  theme: "quiz",
+  heroLinks: [
+    { label: "Try It Out", href: "https://quiz-night-drama.vercel.app/login", primary: true },
+  ],
   status: "Live with a Kenyan quiz club",
   lede: "A pub-quiz system for Quiznight Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
   heroArt: (
-    <>
-      <Browser src={m("screen-question-timer.webp")} alt="The venue screen showing a question, four answers and a countdown" />
-      <Phone src={m("phone-question.webp")} alt="A team's phone showing the same question" />
-    </>
+    <div className="devices devices--quiz">
+      <Browser
+        className="devices__browser"
+        src={m("screen-question-timer.webp")}
+        alt="The venue screen showing a question, four answers and a countdown"
+      />
+      <Phone className="devices__phone" src={m("phone-question.webp")} alt="A team's phone showing the same question" />
+    </div>
   ),
   facts: [
     ["Client", "Quiznight Drama, Kenya"],
@@ -23,6 +31,55 @@ const study = {
   ],
   delivered:
     "Three connected apps in one live system: a host dashboard, a team app for phones, and a venue screen. It's built so many quiz clubs can share it without seeing each other's data.",
+  deliveredItems: [
+    "A host dashboard",
+    "A team app for phones",
+    "A venue screen",
+    "One live system that many quiz clubs can share without seeing each other's data",
+  ],
+  problemParts: [
+    {
+      icon: "gap",
+      title: "Where the host started",
+      lead: "The host ran their nights on quiz.com and kept hitting its limits.",
+      text: "They wanted to own their data, generate questions with AI, and build new nights from questions they'd already asked. Later, they want to sell the tool to other hosts.",
+    },
+    {
+      icon: "pen",
+      title: "My job",
+      lead: "The client told me how they ran a night and where it hurt. Turning that into a product was my job.",
+      tags: [
+        { icon: "list", label: "Host dashboard" },
+        { icon: "phone", label: "Team app for phones" },
+        { icon: "screen", label: "Venue screen" },
+        { icon: "lock", label: "Clubs can't see each other's data" },
+      ],
+    },
+  ],
+  minorIcons: ["swap", "sparkle", "clock", "gap", "list"],
+  builtSteps: [
+    { icon: "pen", label: "Design and build", text: "Designed the flows and screens for all three apps, then built them in Next.js and TypeScript." },
+    { icon: "pulse", label: "Real time", text: "Supabase keeps every phone and the venue screen in sync in real time." },
+    { icon: "shield", label: "Security", text: "Row-level security on every table, so one club can never see another club's data." },
+    { icon: "test", label: "Care", text: "Team data is deleted 90 days after a night, and automated accessibility checks run at phone width before anything ships." },
+  ],
+  testing: {
+    intro: "Quiz Night Drama is live, and the host is testing it now. No full quiz nights have been run on it yet, so there are no usage numbers to share.",
+    roadLabel: "Path to other clubs",
+    stages: [
+      { label: "Live", detail: "The host is testing it", state: "now" },
+      { label: "First real nights", detail: "Watch, then change what they show", state: "next" },
+      { label: "Other clubs", detail: "The host offers it to them", state: "later" },
+    ],
+    watchingTitle: "Next, I'll watch the first real nights for",
+    watching: [
+      "the changes they show are needed",
+      "simpler ways for teams to join",
+      "anything to fix before the host offers it to other clubs",
+    ],
+    pendingTitle: "Quote from the Quiznight Drama host, pending",
+    pending: "I'll add their words here once the first nights have run.",
+  },
   galleryIntro: "Real screens from a test night: the host's tools, the venue screen and a team's phone.",
   gallery: [
     { src: m("host-nights.webp"), alt: "The host's list of quiz nights", caption: "The host plans every night in one place.", frame: "browser" },
