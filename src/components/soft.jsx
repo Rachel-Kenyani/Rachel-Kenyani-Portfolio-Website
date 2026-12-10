@@ -4,6 +4,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { useReducedMotion } from "../lib/motion.js";
 
 import { trackEvent } from "../lib/analytics.js";
+import { openCv } from "../lib/cv.js";
 
 const MotionDiv = motion.div;
 const MotionPath = motion.path;
@@ -169,13 +170,7 @@ export function SiteNav({ current }) {
             </Link>
           </li>
           <li>
-            <a
-              className="nav__cv"
-              href={CV_PATH}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackEvent("resume_click", { file_name: "Rachel Kenyani CV.pdf", link_location: "nav" })}
-            >
+            <a className="nav__cv" href={CV_PATH} onClick={(event) => openCv(event, "nav")}>
               CV
             </a>
           </li>
@@ -196,14 +191,8 @@ export function ContactActions({ location }) {
       >
         {EMAIL}
       </a>
-      <a
-        className="btn btn--soft"
-        href={CV_PATH}
-        target="_blank"
-        rel="noreferrer"
-        onClick={() => trackEvent("resume_click", { file_name: "Rachel Kenyani CV.pdf", link_location: location })}
-      >
-        Download my CV
+      <a className="btn btn--soft" href={CV_PATH} onClick={(event) => openCv(event, location)}>
+        View my CV
       </a>
     </div>
   );
@@ -212,7 +201,7 @@ export function ContactActions({ location }) {
 export function SiteFoot() {
   return (
     <footer className="foot">
-      <p>Rachel Kenyani, Product Designer. Nairobi, open to remote and relocation.</p>
+      <p>Rachel Kenyani, Design Engineer. Nairobi, open to remote and relocation.</p>
       <ul>
         <li>
           <a href="https://www.linkedin.com/in/rachel-kenyani/" target="_blank" rel="noreferrer">

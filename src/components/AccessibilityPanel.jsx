@@ -43,6 +43,19 @@ export default function AccessibilityPanel() {
   const buttonRef = useRef(null);
   const panelId = useId();
 
+  /* Other parts of the page can open the panel with: window.dispatchEvent(new Event("a11y:open")) */
+  useEffect(() => {
+    const openFromPage = () => {
+      setOpen(true);
+      buttonRef.current?.scrollIntoView({ block: "nearest" });
+      buttonRef.current?.focus({ preventScroll: true });
+      buttonRef.current?.classList.add("a11y-btn--ping");
+      window.setTimeout(() => buttonRef.current?.classList.remove("a11y-btn--ping"), 1600);
+    };
+    window.addEventListener("a11y:open", openFromPage);
+    return () => window.removeEventListener("a11y:open", openFromPage);
+  }, []);
+
   useEffect(() => {
     if (!open) {
       return undefined;

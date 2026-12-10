@@ -7,6 +7,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useReducedMotion } from "./lib/motion.js";
+import { openCv } from "./lib/cv.js";
 
 import Cursor from "./components/Cursor.jsx";
 import Marquee from "./components/Marquee.jsx";
@@ -22,7 +23,7 @@ import {
   SystemIcon,
 } from "./components/ApproachIcons.jsx";
 import ProjectCard from "./components/ProjectCard.jsx";
-import { CV_PATH, Kiondo, Reveal } from "./components/soft.jsx";
+import { ArrowIcon, CV_PATH, Kiondo, Reveal } from "./components/soft.jsx";
 import { testimonials } from "./data/testimonials.js";
 import TestimonialDeck from "./components/TestimonialDeck.jsx";
 import JourneyRope from "./components/JourneyRope.jsx";
@@ -34,13 +35,13 @@ const mood = (file) => `/media/mood/${file}`;
 
 const MENU_LINKS = [
   { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "About Me", href: "#about" },
+  { label: "Selected Work", href: "#work" },
   { label: "Experience", href: "#experience" },
   { label: "How I design", href: "#approach" },
   { label: "Services", href: "#services" },
   { label: "Tools", href: "#skills" },
+  { label: "Testimonials", href: "#testimonials" },
   { label: "Let's talk", href: "#contact" },
 ];
 
@@ -50,7 +51,7 @@ const MATS = [
 ];
 
 const NUMBERS = [
-  { value: "3", label: "years designing and building products" },
+  { value: "3+", label: "years designing and building products" },
   { value: "10+", label: "projects delivered" },
   { value: "4", label: "industries, from EdTech to sustainability" },
 ];
@@ -407,15 +408,31 @@ function Headline({ reduce }) {
 }
 
 /** A woven mat in a hero corner: slow ambient spin and scroll parallax. */
-function Mat({ mat, progress, reduce }) {
+/**
+ * A woven mat in a hero corner. It belongs to the welcome only: once the intro
+ * text arrives (`settled`) it slides off-screen and fades out, leaving the
+ * intro to the words and the marquee.
+ */
+function Mat({ mat, progress, reduce, settled }) {
   const y = useTransform(progress, [0, 1], [0, reduce ? 0 : mat.drift]);
+  const outward = mat.side === "left" ? "-110%" : "110%";
   return (
     <MotionDiv
       className={`mat mat--${mat.side}`}
       style={{ y }}
       aria-hidden="true"
     >
-      <img className={`mat__img mat__img--${mat.side}`} src={mat.src} alt="" />
+      <MotionDiv
+        initial={false}
+        animate={
+          settled
+            ? { x: reduce ? 0 : outward, opacity: 0 }
+            : { x: 0, opacity: 1 }
+        }
+        transition={{ duration: reduce ? 0.2 : 0.9, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <img className={`mat__img mat__img--${mat.side}`} src={mat.src} alt="" />
+      </MotionDiv>
     </MotionDiv>
   );
 }
@@ -522,6 +539,7 @@ function Home() {
               mat={mat}
               progress={heroProgress}
               reduce={reduce}
+              settled={showIntro}
             />
           ))}
 
@@ -563,25 +581,45 @@ function Home() {
                     I'm Rachel Kenyani, a Product Designer and Software
                     Developer from Nairobi.
                   </strong>{" "}
-                  I design web and mobile products for EdTech, SaaS,
-                  sustainability and nonprofit teams, and I can build what I
-                  design.
+                  For 3+ years I've designed and built web and mobile products
+                  for EdTech, SaaS, sustainability and nonprofit teams, carrying
+                  each one from first research to production.
                 </p>
-                <p className="karibu__focus">
-                  Product Design · Design Systems · UI/UX · Front-end
-                  Engineering
-                </p>
+                <div className="karibu__cta">
+                  <a
+                    className="karibu__cv"
+                    href={CV_PATH}
+                    tabIndex={showIntro ? 0 : -1}
+                    onClick={(event) => openCv(event, "hero")}
+                  >
+                    View my CV
+                    <ArrowIcon />
+                  </a>
+                </div>
               </div>
             </MotionDiv>
           </div>
-          <Marquee
-            words={[
-              "Made in Nairobi",
-              "Designed with care",
-              "Built to ship",
-              "Tested with real people",
-            ]}
-          />
+          {/* The strip arrives with the intro, so the welcome stays calm. */}
+          <MotionDiv
+            className="karibu__strip"
+            initial={false}
+            animate={
+              showIntro
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: reduce ? 0 : 24 }
+            }
+            transition={{ duration: reduce ? 0.2 : 0.7, delay: showIntro && !reduce ? 0.3 : 0 }}
+            aria-hidden={!showIntro}
+          >
+            <Marquee
+              words={[
+                "Product Design",
+                "Design Systems",
+                "UI/UX",
+                "Front-end Engineering",
+              ]}
+            />
+          </MotionDiv>
         </MotionDiv>
       </header>
 
@@ -672,20 +710,6 @@ function Home() {
         </section>
 
         <section
-          id="testimonials"
-          data-scene="cream"
-          className="words"
-          aria-labelledby="testimonials-title"
-        >
-          <Reveal className="section-head">
-            <h2 id="testimonials-title">Testimonials</h2>
-          </Reveal>
-          <Reveal>
-            <TestimonialDeck items={testimonials} />
-          </Reveal>
-        </section>
-
-        <section
           id="experience"
           data-scene="cream"
           className="xp"
@@ -725,13 +749,13 @@ function Home() {
                   as="li"
                   key={step.title}
                   delay={index * 0.08}
-                  className="thread__step"
+                  className="thread__step card-host"
                 >
                   <span className="thread__art">
                     <StepIcon />
                     <span className="thread__num">{index + 1}</span>
                   </span>
-                  <div className="thread__card">
+                  <div className="thread__card card card--accent">
                     <h3>{step.title}</h3>
                     <p>{step.text}</p>
                   </div>
@@ -747,13 +771,17 @@ function Home() {
             <div>
               <h3>Accessibility runs through every step</h3>
               <p>
-                I design so people can use a product however they see, hear,
-                move or connect. It shapes my colours, type, layouts and the
-                code underneath.
+                I design so people can use a product however they see, hear or
+                move, and whatever device or connection they have. It shapes my
+                colours, type, layouts and the code underneath.
               </p>
-              <p className="thread__try">
-                Try it here: open Accessibility at the top of the page.
-              </p>
+              <button
+                type="button"
+                className="thread__try"
+                onClick={() => window.dispatchEvent(new Event("a11y:open"))}
+              >
+                Try the accessibility settings on this site
+              </button>
             </div>
           </Reveal>
         </section>
@@ -770,10 +798,17 @@ function Home() {
           </Reveal>
           <Reveal className="services">
             <ul className="services__list">
-              {SERVICES.map((service) => (
-                <li key={service.name} className="services__item">
+              {SERVICES.map((service, index) => (
+                <li
+                  key={service.name}
+                  className="services__item card card--flood"
+                  style={{ "--i": index }}
+                >
+                  <span className="card__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <svg
-                    className="services__icon"
+                    className="services__icon card__icon"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
                   >
@@ -813,7 +848,7 @@ function Home() {
                 <ul className="stack__tiles">
                   {tools.items.map((tool) => {
                     return (
-                      <li key={tool.name} className="stack__tile">
+                      <li key={tool.name} className="stack__tile card card--sm card--lift">
                         {tool.logo ? (
                           <img
                             className="stack__mark stack__mark--logo"
@@ -838,6 +873,20 @@ function Home() {
               </Reveal>
             ))}
           </div>
+        </section>
+
+        <section
+          id="testimonials"
+          data-scene="cream"
+          className="words"
+          aria-labelledby="testimonials-title"
+        >
+          <Reveal className="section-head">
+            <h2 id="testimonials-title">Testimonials</h2>
+          </Reveal>
+          <Reveal>
+            <TestimonialDeck items={testimonials} />
+          </Reveal>
         </section>
       </main>
 

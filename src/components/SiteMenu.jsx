@@ -4,9 +4,9 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "../lib/motion.js";
 import { CV_PATH } from "./soft.jsx";
+import { openCv } from "../lib/cv.js";
 import AccessibilityPanel from "./AccessibilityPanel.jsx";
 import { SOCIAL_LINKS as LINKS } from "../data/social.js";
-import { trackEvent } from "../lib/analytics.js";
 
 const MotionDiv = motion.div;
 const MotionLi = motion.li;
@@ -169,14 +169,10 @@ export default function SiteMenu({ links, current, fixed = false }) {
                 <li>
                   <a
                     href={CV_PATH}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() =>
-                      trackEvent("resume_click", {
-                        file_name: "Rachel Kenyani CV.pdf",
-                        link_location: "menu",
-                      })
-                    }
+                    onClick={(event) => {
+                      close();
+                      openCv(event, "menu");
+                    }}
                   >
                     CV
                   </a>

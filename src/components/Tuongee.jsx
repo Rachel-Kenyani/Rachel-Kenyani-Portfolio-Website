@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import CopyEmail from "./CopyEmail.jsx";
-import { ArrowIcon } from "./soft.jsx";
+import { ArrowIcon, CV_PATH } from "./soft.jsx";
+import { openCv } from "../lib/cv.js";
 import { trackEvent } from "../lib/analytics.js";
 import { SOCIAL_LINKS as LINKS } from "../data/social.js";
 
@@ -22,6 +23,11 @@ export default function Tuongee({
           <li>
             <CopyEmail location={location} />
           </li>
+          <li>
+            <a href={CV_PATH} onClick={(event) => openCv(event, location)}>
+              View my CV <ArrowIcon />
+            </a>
+          </li>
           {LINKS.map((link) => (
             <li key={link.label}>
               <a
@@ -40,7 +46,7 @@ export default function Tuongee({
             Next: the {next.name} case study <ArrowIcon />
           </Link>
         )}
-        <p className="tuongee__small">Rachel Kenyani, Product Designer. Nairobi, open to remote and relocation.</p>
+        <p className="tuongee__small">Rachel Kenyani, Design Engineer. Nairobi, open to remote and relocation.</p>
       </div>
       <div className="tuongee__cowries" aria-hidden="true">
         <img className="tuongee__cowrie tuongee__cowrie--big" src="/art/cowries.svg" alt="" />
