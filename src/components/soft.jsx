@@ -213,16 +213,6 @@ export function SiteFoot() {
             Behance
           </a>
         </li>
-        <li>
-          <a
-            href="https://www.upwork.com/freelancers/~015a91e602316eb878"
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackEvent("contact_link_click", { contact_method: "upwork", link_location: "footer" })}
-          >
-            Upwork
-          </a>
-        </li>
       </ul>
     </footer>
   );
