@@ -75,7 +75,7 @@ export default function ProjectCard({ project }) {
 
   return (
     <article
-      className={`fan fan--${project.tone}${project.device === "laptop" ? " fan--laptop" : ""}`}
+      className={`fan card card--flood fan--${project.tone}${project.device === "laptop" ? " fan--laptop" : ""}`}
       onMouseEnter={() => {
         setHovered(true);
         playReel();

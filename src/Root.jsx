@@ -2,6 +2,8 @@ import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import App from "./App.jsx";
+import BackToTop from "./components/BackToTop.jsx";
+import CvModal from "./components/CvModal.jsx";
 import { useMotionPaused } from "./lib/motion.js";
 import ArithmeTickCaseStudy from "./pages/ArithmeTickCaseStudy.jsx";
 import QuizNightDramaCaseStudy from "./pages/QuizNightDramaCaseStudy.jsx";
@@ -22,8 +24,11 @@ export default function Root() {
             path="/projects/quiz-night-drama"
             element={<QuizNightDramaCaseStudy />}
           />
+          <Route path="/cv" element={<Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <CvModal />
+        <BackToTop />
       </BrowserRouter>
     </MotionConfig>
   );
