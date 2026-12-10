@@ -52,7 +52,7 @@ export default function CvModal() {
           <img
             src={CV_IMAGE}
             width="2400"
-            height="3396"
+            height="3397"
             loading="lazy"
             alt="Rachel Kenyani's one-page CV. Use Download PDF or Open full size for selectable, screen-reader friendly text."
           />

@@ -23,7 +23,7 @@ const study = {
   ),
   facts: [
     ["Role", "Sole designer and mobile developer"],
-    ["Timeline", "Nov 2023 – present"],
+    ["Timeline", "Sep 2026 – present"],
     ["Built with", "Figma, React Native, Expo"],
     ["Status", "14-day closed test, 12 testers"],
   ],
