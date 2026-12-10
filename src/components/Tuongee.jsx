@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import CopyEmail from "./CopyEmail.jsx";
-import { ArrowIcon, CV_PATH } from "./soft.jsx";
+import { ArrowIcon, CV_PATH, EyeIcon } from "./soft.jsx";
 import { openCv } from "../lib/cv.js";
 import { trackEvent } from "../lib/analytics.js";
 import { SOCIAL_LINKS as LINKS } from "../data/social.js";
@@ -25,7 +25,7 @@ export default function Tuongee({
           </li>
           <li>
             <a href={CV_PATH} onClick={(event) => openCv(event, location)}>
-              View my CV <ArrowIcon />
+              View my CV <EyeIcon />
             </a>
           </li>
           {LINKS.map((link) => (

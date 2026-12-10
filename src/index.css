@@ -4620,3 +4620,13 @@ html.has-cursor .cv-modal :is(a, button) { cursor: pointer !important; }
 }
 @media (max-width: 560px) { .up { width: 64px; height: 64px; } .up__cowrie { width: 38px; height: 38px; } }
 @media print { .up, .up__trail, .up__welcome { display: none !important; } }
+
+/* Action icons: eye for "View my CV" (opens in place), envelope for email */
+.icon { width: 20px; height: 20px; flex: none; }
+.icon--eye .icon__pupil, .icon--mail .icon__flap { transition: transform var(--dur) var(--ease); transform-origin: 10px 10px; }
+:is(a, button):hover > .icon { transform: none !important; }
+:is(a, button):hover > .icon--eye .icon__pupil { transform: scale(1.35); }
+:is(a, button):hover > .icon--mail .icon__flap { transform: translateY(1.2px); }
+@media (prefers-reduced-motion: reduce) {
+  :is(a, button):hover > .icon :is(.icon__pupil, .icon__flap) { transform: none; }
+}

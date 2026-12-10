@@ -151,6 +151,26 @@ export function ArrowIcon() {
   );
 }
 
+/** An eye: for buttons that show something in place rather than going somewhere. */
+export function EyeIcon() {
+  return (
+    <svg className="icon icon--eye" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <circle className="icon__pupil" cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+/** An envelope: for the email action. */
+export function MailIcon() {
+  return (
+    <svg className="icon icon--mail" viewBox="0 0 20 20" aria-hidden="true">
+      <rect x="2.2" y="4.2" width="15.6" height="11.6" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path className="icon__flap" d="M2.8 5.4 10 10.8l7.2-5.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function SiteNav({ current }) {
   return (
     <header className="nav">
@@ -192,7 +212,7 @@ export function ContactActions({ location }) {
         {EMAIL}
       </a>
       <a className="btn btn--soft" href={CV_PATH} onClick={(event) => openCv(event, location)}>
-        View my CV
+        View my CV <EyeIcon />
       </a>
     </div>
   );

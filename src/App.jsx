@@ -24,7 +24,7 @@ import {
   SystemIcon,
 } from "./components/ApproachIcons.jsx";
 import ProjectCard from "./components/ProjectCard.jsx";
-import { ArrowIcon, CV_PATH, Kiondo, Reveal } from "./components/soft.jsx";
+import { CV_PATH, EyeIcon, Kiondo, Reveal } from "./components/soft.jsx";
 import { testimonials } from "./data/testimonials.js";
 import TestimonialDeck from "./components/TestimonialDeck.jsx";
 import JourneyRope from "./components/JourneyRope.jsx";
@@ -596,7 +596,7 @@ function Home() {
                     onClick={(event) => openCv(event, "hero")}
                   >
                     View my CV
-                    <ArrowIcon />
+                    <EyeIcon />
                   </a>
                 </div>
               </div>

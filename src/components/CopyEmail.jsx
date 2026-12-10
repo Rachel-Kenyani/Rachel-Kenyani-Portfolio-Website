@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { ArrowIcon, EMAIL } from "./soft.jsx";
+import { EMAIL, MailIcon } from "./soft.jsx";
 import { trackEvent } from "../lib/analytics.js";
 
 /** Copies the email address in one click. Falls back to opening the mail app if the clipboard is blocked. */
@@ -28,7 +28,7 @@ export default function CopyEmail({ location }) {
   return (
     <button type="button" className={`copy-email ${copied ? "is-copied" : ""}`} onClick={copy}>
       <span aria-live="polite">{copied ? "Copied! ✓" : "Email"}</span>
-      {!copied && <ArrowIcon />}
+      {!copied && <MailIcon />}
       <span className="visually-hidden">{copied ? "" : `Copy ${EMAIL}`}</span>
     </button>
   );
