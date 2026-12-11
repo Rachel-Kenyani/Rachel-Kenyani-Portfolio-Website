@@ -679,17 +679,16 @@ function Home() {
               then build what I design, so what I hand over actually works.
             </p>
             <p>
-              I design and build web and mobile products for EdTech, SaaS,
-              sustainability and nonprofit teams. My work runs end to end, from
-              research, user flows and design systems to the interfaces, APIs
-              and data behind them, so my design decisions are grounded in how
-              the whole product works.
+              I found my way into tech through a software development bootcamp.
+              I went in to learn to code, and my creative side kept pulling me
+              towards how things looked and felt to use. Instead of choosing one,
+              I kept both, and I have grown them side by side ever since.
             </p>
             <p>
-              I came into tech through a software development bootcamp, where
-              my creative side pulled me towards design. Since then I have kept
-              learning on the job and on my own, shipping real products and
-              growing my design and engineering skills together.
+              Working across both changes how I design. I know what a screen
+              costs to build before I hand it over, I prototype in real code when
+              a static mockup can't answer the question, and I can sit with
+              engineers and talk through the trade-offs in their terms.
             </p>
             <p>
               Before all of this I was a seamstress, drafting patterns and
