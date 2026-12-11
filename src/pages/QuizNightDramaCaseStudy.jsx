@@ -109,6 +109,7 @@ const study = {
       tag: "The host",
       name: "Gathoni, 29",
       role: "Quiz host",
+      img: m("persona-gathoni.webp"),
       about: "Runs weekly quiz nights at bars and venues, writes or sources every question, and runs the night from a phone in a loud room.",
       frustrations: ["Limits of off-the-shelf quiz tools", "Rewriting questions every week", "Scoring by hand between rounds"],
       solution: "AI drafts questions she reviews, a question bank that remembers each venue, and one phone to run the whole night, with marking done for her.",
@@ -117,6 +118,7 @@ const study = {
       tag: "The player",
       name: "Allan, 27",
       role: "Team captain",
+      img: m("persona-allan.webp"),
       about: "Comes with friends for a fun night out, answers for the team on his own phone, and wants to know where they stand.",
       frustrations: ["Small text on a far-away screen", "Lost answers when the signal drops", "Disputes over scoring"],
       solution: "Join with a PIN and a team name, no app download. Answers can change until he locks them in, a big venue screen, and a way to flag a mark he disagrees with.",
@@ -127,6 +129,7 @@ const study = {
     groups: [
       {
         who: "The quiz host (Gathoni)",
+        img: m("persona-gathoni.webp"),
         questions: [
           { q: "Walk me through a quiz week, from planning a night to packing up after it.", heard: "Most of the week goes into writing and checking questions. The night itself is fun. It's the prep and the marking that wear me out." },
           { q: "What happens to your questions after a night is over?", heard: "They sit in old files. I'd love to reuse the good ones, but I can't remember which venue has already heard what." },
@@ -135,6 +138,7 @@ const study = {
       },
       {
         who: "The team captain (Allan)",
+        img: m("persona-allan.webp"),
         questions: [
           { q: "How does your team get started when you arrive at a quiz night?", heard: "If joining takes more than a minute, we lose interest. Scan, name the team, play. No app downloads." },
           { q: "Where do you look during a round, and what do you need to see?", heard: "Up at the big screen for the question and the timer, then down at the phone to answer. If the text is small, the back tables can't read it." },
