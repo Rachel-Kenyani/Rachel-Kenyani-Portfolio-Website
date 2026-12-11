@@ -6069,3 +6069,20 @@ html:has(.cs-page--quiz) .up__label { background: #1d1a78; }
   .compare--matrix tbody td.compare__ours::before { grid-column: 1 / -1; }
 }
 @media (max-width: 360px) { .karibu__mark { font-size: 1.25rem; } }
+
+/* Product gallery: arrows and a progress bar show it scrolls sideways */
+.scroller__controls { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.scroller__track { position: relative; flex: 1; height: 4px; border-radius: 99px; background: rgba(31, 23, 25, 0.1); overflow: hidden; }
+.scroller__track span { position: absolute; top: 0; bottom: 0; border-radius: inherit; background: var(--rk-cool, var(--emerald)); transition: left 0.15s linear; }
+.scroller__btn {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; flex: none;
+  border: 1.5px solid color-mix(in srgb, var(--rk-cool, var(--emerald)) 40%, transparent); border-radius: 50%;
+  background: #fff; color: var(--rk-cool, var(--emerald)); cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s;
+}
+.scroller__btn:hover:not(:disabled) { background: var(--rk-cool, var(--emerald)); color: #fff; }
+.scroller__btn:disabled { opacity: 0.35; cursor: default; }
+.scroller__btn:focus-visible, .gallery__row:focus-visible { outline: 3px solid var(--rk-cool, var(--emerald)); outline-offset: 3px; }
+.cs .gallery__row { scrollbar-width: none; }
+.cs .gallery__row::-webkit-scrollbar { display: none; }
+

@@ -13,6 +13,61 @@ import { homeMenuLinks } from "../data/menu.js";
 const HOME_LINKS = homeMenuLinks(false);
 
 /** The sections a case study can have, in page order. Research sections appear only when the study has them. */
+/** Horizontal gallery with prev/next arrows and a progress bar, so it reads as scrollable. */
+function GalleryScroller({ tone, children }) {
+  const rowRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(1);
+  const [edges, setEdges] = useState({ start: true, end: false });
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return undefined;
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      setProgress(max > 0 ? row.scrollLeft / max : 0);
+      setVisible(row.scrollWidth ? row.clientWidth / row.scrollWidth : 1);
+      setEdges({ start: row.scrollLeft <= 4, end: row.scrollLeft >= max - 4 });
+    };
+    update();
+    row.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      row.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  const move = (direction) => {
+    const row = rowRef.current;
+    const item = row?.firstElementChild;
+    const step = item ? item.getBoundingClientRect().width + 24 : row.clientWidth * 0.8;
+    row?.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+  const scrollable = visible < 0.99;
+
+  return (
+    <div className="scroller">
+      <div ref={rowRef} className={`gallery__row gallery__row--${tone}`} tabIndex={0} aria-label="Product screens, scroll sideways">
+        {children}
+      </div>
+      {scrollable && (
+        <div className="scroller__controls">
+          <div className="scroller__track" aria-hidden="true">
+            <span style={{ width: `${Math.max(visible, 0.12) * 100}%`, left: `${progress * (1 - Math.max(visible, 0.12)) * 100}%` }} />
+          </div>
+          <button type="button" className="scroller__btn" onClick={() => move(-1)} disabled={edges.start} aria-label="Previous screens">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+          <button type="button" className="scroller__btn" onClick={() => move(1)} disabled={edges.end} aria-label="Next screens">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function contentsFor(study) {
   return [
     { id: "summary", label: "Overview" },
@@ -316,14 +371,14 @@ export default function CaseStudy({ study }) {
             <h2 id="gallery-title">The product</h2>
             <p>{study.galleryIntro}</p>
           </Reveal>
-          <div className={`gallery__row gallery__row--${study.tone}`}>
-            {study.gallery.map((shot, i) => (
-              <Reveal key={shot.src} delay={i * 0.08} className={`gallery__item gallery__item--${shot.frame || "phone"}${themed ? " gallery__item--lift" : ""}`}>
+          <GalleryScroller tone={study.tone}>
+            {study.gallery.map((shot) => (
+              <div key={shot.src} className={`gallery__item gallery__item--${shot.frame || "phone"}${themed ? " gallery__item--lift" : ""}`}>
                 <Shot shot={shot} />
                 <p className="caption">{shot.caption}</p>
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </GalleryScroller>
         </section>
 
         <section id="built" className="cs-band cs-band--burgundy built" aria-labelledby="built-title">
