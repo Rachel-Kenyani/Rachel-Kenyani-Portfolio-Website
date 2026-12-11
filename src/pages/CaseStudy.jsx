@@ -7,13 +7,28 @@ import { trackEvent } from "../lib/analytics.js";
 import Cursor from "../components/Cursor.jsx";
 import SiteMenu from "../components/SiteMenu.jsx";
 import Tuongee from "../components/Tuongee.jsx";
+import { CaseContents, Competitors, Insights, Interviews, JourneyMap, Personas } from "../components/CaseResearch.jsx";
+import { homeMenuLinks } from "../data/menu.js";
 
-const CASES = [
-  { key: "arithmetick", name: "ArithmeTick", href: "/projects/arithmetick" },
-  { key: "quiz", name: "Quiz Night Drama", href: "/projects/quiz-night-drama" },
-];
+const HOME_LINKS = homeMenuLinks(false);
 
-const FACT_ICONS = { Client: "home", Role: "person", Timeline: "calendar", "Built with": "tools", Status: "pulse" };
+/** The sections a case study can have, in page order. Research sections appear only when the study has them. */
+function contentsFor(study) {
+  return [
+    { id: "summary", label: "Overview" },
+    { id: "problem", label: "The problem" },
+    study.personas && { id: "personas", label: "Who it's for" },
+    study.interviews && { id: "interviews", label: "Interviews" },
+    study.journey && { id: "journey", label: "User journey" },
+    study.insights && { id: "insights", label: "Key insights" },
+    study.competitors && { id: "competitors", label: "Competitive analysis" },
+    { id: "decisions", label: "Key decisions" },
+    { id: "product", label: "The product" },
+    { id: "built", label: "How I built it" },
+    { id: "results", label: study.resultsTitle },
+  ].filter(Boolean);
+}
+
 
 function Shot({ shot }) {
   return shot.frame === "browser" ? <Browser src={shot.src} alt={shot.alt} /> : <Phone src={shot.src} alt={shot.alt} className={shot.frame === "tablet" ? "phone--tablet" : ""} />;
@@ -133,80 +148,70 @@ export default function CaseStudy({ study }) {
       </a>
       <Cursor />
       <div className={themed ? `cs-page cs-page--mint cs-page--${study.theme}` : undefined}>
-      <header className={`cs-hero cs-hero--${study.tone}`}>
-        <SiteMenu
-          current={study.navKey}
-          links={[
-            { label: "Home", href: "/" },
-            { label: "All work", href: "/#work" },
-            ...CASES.map((item) => ({ key: item.key, label: item.name, href: item.href })),
-            { label: "Let's talk", href: "#contact" },
-          ]}
-        />
-        <div className="cs-hero__body">
-          <div className="cs-hero__text">
-            <p className="cs-hero__status">{study.status}</p>
-            <h1 id="case-title">{study.name}</h1>
-            <p className="cs-hero__lede">{study.lede}</p>
-            {study.heroLinks && (
-              <div className="cs-hero__links">
-                {study.heroLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    className={`cs-hero__link${link.primary ? " cs-hero__link--primary" : ""}`}
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => trackEvent("outbound_click", { link_url: link.href, link_location: "case_hero" })}
-                  >
-                    {link.label}
-                    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                      <path d="M7 13 13 7M8 7h5v5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <span className="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-          <div className={`case-hero__art case-hero__art--${study.tone}`}>
-            {!themed && <Kiondo className="case-hero__kiondo" tone="white" />}
-            {study.heroArt}
+      <header className={`case-top case-top--${study.theme || study.tone}`}>
+        <SiteMenu current={study.navKey} links={HOME_LINKS} fixed />
+        <div className="case-top__intro">
+          <p className="case-top__name">{study.name}</p>
+          <h1 id="case-title">
+            <span className="visually-hidden">{study.name}: </span>
+            {study.tagline} <span className="case-top__accent">{study.accent}</span>
+          </h1>
+          <p className="case-top__lede">{study.lede}</p>
+        </div>
+        <div className="case-top__bento">
+          <div className={`case-top__tile case-top__tile--art case-hero__art case-hero__art--${study.tone}`}>{study.heroArt}</div>
+          {study.brand?.logo ? (
+            <div className="case-top__tile case-top__tile--logo">
+              <img src={study.brand.logo} alt={study.brand.logoAlt} />
+            </div>
+          ) : (
+            <div className="case-top__tile case-top__tile--brand">
+              <span>{study.name}</span>
+            </div>
+          )}
+          <div className="case-top__tile case-top__tile--status">
+            <p className="research__label">Status</p>
+            <p>{study.status}</p>
           </div>
         </div>
       </header>
 
-      <main id="case" className={`cs case--${study.tone}`} aria-labelledby="case-title">
-        <section className="cs-band cs-band--sand" aria-label="Summary">
+      <CaseContents items={contentsFor(study)} />
+      <main id="case" className={`cs cs--toc case--${study.tone}`} aria-labelledby="case-title">
+        <section id="summary" className="cs-band cs-band--sand" aria-label="Summary">
         {themed ? (
-          <Reveal className="facts">
-            <ul className="facts__row">
-              {study.facts.map(([label, value]) => (
-                <li key={label} className={`fact card card--lift fact--${label.toLowerCase().replace(/\s+/g, "-")}`}>
-                  <CaseIcon name={FACT_ICONS[label] || "pulse"} className="fact__icon" />
-                  <span className="fact__label">{label}</span>
-                  {label === "Built with" ? (
-                    <span className="fact__chips">
-                      {value.split(", ").map((tool) => (
-                        <span key={tool}>{tool}</span>
-                      ))}
-                    </span>
-                  ) : (
-                    <span className="fact__value">{value}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <div className="delivered">
-              <h2 className="delivered__title">
-                <CaseIcon name="gift" />
-                What I delivered
-              </h2>
-              <ul className="delivered__list">
-                {study.deliveredItems.map((item) => (
-                  <li key={item}>{item}</li>
+          <Reveal className="case-details">
+            <div className="case-details__card">
+              <h2 className="research__label">Project details</h2>
+              <dl>
+                {study.facts.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
                 ))}
-              </ul>
+              </dl>
+            </div>
+            <div className="case-details__role">
+              <h2 className="research__label">What I delivered</h2>
+              <p>{study.delivered}</p>
+              {study.heroLinks && (
+                <div className="case-details__links">
+                  {study.heroLinks.map((link) => (
+                    <a
+                      key={link.href}
+                      className={`case-details__link${link.primary ? " case-details__link--primary" : ""}`}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => trackEvent("outbound_click", { link_url: link.href, link_location: "case_details" })}
+                    >
+                      {link.label}
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </Reveal>
         ) : (
@@ -227,22 +232,7 @@ export default function CaseStudy({ study }) {
         )}
         </section>
 
-        <section className={`cs-band cs-band--${study.tone}-soft gallery`} aria-labelledby="gallery-title">
-          <Reveal className="section-head">
-            <h2 id="gallery-title">The product</h2>
-            <p>{study.galleryIntro}</p>
-          </Reveal>
-          <div className={`gallery__row gallery__row--${study.tone}`}>
-            {study.gallery.map((shot, i) => (
-              <Reveal key={shot.src} delay={i * 0.08} className={`gallery__item gallery__item--${shot.frame || "phone"}${themed ? " gallery__item--lift" : ""}`}>
-                <Shot shot={shot} />
-                <p className="caption">{shot.caption}</p>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section className="cs-band cs-band--green prose" aria-labelledby="problem-title">
+        <section id="problem" className="cs-band cs-band--green prose" aria-labelledby="problem-title">
           {study.problemParts && themed ? (
             <>
               <Reveal>
@@ -279,7 +269,13 @@ export default function CaseStudy({ study }) {
           )}
         </section>
 
-        <section className="cs-band cs-band--cream decisions" aria-labelledby="decisions-title">
+        {study.personas && <Personas personas={study.personas} intro={study.personasIntro} />}
+        {study.interviews && <Interviews interviews={study.interviews} />}
+        {study.journey && <JourneyMap journey={study.journey} />}
+        {study.insights && <Insights insights={study.insights} />}
+        {study.competitors && <Competitors competitors={study.competitors} />}
+
+        <section id="decisions" className="cs-band cs-band--cream decisions" aria-labelledby="decisions-title">
           <Reveal className="section-head">
             <h2 id="decisions-title">Key decisions</h2>
             <p>{study.decisionsIntro}</p>
@@ -313,45 +309,24 @@ export default function CaseStudy({ study }) {
             </Reveal>
           ))}
 
-          {study.minor && themed && (
-            <div className="calls">
-              <h3 className="calls__title">Smaller calls that mattered</h3>
-              <ul className="calls__list">
-                {study.minor.map((item, i) => (
-                  <Reveal as="li" key={item.title} delay={i * 0.1} className="call card card--accent">
-                    <span className="call__icon">
-                      <CaseIcon name={study.minorIcons?.[i] || "pulse"} />
-                    </span>
-                    <h4>{item.title}</h4>
-                    <p>{item.what}</p>
-                    <p className="call__cost">
-                      <CaseIcon name="scale" />
-                      <span>
-                        <b>Trade-off:</b> {item.cost}
-                      </span>
-                    </p>
-                  </Reveal>
-                ))}
-              </ul>
-            </div>
-          )}
-          {study.minor && !themed && (
-            <Reveal className={`minor${card("lift")}`}>
-              <h3>Smaller calls that mattered</h3>
-              <ul>
-                {study.minor.map((item) => (
-                  <li key={item.title}>
-                    <h4>{item.title}</h4>
-                    <p>{item.what}</p>
-                    <p className="minor__cost">Trade-off: {item.cost}</p>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          )}
         </section>
 
-        <section className="cs-band cs-band--burgundy built" aria-labelledby="built-title">
+        <section id="product" className={`cs-band cs-band--${study.tone}-soft gallery`} aria-labelledby="gallery-title">
+          <Reveal className="section-head">
+            <h2 id="gallery-title">The product</h2>
+            <p>{study.galleryIntro}</p>
+          </Reveal>
+          <div className={`gallery__row gallery__row--${study.tone}`}>
+            {study.gallery.map((shot, i) => (
+              <Reveal key={shot.src} delay={i * 0.08} className={`gallery__item gallery__item--${shot.frame || "phone"}${themed ? " gallery__item--lift" : ""}`}>
+                <Shot shot={shot} />
+                <p className="caption">{shot.caption}</p>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section id="built" className="cs-band cs-band--burgundy built" aria-labelledby="built-title">
           {study.builtSteps && themed ? (
             <>
               <Reveal>
@@ -380,7 +355,7 @@ export default function CaseStudy({ study }) {
           )}
         </section>
 
-        <section className="cs-band cs-band--pink-soft prose" aria-labelledby="results-title">
+        <section id="results" className="cs-band cs-band--pink-soft prose" aria-labelledby="results-title">
           {study.testing && themed ? (
             <>
               <Reveal>
@@ -408,13 +383,6 @@ export default function CaseStudy({ study }) {
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                </div>
-                <div className="pending-note">
-                  <CaseIcon name="hourglass" />
-                  <p>
-                    <b>{study.testing.pendingTitle || "Results pending"}</b>
-                    {study.testing.pending}
-                  </p>
                 </div>
               </Reveal>
             </>

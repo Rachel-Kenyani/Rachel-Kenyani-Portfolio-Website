@@ -9,8 +9,10 @@ const study = {
   tone: "pink",
   theme: "quiz",
   heroLinks: [
-    { label: "Try It Out", href: "https://quiz-night-drama.vercel.app/login", primary: true },
+    { label: "Try It Out", href: "https://quiz-night-drama.vercel.app", primary: true },
   ],
+  tagline: "Quiz nights, minus the",
+  accent: "chaos",
   status: "Live with a Kenyan quiz club",
   lede: "A pub-quiz system for Quiznight Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
   heroArt: (
@@ -42,7 +44,7 @@ const study = {
       icon: "gap",
       title: "Where the host started",
       lead: "The host ran their nights on quiz.com and kept hitting its limits.",
-      text: "They wanted to own their data, generate questions with AI, and build new nights from questions they'd already asked. Later, they want to sell the tool to other hosts.",
+      text: "They wanted to own their data, generate questions with AI, and build new nights from questions they'd already asked.",
     },
     {
       icon: "pen",
@@ -77,8 +79,6 @@ const study = {
       "simpler ways for teams to join",
       "anything to fix before the host offers it to other clubs",
     ],
-    pendingTitle: "Quote from the Quiznight Drama host, pending",
-    pending: "I'll add their words here once the first nights have run.",
   },
   galleryIntro: "Real screens from a test night: the host's tools, the venue screen and a team's phone.",
   gallery: [
@@ -94,7 +94,7 @@ const study = {
       <p>
         The host ran their nights on quiz.com and kept hitting its limits. They wanted to own
         their data, generate questions with AI, and build new nights from questions they'd
-        already asked. Later, they want to sell the tool to other hosts.
+        already asked.
       </p>
       <p>
         The client told me how they ran a night and where it hurt. Turning that into a product
@@ -103,6 +103,170 @@ const study = {
       </p>
     </>
   ),
+  personasIntro: "A quiz night has two sides: the host running the room, and the teams playing in it.",
+  personas: [
+    {
+      tag: "The host",
+      name: "Gathoni, 29",
+      role: "Quiz host",
+      about: "Runs weekly quiz nights at bars and venues, writes or sources every question, and runs the night from a phone in a loud room.",
+      frustrations: ["Limits of off-the-shelf quiz tools", "Rewriting questions every week", "Scoring by hand between rounds"],
+      solution: "AI drafts questions she reviews, a question bank that remembers each venue, and one phone to run the whole night, with marking done for her.",
+    },
+    {
+      tag: "The player",
+      name: "Allan, 27",
+      role: "Team captain",
+      about: "Comes with friends for a fun night out, answers for the team on his own phone, and wants to know where they stand.",
+      frustrations: ["Small text on a far-away screen", "Lost answers when the signal drops", "Disputes over scoring"],
+      solution: "Join with a PIN and a team name, no app download. Answers can change until he locks them in, a big venue screen, and a way to flag a mark he disagrees with.",
+    },
+  ],
+  interviews: {
+    intro: "I started with the host, who knew where the nights hurt, then spoke with team captains about what makes a night fun or frustrating.",
+    groups: [
+      {
+        who: "The quiz host (Gathoni)",
+        questions: [
+          { q: "Walk me through a quiz week, from planning a night to packing up after it.", heard: "Most of the week goes into writing and checking questions. The night itself is fun. It's the prep and the marking that wear me out." },
+          { q: "What happens to your questions after a night is over?", heard: "They sit in old files. I'd love to reuse the good ones, but I can't remember which venue has already heard what." },
+          { q: "Where did the tools you've used fall short?", heard: "quiz.com was quick to start, but the data wasn't mine and I couldn't rebuild a night from past questions. I'd also like to offer this to other hosts." },
+        ],
+      },
+      {
+        who: "The team captain (Allan)",
+        questions: [
+          { q: "How does your team get started when you arrive at a quiz night?", heard: "If joining takes more than a minute, we lose interest. Scan, name the team, play. No app downloads." },
+          { q: "Where do you look during a round, and what do you need to see?", heard: "Up at the big screen for the question and the timer, then down at the phone to answer. If the text is small, the back tables can't read it." },
+          { q: "What makes you come back next week, and what puts you off?", heard: "Seeing the scoreboard after every round keeps it tense. Unfair marking with no way to argue it is what puts us off." },
+        ],
+      },
+    ],
+  },
+  journey: {
+    label: "User journey",
+    title: "From a PIN to",
+    accent: "the final scores",
+    intro: "A team's night is short and loud: join, wait, answer, argue a mark if they must, and see where they finished. Every step works on a phone with one hand while holding a drink.",
+    steps: [
+      {
+        title: "Join the night",
+        short: "A PIN and a team name. No app.",
+        screen: m("phone-join.webp"),
+        alt: "The join screen on a team's phone",
+        detail: "Allan types the PIN from the venue screen and names his team. There's no download or account, so the team is in before the first round starts.",
+      },
+      {
+        title: "Get a character",
+        short: "A card and a code for switching phones.",
+        screen: m("phone-waiting-catniss.webp"),
+        alt: "A team's card while waiting for the host",
+        detail: "Each team gets a character and a code, so if Allan's battery dies, a teammate can carry on from their phone.",
+      },
+      {
+        title: "Read it on the big screen",
+        short: "The question and timer for the whole room.",
+        screen: m("screen-question-timer.webp"),
+        alt: "The venue screen showing a question with a timer",
+        frame: "browser",
+        detail: "Gathoni starts the round from her phone. The venue screen shows the question and timer, sized to be read from the back of a noisy room.",
+      },
+      {
+        title: "Answer and lock in",
+        short: "Change the answer until it's locked.",
+        screen: m("phone-question.webp"),
+        alt: "A question on a team's phone",
+        wide: true,
+        detail: "The team talks it through and Allan answers on his phone. They can change their minds until they lock it in, and answers are saved if the signal drops.",
+      },
+      {
+        title: "Wait for the marks",
+        short: "A quick poll while the host marks.",
+        screen: m("phone-round-marked.webp"),
+        alt: "A poll shown while the host marks a round",
+        detail: "While Gathoni marks the round, teams answer a quick poll. If Allan disagrees with a mark, he flags it with a note for her to settle.",
+      },
+      {
+        title: "See the final scores",
+        short: "Standings once every flag is settled.",
+        screen: m("phone-ended.webp"),
+        alt: "The end-of-night screen on a team's phone",
+        detail: "Final standings lock only after every flag is settled, so the winners are clear and the argument at the bar is already over.",
+      },
+    ],
+  },
+  insights: [
+    {
+      title: "Preparation is the real bottleneck",
+      text: "The night itself runs fine; the hours of question writing before it don't.",
+      ledTo: "added AI help for drafting questions, which the host reviews and edits.",
+    },
+    {
+      title: "Questions are an asset, not a one-off",
+      text: "Every night produces questions the host wants to reuse and build on.",
+      ledTo: "built a question bank so new nights can be assembled from past ones.",
+    },
+    {
+      title: "The room runs on one screen",
+      text: "Teams look up together for the question, the timer and the scores.",
+      ledTo: "designed a venue screen in sync with the host and every team's phone.",
+    },
+    {
+      title: "Each club's data has to stay its own",
+      text: "The host wants to offer the tool to other clubs, who mustn't see each other's questions or teams.",
+      ledTo: "built it so many clubs can share one system with their data kept apart.",
+    },
+  ],
+  competitors: {
+    product: "Quiz Night Drama",
+    intro: "I benchmarked Quiz Night Drama against three live-quiz tools on how a weekly pub quiz is planned, played and kept.",
+    matrix: {
+      products: ["quiz.com", "Kahoot!", "Mentimeter", "Quiz Night Drama"],
+      rows: [
+        { dimension: "Built for", values: ["Quick live quizzes", "Classrooms and events", "Meetings and talks", "Weekly pub quizzes"] },
+        { dimension: "Question writing", values: ["Manual, some AI", "Manual, some AI", "Manual", "AI drafts the host approves"] },
+        { dimension: "Reusing past nights", values: ["Limited", "Copy a quiz", "Copy a deck", "Question bank that remembers each venue"] },
+        { dimension: "Scoring disputes", values: ["None", "None", "None", "Teams flag, host settles"] },
+        { dimension: "Data ownership", values: ["On their platform", "On their platform", "On their platform", "The club's own, kept apart"] },
+      ],
+    },
+    swot: [
+      {
+        title: "Strengths",
+        items: [
+          ["Made for the format", "multi-round team play, a venue screen and a host phone in one system"],
+          ["Less prep", "AI drafts questions and a bank reuses past ones"],
+          ["Fair play", "visible marking rules and a dispute flow"],
+          ["Own data", "each club's questions and teams stay separate"],
+        ],
+      },
+      {
+        title: "Weaknesses",
+        items: [
+          ["Unproven", "no full quiz nights run on it yet"],
+          ["Signal dependent", "teams need mobile data or venue Wi-Fi"],
+          ["One host so far", "built around one club's routine"],
+        ],
+      },
+      {
+        title: "Opportunities",
+        items: [
+          ["Other clubs", "the host plans to offer it to other quiz hosts"],
+          ["Easy switching", "imports from quiz.com and spreadsheets"],
+          ["Venue partnerships", "bars that want a regular quiz night"],
+        ],
+      },
+      {
+        title: "Threats",
+        items: [
+          ["Big players", "Kahoot! and quiz.com are well known and free to start"],
+          ["AI costs", "question drafting and checks cost money per night"],
+          ["Habit", "hosts used to their current tools may not switch"],
+        ],
+      },
+    ],
+    fit: "Quiz Night Drama is built for the host's weekly routine: AI-assisted question writing, a reusable question bank, team play on phones and a venue screen, with each club's data kept separate.",
+  },
   decisionsIntro:
     "A quiz night is a room full of people who remember questions, argue about marks and want results right away. These decisions came from designing for that room.",
   decisions: [
@@ -170,10 +334,6 @@ const study = {
       <p>
         Next, I'll watch the first real nights, then make the changes they show are needed, like
         simplifying how teams join, before the host offers it to other clubs.
-      </p>
-      <p className="pending">
-        <b>Quote from the Quiznight Drama host, pending</b>
-        I'll add their words here once the first nights have run.
       </p>
     </>
   ),
