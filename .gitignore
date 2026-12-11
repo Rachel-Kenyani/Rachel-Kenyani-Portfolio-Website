@@ -25,3 +25,5 @@ dist-ssr
 
 # Design-review working files
 .impeccable/
+
+.env

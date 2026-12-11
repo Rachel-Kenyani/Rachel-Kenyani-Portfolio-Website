@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import App from "./App.jsx";
 import BackToTop from "./components/BackToTop.jsx";
+import ContactModal from "./components/ContactModal.jsx";
 import CvModal from "./components/CvModal.jsx";
 import { useMotionPaused } from "./lib/motion.js";
 import ArithmeTickCaseStudy from "./pages/ArithmeTickCaseStudy.jsx";
@@ -28,6 +29,7 @@ export default function Root() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <CvModal />
+        <ContactModal />
         <BackToTop />
       </BrowserRouter>
     </MotionConfig>
