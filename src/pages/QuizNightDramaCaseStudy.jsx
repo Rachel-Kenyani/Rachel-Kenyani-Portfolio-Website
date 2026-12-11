@@ -23,11 +23,13 @@ const study = {
     <div className="devices devices--quiz">
       <Browser
         className="devices__browser"
+        eager
         src={m("screen-question-timer.webp")}
         alt="The venue screen showing a question, four answers and a countdown"
       />
       <Phone
         className="devices__phone"
+        eager
         src={m("phone-question.webp")}
         alt="A team's phone showing the same question"
       />

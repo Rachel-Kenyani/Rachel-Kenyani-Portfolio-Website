@@ -93,16 +93,16 @@ export function BeadProgress() {
 }
 
 /** A real screenshot in a light phone frame. */
-export function Phone({ src, alt, className = "" }) {
+export function Phone({ src, alt, className = "", eager = false }) {
   return (
     <figure className={`phone ${className}`}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
+      <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />
     </figure>
   );
 }
 
 /** A real screenshot in a light browser frame. */
-export function Browser({ src, alt, className = "" }) {
+export function Browser({ src, alt, className = "", eager = false }) {
   return (
     <figure className={`browser ${className}`}>
       <span className="browser__bar" aria-hidden="true">
@@ -110,7 +110,7 @@ export function Browser({ src, alt, className = "" }) {
         <i />
         <i />
       </span>
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
+      <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />
     </figure>
   );
 }
