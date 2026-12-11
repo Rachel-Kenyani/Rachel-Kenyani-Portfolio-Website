@@ -679,24 +679,23 @@ function Home() {
               then build what I design, so what I hand over actually works.
             </p>
             <p>
-              My background is in tailoring. As a seamstress I drafted patterns
-              and constructed garments to precise measurements, and that
-              discipline shapes how I approach software: sound structure,
-              careful attention to the edges where parts meet, and components
-              built to be reused.
+              I design and build web and mobile products for EdTech, SaaS,
+              sustainability and nonprofit teams. My work runs end to end, from
+              research, user flows and design systems to the interfaces, APIs
+              and data behind them, so my design decisions are grounded in how
+              the whole product works.
             </p>
             <p>
-              I moved into tech through a software development bootcamp, where
+              I came into tech through a software development bootcamp, where
               my creative side pulled me towards design. Since then I have kept
               learning on the job and on my own, shipping real products and
               growing my design and engineering skills together.
             </p>
             <p>
-              Today I design and build web and mobile products for EdTech, SaaS,
-              sustainability and nonprofit teams. My work runs end to end, from
-              research, user flows and design systems to the interfaces, APIs
-              and data behind them, so my design decisions are grounded in how
-              the whole product works.
+              Before all of this I was a seamstress, drafting patterns and
+              sewing garments to precise measurements. I still think like one:
+              sound structure, care at the seams where parts meet, and pieces
+              cut to be reused.
             </p>
             <dl className="numbers numbers--tape">
               {NUMBERS.map((item) => (
