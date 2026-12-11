@@ -6095,3 +6095,29 @@ html:has(.cs-page--quiz) .up__label { background: #1d1a78; }
 .cs-page--quiz .steps__dots span { background: #f3c4ec; }
 .cs-page--quiz .steps__dots span.is-active { background: #1d1a78; }
 
+@media (max-width: 760px) {
+  /* Industries: a tidy left-aligned wrap */
+  .about > .industries .industries__list { justify-content: flex-start; gap: 6px 0; }
+  .industries__list li { font-size: 1.45rem; }
+
+  /* Footer: keep the cowries clear of the text and the back-to-top button */
+  .tuongee__cowrie--mid, .tuongee__cowrie--small { display: none; }
+  .tuongee__cowrie--big { width: 180px; right: -70px; bottom: -80px; opacity: 0.5; }
+  .tuongee__copy { padding-right: 76px; }
+}
+@media (max-width: 640px) {
+  /* Experience: keep the cowrie marker clear of the dates */
+  .job > :not(.job__cord) { padding-left: 14px; }
+}
+@media (max-width: 760px) {
+  .about > .industries .industries__list, .industries__list { gap: 2px 18px; }
+  .industries__list li + li::before { display: none; }
+}
+@media (max-width: 640px) {
+  /* Centre the cowrie on the leather cord on phones */
+  .job::before { left: -55px; }
+}
+@media (max-width: 640px) {
+  /* Centre the knot on the cord on phones */
+  .job::after, .job:nth-child(even)::after { left: -38px; }
+}
