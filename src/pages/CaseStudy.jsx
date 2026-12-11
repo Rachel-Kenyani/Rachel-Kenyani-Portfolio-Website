@@ -180,7 +180,6 @@ function DecisionSteps({ decisions }) {
  */
 export default function CaseStudy({ study }) {
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
     document.title = `${study.name} case study | Rachel Kenyani`;
   }, [study.name]);
 
