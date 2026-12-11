@@ -6029,3 +6029,43 @@ html:has(.cs-page--quiz) .up__label { background: #1d1a78; }
 .journey-zoom__btn--prev { left: 12px; top: 50%; translate: 0 -50%; }
 .journey-zoom__btn--next { right: 12px; top: 50%; translate: 0 -50%; }
 .journey-modal:has(.journey-zoom) .cv-modal__inner { overflow: hidden; }
+
+/* ---------- Mobile pass ---------- */
+@media (max-width: 760px) {
+  /* Name and actions share one row */
+  .karibu__nav { flex-wrap: nowrap; }
+  .karibu__mark { white-space: nowrap; font-size: clamp(1.35rem, 1rem + 2.2vw, 1.6rem); }
+  .karibu__nav > * { min-width: 0; }
+
+  /* Back to top: the button alone, no label over the content */
+  .up { width: 60px; height: 60px; }
+  .up__cowrie { width: 36px; height: 36px; }
+  .up__label { display: none; }
+
+  /* Comparison matrix: one card per dimension instead of a sideways table */
+  .compare--matrix { overflow: visible; padding: 0; }
+  .compare--matrix table { min-width: 0; }
+  .compare--matrix :is(table, tbody, tr, th, td) { display: block; width: auto; }
+  .compare--matrix thead { display: none; }
+  .compare--matrix tbody { display: grid; gap: 14px; }
+  .compare--matrix tbody tr { border-radius: 18px; background: #fff; border: 1px solid rgba(31, 23, 25, 0.1); overflow: hidden; }
+  .compare--matrix tbody th { padding: 14px 16px 6px; white-space: normal; border: 0; }
+  .compare--matrix tbody td { display: grid; grid-template-columns: 7.5rem 1fr; gap: 10px; padding: 8px 16px; border: 0; }
+  .compare--matrix tbody td::before { content: attr(data-label); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); padding-top: 2px; }
+  .compare--matrix tbody td.compare__ours { grid-template-columns: 7.5rem auto 1fr; align-items: start; border-radius: 0; padding-block: 12px; }
+  .compare--matrix tbody td.compare__ours::before { color: rgba(255, 255, 255, 0.8); grid-row: 1; }
+  .compare--matrix tbody tr:hover :is(th, td):not(.compare__ours) { background: none; }
+}
+@media (max-width: 440px) {
+  .karibu__nav .menu-btn > span:not(.menu-btn__icon) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .compare--matrix tbody td.compare__ours { grid-template-columns: 7.5rem 18px minmax(0, 1fr); gap: 8px; border-inline: 0; }
+  .compare--matrix tbody td.compare__ours::before { color: var(--rk-cool); }
+  .compare--matrix tbody td.compare__ours svg { margin-top: 3px; }
+}
+@media (max-width: 760px) {
+  .compare--matrix tbody td.compare__ours { display: grid !important; grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; row-gap: 4px; }
+  .compare--matrix tbody td.compare__ours::before { grid-column: 1 / -1; }
+}
+@media (max-width: 360px) { .karibu__mark { font-size: 1.25rem; } }
