@@ -724,8 +724,8 @@ function Home() {
           <Reveal className="section-head">
             <h2 id="work-title">Selected Work</h2>
             <p>
-              Explore my latest products, which I designed and built on my own
-              from first research to the live app.
+              Explore my latest products, which I took from first research
+              and design through to the live app.
             </p>
           </Reveal>
           <div className="work2__grid">
