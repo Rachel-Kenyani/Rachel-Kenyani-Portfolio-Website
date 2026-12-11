@@ -84,7 +84,8 @@ export default function AccessibilityPanel() {
       <button
         ref={buttonRef}
         type="button"
-        className="a11y-btn"
+        className="a11y-btn a11y-btn--icon"
+        data-tooltip="Accessibility settings"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}

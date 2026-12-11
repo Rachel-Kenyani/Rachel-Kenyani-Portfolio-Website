@@ -191,7 +191,7 @@ export function SiteNav({ current }) {
           </li>
           <li>
             <a className="nav__cv" href={CV_PATH} onClick={(event) => openCv(event, "nav")}>
-              CV
+              Resume
             </a>
           </li>
         </ul>
@@ -212,7 +212,7 @@ export function ContactActions({ location }) {
         {EMAIL}
       </a>
       <a className="btn btn--soft" href={CV_PATH} onClick={(event) => openCv(event, location)}>
-        View my CV <EyeIcon />
+        Resume <EyeIcon />
       </a>
     </div>
   );
@@ -222,15 +222,11 @@ export function SiteFoot() {
   return (
     <footer className="foot">
       <p>Rachel Kenyani, Design Engineer. Nairobi, open to remote and relocation.</p>
+      <p>© {new Date().getFullYear()} Rachel Kenyani. All rights reserved.</p>
       <ul>
         <li>
           <a href="https://www.linkedin.com/in/rachel-kenyani/" target="_blank" rel="noreferrer">
             LinkedIn
-          </a>
-        </li>
-        <li>
-          <a href="https://www.behance.net/rachelkenyani" target="_blank" rel="noreferrer">
-            Behance
           </a>
         </li>
       </ul>

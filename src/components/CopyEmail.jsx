@@ -27,7 +27,7 @@ export default function CopyEmail({ location }) {
 
   return (
     <button type="button" className={`copy-email ${copied ? "is-copied" : ""}`} onClick={copy}>
-      <span aria-live="polite">{copied ? "Copied! ✓" : "Email"}</span>
+      <span aria-live="polite">{copied ? "Copied! ✓" : "Add Email"}</span>
       {!copied && <MailIcon />}
       <span className="visually-hidden">{copied ? "" : `Copy ${EMAIL}`}</span>
     </button>

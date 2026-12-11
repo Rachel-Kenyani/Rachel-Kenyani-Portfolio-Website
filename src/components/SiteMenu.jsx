@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "../lib/motion.js";
 import { CV_PATH } from "./soft.jsx";
 import { openCv } from "../lib/cv.js";
+import { openContact } from "../lib/contact.js";
 import AccessibilityPanel from "./AccessibilityPanel.jsx";
 import { SOCIAL_LINKS as LINKS } from "../data/social.js";
 
@@ -51,6 +52,11 @@ export default function SiteMenu({ links, current, fixed = false }) {
   }, [open]);
 
   const close = () => setOpen(false);
+  // On desktop the bar shows Work and About directly; the full menu is for phones.
+  const primaryLinks = [
+    { label: "Work", hash: "#work" },
+    { label: "About", hash: "#about" },
+  ].map(({ label, hash }) => ({ label, href: links.find((link) => link.href.endsWith(hash))?.href ?? `/${hash}` }));
 
   return (
     <nav
@@ -61,6 +67,31 @@ export default function SiteMenu({ links, current, fixed = false }) {
         Rachel Kenyani
       </Link>
       <div className="nav-actions">
+        <ul className="nav-links">
+          {primaryLinks.map((link) => (
+            <li key={link.label}>
+              {link.href.startsWith("/") ? (
+                <Link className="nav-resume" to={link.href}>
+                  {link.label}
+                </Link>
+              ) : (
+                <a className="nav-resume" href={link.href}>
+                  {link.label}
+                </a>
+              )}
+            </li>
+          ))}
+          <li>
+            <a className="nav-resume" href={CV_PATH} onClick={(event) => openCv(event, "nav")}>
+              Resume
+            </a>
+          </li>
+          <li>
+            <a className="nav-resume" href="#contact" onClick={(event) => openContact(event, "nav")}>
+              Contact
+            </a>
+          </li>
+        </ul>
         <AccessibilityPanel />
         <button
           ref={buttonRef}
@@ -174,7 +205,18 @@ export default function SiteMenu({ links, current, fixed = false }) {
                       openCv(event, "menu");
                     }}
                   >
-                    CV
+                    Resume
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#contact"
+                    onClick={(event) => {
+                      close();
+                      openContact(event, "menu");
+                    }}
+                  >
+                    Contact Me
                   </a>
                 </li>
                 {LINKS.map((link) => (

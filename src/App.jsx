@@ -7,7 +7,6 @@ import {
   useTransform,
 } from "framer-motion";
 import { useReducedMotion } from "./lib/motion.js";
-import { openCv } from "./lib/cv.js";
 import { useSectionHash } from "./lib/useSectionHash.js";
 
 import Cursor from "./components/Cursor.jsx";
@@ -24,26 +23,29 @@ import {
   SystemIcon,
 } from "./components/ApproachIcons.jsx";
 import ProjectCard from "./components/ProjectCard.jsx";
-import { CV_PATH, EyeIcon, Kiondo, Reveal } from "./components/soft.jsx";
+import { Kiondo, Reveal } from "./components/soft.jsx";
 import { testimonials } from "./data/testimonials.js";
 import TestimonialDeck from "./components/TestimonialDeck.jsx";
 import JourneyRope from "./components/JourneyRope.jsx";
+import { homeMenuLinks } from "./data/menu.js";
+import { CaseContents } from "./components/CaseResearch.jsx";
 
 const MotionDiv = motion.div;
 const MotionSpan = motion.span;
 
 const mood = (file) => `/media/mood/${file}`;
 
-const MENU_LINKS = [
-  { label: "Home", href: "#top" },
-  { label: "About Me", href: "#about" },
-  { label: "Selected Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "How I design", href: "#approach" },
-  { label: "Services", href: "#services" },
-  { label: "Tools", href: "#skills" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Let's talk", href: "#contact" },
+const MENU_LINKS = homeMenuLinks(true);
+
+/** Every home section, for the "On this page" sidebar. */
+const HOME_CONTENTS = [
+  { id: "about", label: "About me" },
+  { id: "work", label: "Selected work" },
+  { id: "experience", label: "Where I've worked" },
+  { id: "approach", label: "How I design" },
+  { id: "services", label: "Services" },
+  { id: "skills", label: "Tools" },
+  { id: "testimonials", label: "Testimonials" },
 ];
 
 const MATS = [
@@ -55,6 +57,16 @@ const NUMBERS = [
   { value: "3+", label: "years designing and building products" },
   { value: "10+", label: "projects delivered" },
   { value: "4", label: "industries, from EdTech to sustainability" },
+];
+
+/** Skills in the About ticker: the full range, not one discipline. */
+const SKILL_WORDS = [
+  "Product Design",
+  "UX Research",
+  "Design Systems",
+  "Prototyping",
+  "Web & Mobile Development",
+  "Accessibility",
 ];
 
 const INDUSTRIES = ["EdTech", "SaaS", "Sustainability", "Nonprofit"];
@@ -82,8 +94,8 @@ const SERVICES = [
     icon: "M5 4l12 7-5 1.5L9.5 18z M13 13l5 5",
   },
   {
-    name: "Frontend development in React and React Native",
-    text: "I build what I design: accessible, responsive interfaces for web and mobile.",
+    name: "Web and mobile development",
+    text: "I build what I design, from accessible interfaces in React and React Native to the APIs and data behind them.",
     icon: "M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14",
   },
   {
@@ -301,7 +313,7 @@ const PROJECTS = [
     status: "In closed testing on Google Play",
     role: "Sole designer and mobile developer",
     focus:
-      "Offline Kenyan CBC maths for ages 6 to 10, physical co-play with bottle caps and fingers, Kenya Data Protection Act 2019 privacy choices, and Brijo the Owl in React Native and Expo",
+      "Offline-first Kenyan CBC maths for ages 6 to 10, physical co-play with bottle caps and fingers, Kenya Data Protection Act 2019 privacy choices, and Brijo the Owl in React Native and Expo",
     outcome: "Closed testing on Google Play with 12 testers",
     screens: [
       {
@@ -507,10 +519,41 @@ function Home() {
     const onScroll = () => {
       if (window.scrollY > 8) setShowIntro(true);
     };
+    // At the very top, trying to scroll further up brings the welcome back;
+    // scrolling down from it returns to the intro.
+    const atTop = () => window.scrollY <= 8;
+    const onWheel = (event) => {
+      if (!atTop()) return;
+      if (event.deltaY < -4) setShowIntro(false);
+      else if (event.deltaY > 4) setShowIntro(true);
+    };
+    let touchY = null;
+    const onTouchStart = (event) => {
+      touchY = event.touches[0]?.clientY ?? null;
+    };
+    const onTouchMove = (event) => {
+      const y = event.touches[0]?.clientY;
+      if (touchY === null || y === undefined || !atTop()) return;
+      if (y - touchY > 40) setShowIntro(false);
+      else if (touchY - y > 40) setShowIntro(true);
+    };
+    const onKey = (event) => {
+      if (!atTop() || event.target.closest?.("input, textarea, dialog")) return;
+      if (["ArrowUp", "PageUp", "Home"].includes(event.key)) setShowIntro(false);
+      else if (["ArrowDown", "PageDown", " "].includes(event.key)) setShowIntro(true);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("keydown", onKey);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
     };
   }, [reduce]);
   const swap = { duration: reduce ? 0.2 : 0.6, ease: [0.22, 1, 0.36, 1] };
@@ -589,43 +632,22 @@ function Home() {
                   each one from first research to production.
                 </p>
                 <div className="karibu__cta">
-                  <a
-                    className="karibu__cv"
-                    href={CV_PATH}
+                  <button
+                    type="button"
+                    className="karibu__replay"
                     tabIndex={showIntro ? 0 : -1}
-                    onClick={(event) => openCv(event, "hero")}
+                    onClick={() => setShowIntro(false)}
                   >
-                    View my CV
-                    <EyeIcon />
-                  </a>
+                    <span aria-hidden="true">↑</span> Back to the welcome
+                  </button>
                 </div>
               </div>
             </MotionDiv>
           </div>
-          {/* The strip arrives with the intro, so the welcome stays calm. */}
-          <MotionDiv
-            className="karibu__strip"
-            initial={false}
-            animate={
-              showIntro
-                ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: reduce ? 0 : 24 }
-            }
-            transition={{ duration: reduce ? 0.2 : 0.7, delay: showIntro && !reduce ? 0.3 : 0 }}
-            aria-hidden={!showIntro}
-          >
-            <Marquee
-              words={[
-                "Product Design",
-                "Design Systems",
-                "UI/UX",
-                "Front-end Engineering",
-              ]}
-            />
-          </MotionDiv>
         </MotionDiv>
       </header>
 
+      <CaseContents items={HOME_CONTENTS} />
       <main className="home">
         <section
           id="about"
@@ -823,6 +845,7 @@ function Home() {
               ))}
             </ul>
           </Reveal>
+          <Marquee className="section-ticker" words={SKILL_WORDS} />
         </section>
 
         <section
@@ -886,6 +909,7 @@ function Home() {
         >
           <Reveal className="section-head">
             <h2 id="testimonials-title">Testimonials</h2>
+            <p>Kind words from the people I've designed and built with. No bribes were involved.</p>
           </Reveal>
           <Reveal>
             <TestimonialDeck items={testimonials} />

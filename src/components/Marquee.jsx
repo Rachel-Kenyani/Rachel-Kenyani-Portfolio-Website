@@ -8,14 +8,21 @@ const wrap = (min, max, value) => {
   return ((((value - min) % range) + range) % range) + min;
 };
 
+/**
+ * Each half of the track repeats the word list this many times, so one half is always wider
+ * than the widest screen (2560px). The track loops by shifting exactly one half, so it never
+ * shows a gap before the first word comes round again.
+ */
+const REPEATS = 4;
+
 /** An endless ticker that speeds up with scroll velocity, then settles back. */
-export default function Marquee({ words, speed = 2 }) {
+export default function Marquee({ words, speed = 0.9, className = "" }) {
   const reduce = useReducedMotion();
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
   const smoothVelocity = useSpring(velocity, { damping: 50, stiffness: 400 });
-  const boost = useTransform(smoothVelocity, [0, 1000], [0, 4], { clamp: false });
+  const boost = useTransform(smoothVelocity, [0, 1000], [0, 1.5], { clamp: false });
   const x = useTransform(baseX, (value) => `${wrap(-50, 0, value)}%`);
 
   useAnimationFrame((_, delta) => {
@@ -28,12 +35,12 @@ export default function Marquee({ words, speed = 2 }) {
   });
 
   return (
-    <div className="marquee" aria-label={words.join(", ")}>
+    <div className={`marquee ${className}`.trim()} role="img" aria-label={words.join(", ")}>
       <MotionDiv className="marquee__track" style={{ x }} aria-hidden="true">
         {[0, 1].map((copy) => (
           <span key={copy}>
-            {words.map((word) => (
-              <span key={word}>
+            {Array.from({ length: REPEATS }, () => words).flat().map((word, index) => (
+              <span key={`${word}-${index}`}>
                 {word}
                 <i />
               </span>
