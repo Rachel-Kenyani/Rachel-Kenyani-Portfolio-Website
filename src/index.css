@@ -3343,6 +3343,11 @@ html[data-scene="emerald"] .home-bg::after {
 @media (max-width: 760px) {
   .about > .industries { grid-template-columns: 1fr; }
 }
+/* Laptops and up: keep all four industries on one line, scaling the type to fit */
+@media (min-width: 761px) {
+  .about > .industries .industries__list { flex-wrap: nowrap; white-space: nowrap; }
+  .about > .industries .industries__list li { font-size: clamp(1.3rem, 2.5vw, 2.5rem); }
+}
 
 /* Experience, round 2: three columns (dates | role | what I did), as in the reference */
 .xp .section-head.xp__head {
