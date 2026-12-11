@@ -6086,3 +6086,12 @@ html:has(.cs-page--quiz) .up__label { background: #1d1a78; }
 .cs .gallery__row { scrollbar-width: none; }
 .cs .gallery__row::-webkit-scrollbar { display: none; }
 
+/* Quiz Night Drama: inactive circles in pink, not green */
+.cs-page--quiz .step__num { background: #fdeafb; border-color: color-mix(in srgb, #b8329f 35%, transparent); color: #b8329f; }
+.cs-page--quiz .step.is-done .step__num { border-color: #b8329f; }
+.cs-page--quiz .step.is-active .step__num { background: #1d1a78; border-color: #1d1a78; color: #fff; }
+.cs-page--quiz .road__pin { background: #fdeafb; border-color: color-mix(in srgb, #b8329f 40%, transparent); }
+.cs-page--quiz .road__stop--now .road__pin { background: #1d1a78; border-color: #1d1a78; }
+.cs-page--quiz .steps__dots span { background: #f3c4ec; }
+.cs-page--quiz .steps__dots span.is-active { background: #1d1a78; }
+
