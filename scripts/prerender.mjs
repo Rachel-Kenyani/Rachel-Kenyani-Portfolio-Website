@@ -12,8 +12,8 @@ const studies = [
     slug: "arithmetick",
     name: "ArithmeTick",
     description:
-      "ArithmeTick case study by Rachel Kenyani, Product Designer. A maths app for Kenyan children aged 6 to 10 that works fully offline on low-cost phones, designed and built in Figma, React Native and Expo.",
-    lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. It uses no camera and works fully offline on low-cost phones.",
+      "ArithmeTick case study by Rachel Kenyani, Product Designer. A maths app for Kenyan children aged 6 to 10 that plays offline on low-cost phones, designed and built in Figma, React Native and Expo.",
+    lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. It uses no camera, and once installed the games play without a connection on low-cost phones.",
     facts: [
       ["Role", "Sole designer and mobile developer"],
       ["Timeline", "Sep 2026 – present"],
@@ -38,7 +38,7 @@ const studies = [
       ["Built with", "Next.js, TypeScript, Supabase, OpenAI"],
       ["Status", "Live with a Kenyan quiz club"],
     ],
-    links: [["Try It Out", "https://quiz-night-drama.vercel.app/login"]],
+    links: [["Try It Out", "https://quiz-night-drama.vercel.app"]],
   },
 ];
 
