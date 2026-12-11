@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 
-import { Kiondo } from "./soft.jsx";
 import { trackEvent } from "../lib/analytics.js";
 
 /** The fanned-out pose for each slot (left, centre, right). */
@@ -29,7 +28,6 @@ export default function ProjectCard({ project }) {
         </div>
       ) : (
         <div className="fan__stage" aria-hidden="true">
-          <Kiondo className="fan__kiondo" tone="white" />
           {project.screens.map((screen, slot) => (
             <div key={screen.src} className="fan__card" style={{ ...pose[slot], zIndex: slot === 1 ? 3 : 1 }}>
               <img src={screen.src} alt="" loading="lazy" />
