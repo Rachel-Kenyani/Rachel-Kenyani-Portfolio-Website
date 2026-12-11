@@ -6121,3 +6121,12 @@ html:has(.cs-page--quiz) .up__label { background: #1d1a78; }
   /* Centre the knot on the cord on phones */
   .job::after, .job:nth-child(even)::after { left: -38px; }
 }
+@media (max-width: 760px) {
+  /* Journey flow on phones: straight down arrows, centred on the line */
+  .flow__step:not(.flow__step--6)::after { left: calc(50% - 0.75px); width: 1.5px; }
+  .flow__step:not(.flow__step--6)::before,
+  .cs-page--quiz .flow__step:not(.flow__step--6)::before {
+    left: calc(50% - 5px); border-color: transparent; border-top-color: #0a5c3e;
+  }
+  .cs-page--quiz .flow__step:not(.flow__step--6)::before { border-top-color: #1d1a78; }
+}
