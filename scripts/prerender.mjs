@@ -73,6 +73,9 @@ for (const s of studies) {
     isPartOf: { "@id": `${SITE}/#website` },
     about: s.lede,
   };
+  // Case studies open on cream, not the home hero's night colour.
+  html = html.replace("html,body{background:#1b1113}", "html,body{background:#fbf6ef}");
+  html = html.replace("{display:block;color:#fbf6ef}.crawler-fallback a{color:#f4c9d2}", "{display:block}");
   html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n  </head>`);
 
   const body = `<main class="crawler-fallback">
