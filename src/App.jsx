@@ -561,7 +561,7 @@ function Home() {
   useSectionHash();
 
   useEffect(() => {
-    document.title = "Rachel Kenyani | Product Designer";
+    document.title = "Portfolio of Rachel Kenyani";
     // Jump straight to a linked section (e.g. /#work), then again once fonts settle the layout
     const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
     if (target) {
