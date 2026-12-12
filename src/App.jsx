@@ -49,8 +49,8 @@ const HOME_CONTENTS = [
 ];
 
 const MATS = [
-  { src: mood("kiondo-basket.webp"), side: "left", drift: -90 },
-  { src: mood("mat-orange.webp"), side: "right", drift: 90 },
+  { src: mood("kiondo-basket.webp"), ratio: "435 / 438", side: "left", drift: -90 },
+  { src: mood("mat-orange.webp"), ratio: "600 / 618", side: "right", drift: 90 },
 ];
 
 const NUMBERS = [
@@ -444,7 +444,11 @@ function Mat({ mat, progress, reduce, settled }) {
         }
         transition={{ duration: reduce ? 0.2 : 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
-        <img className={`mat__img mat__img--${mat.side}`} src={mat.src} alt="" />
+        {/* A background, not an <img>, so Safari Reader leaves the decoration out. */}
+        <span
+          className={`mat__img mat__img--${mat.side}`}
+          style={{ backgroundImage: `url("${mat.src}")`, aspectRatio: mat.ratio }}
+        />
       </MotionDiv>
     </MotionDiv>
   );
@@ -659,10 +663,9 @@ function Home() {
           aria-labelledby="about-title"
         >
           <div className="about__portrait">
-            <img
+            <span
               className="about__mat"
-              src={mood("kiondo-basket.webp")}
-              alt=""
+              style={{ backgroundImage: `url("${mood("kiondo-basket.webp")}")` }}
               aria-hidden="true"
             />
             <img
