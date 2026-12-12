@@ -5434,7 +5434,8 @@ html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background
 .resume__more { margin-top: 26px; padding: 20px 22px; border-radius: 18px; background: var(--cream-2); }
 .resume__more p { margin: 0 0 8px; font-size: 0.88rem; color: var(--ink-soft); }
 .resume__more a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--burgundy); text-underline-offset: 4px; }
-.resume a:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; border-radius: 4px; }
+.resume a:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+.resume a:not(.btn):focus-visible { border-radius: 4px; }
 
 @media (max-width: 680px) {
   .resume__roles li, .resume__projects, .resume__strengths, .resume__courses { grid-template-columns: 1fr; }
@@ -5494,12 +5495,14 @@ html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background
 .contact-modal { width: min(100% - 24px, 720px); background: var(--pink-soft); }
 .contact-modal .cv-modal__inner { position: relative; overflow-y: auto; overscroll-behavior: contain; }
 .contact__close { position: absolute; top: 16px; right: 16px; z-index: 1; border: 1.5px solid var(--burgundy); background: var(--pink-soft); }
+.contact__body { padding: clamp(32px, 5vw, 52px) clamp(18px, 5vw, 48px) clamp(24px, 4vw, 40px); text-align: center; }
+/* Inline padding keeps the heading clear of the absolutely positioned close button. */
+.contact__body h2 { margin: 0; padding-inline: 52px; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem); letter-spacing: -0.02em; }
 @media (max-width: 560px) {
   .contact__close { top: 12px; right: 12px; }
-  .contact__body { padding-top: 68px; }
+  .contact__body { padding-top: 72px; }
+  .contact__body h2 { padding-inline: 0; }
 }
-.contact__body { padding: clamp(32px, 5vw, 52px) clamp(18px, 5vw, 48px) clamp(24px, 4vw, 40px); text-align: center; }
-.contact__body h2 { margin: 0; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem); letter-spacing: -0.02em; }
 .contact__body .resume__accent { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .contact__lede { margin: 14px auto 26px; max-width: 30rem; color: var(--ink-soft); line-height: 1.6; }
 .contact__card {
