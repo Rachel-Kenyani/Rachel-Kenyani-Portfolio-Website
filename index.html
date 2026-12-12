@@ -72,11 +72,14 @@
         ]
       }
     </script>
+    <!-- Hide the crawler text until React replaces it, so visitors never see it unstyled. -->
+    <style>.crawler-fallback{display:none}</style>
+    <noscript><style>.crawler-fallback{display:block}</style></noscript>
   </head>
   <body>
     <div id="root">
       <!-- Replaced by React on load; gives crawlers readable content. -->
-      <main>
+      <main class="crawler-fallback">
         <h1>Rachel Kenyani: Product Designer</h1>
         <p>
           Rachel Kenyani is a Product Designer in Nairobi, Kenya, with a strong engineering background. She designs the system, then

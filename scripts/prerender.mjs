@@ -75,15 +75,15 @@ for (const s of studies) {
   };
   html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n  </head>`);
 
-  const body = `<main>
+  const body = `<main class="crawler-fallback">
         <p><a href="/">Rachel Kenyani, Product Designer</a></p>
         <h1>${esc(s.name)} case study</h1>
         <p>${esc(s.lede)}</p>
         <dl>${s.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
         <ul>${s.links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul>
       </main>`;
-  if (!/<main>[\s\S]*?<\/main>/.test(html)) throw new Error("prerender: no crawler <main> in dist/index.html");
-  html = html.replace(/<main>[\s\S]*?<\/main>/, body);
+  if (!/<main class="crawler-fallback">[\s\S]*?<\/main>/.test(html)) throw new Error("prerender: no crawler <main> in dist/index.html");
+  html = html.replace(/<main class="crawler-fallback">[\s\S]*?<\/main>/, body);
 
   mkdirSync(`dist/projects/${s.slug}`, { recursive: true });
   writeFileSync(`dist/projects/${s.slug}/index.html`, html);
