@@ -57,7 +57,6 @@ A product designer who can build. She designs the whole system (multi-user flows
   - No results yet. Show what is being measured; never invent numbers.
   - Mascot: Brijo, an owl.
   - Hand-drawn character SVGs supplied by the user: Brijo, Fox, Leopard, Bear and an earlier blue Owl.
-  - Existing case study PDF: `public/ArithmeTick Case Study.pdf`.
 - **Absent:** real-world usage numbers for either project, client quotes, and photos.
 
 ## Product Principles
