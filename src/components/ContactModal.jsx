@@ -105,8 +105,12 @@ export default function ContactModal() {
         }),
       });
       const result = await response.json().catch(() => ({}));
+      if (response.status === 429) {
+        throw new Error("You've sent a few messages in a short time. Please wait about 10 minutes and try again.");
+      }
       if (!response.ok) {
-        throw new Error(result.error || "Your message didn't send.");
+        // Vercel's own errors (firewall, timeouts) send an object here, not our message text.
+        throw new Error(typeof result.error === "string" ? result.error : "Your message didn't send.");
       }
       form.reset();
       setStatus("sent");
