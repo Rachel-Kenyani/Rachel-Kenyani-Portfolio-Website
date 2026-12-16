@@ -5480,6 +5480,8 @@ html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background
 .contact__grid :is(input, textarea)::placeholder { color: #7d6d71; }
 .contact__grid :is(input, textarea):focus-visible { outline: 3px solid var(--burgundy); outline-offset: 1px; border-color: var(--burgundy); }
 .contact__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.contact__turnstile:not(:empty) { margin-top: 16px; }
 .contact__send { width: 100%; justify-content: center; margin-top: 20px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .contact__send:disabled { opacity: 0.6; cursor: progress; }
 .contact__error { margin: 16px 0 0; color: #a1122f; font-size: 0.9rem; }
