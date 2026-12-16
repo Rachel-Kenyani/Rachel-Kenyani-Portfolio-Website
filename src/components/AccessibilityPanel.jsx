@@ -181,7 +181,7 @@ export default function AccessibilityPanel() {
           />
           <Switch
             label="Standard cursor"
-            description="Use your normal pointer instead of the bead."
+            description="Remove the dotted circle around your pointer."
             checked={settings.cursor === "native"}
             onChange={(on) =>
               setA11ySetting("cursor", on ? "native" : "custom")

@@ -1984,8 +1984,7 @@ html {
   opacity: 0.75;
 }
 
-/* Cursor: a precise dot plus a beaded ring that follows a beat behind */
-.cursor-dot,
+/* Cursor: the visitor's own pointer, with a beaded ring that follows a beat behind */
 .cursor-ring {
   position: fixed;
   z-index: 100;
@@ -1994,19 +1993,11 @@ html {
   pointer-events: none;
   border-radius: 50%;
 }
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  background: var(--ember);
-  box-shadow: 0 0 0 2px rgba(251, 246, 239, 0.9);
-}
+/* The pointer's tip is its top-left corner, so the ring sits slightly lower and to the right to look centred on it. */
 .cursor-ring {
-  display: grid;
-  place-items: center;
   width: 44px;
   height: 44px;
-  margin: -22px 0 0 -22px;
+  margin: -15px 0 0 -18px;
   transition: width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease);
 }
 .cursor-ring svg {
@@ -2026,31 +2017,10 @@ html {
   vector-effect: non-scaling-stroke;
   transition: stroke 0.3s var(--ease);
 }
-.cursor-ring span {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--cream);
-  opacity: 0;
-  transition: opacity 0.25s var(--ease);
-}
 .cursor-ring.is-active {
-  width: 76px;
-  height: 76px;
-  margin: -38px 0 0 -38px;
-  border-radius: 50%;
-  background: rgba(27, 17, 19, 0.88);
-}
-.cursor-ring.is-active circle {
-  stroke: var(--sand);
-}
-.cursor-ring.is-active span {
-  opacity: 1;
-}
-.cursor-ring.is-active + .cursor-dot,
-.cursor-dot.is-hidden {
-  opacity: 0;
+  width: 56px;
+  height: 56px;
+  margin: -21px 0 0 -24px;
 }
 .on-dark .cursor-ring circle {
   stroke: var(--sand);
@@ -2059,11 +2029,6 @@ html {
   to {
     rotate: 360deg;
   }
-}
-
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
 }
 
 /* Menu button and full-screen menu */
@@ -3187,13 +3152,8 @@ html[data-links="underline"] a {
   text-underline-offset: 4px;
 }
 
-html[data-cursor="native"] .cursor-ring,
-html[data-cursor="native"] .cursor-dot {
+html[data-cursor="native"] .cursor-ring {
   display: none;
-}
-html[data-cursor="native"].has-cursor,
-html[data-cursor="native"].has-cursor * {
-  cursor: revert !important;
 }
 @media (max-width: 640px) {
   .a11y-panel {
@@ -4512,9 +4472,6 @@ html[data-scene="foot"] { --scene-bg: var(--night); }
   .cv-modal__actions { width: 100%; }
   .cv-modal__close { margin-left: auto; order: -1; }
 }
-/* The custom cursor lives below the dialog's top layer, so bring the system cursor back inside it */
-html.has-cursor .cv-modal, html.has-cursor .cv-modal * { cursor: auto !important; }
-html.has-cursor .cv-modal :is(a, button) { cursor: pointer !important; }
 
 /* Hero: CV button under the intro */
 .karibu__cta { display: flex; justify-content: center; margin-top: clamp(20px, 3vh, 32px); }
@@ -5531,7 +5488,6 @@ html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background
 .contact__done h3 { margin: 0; font-size: 1.3rem; }
 .contact__done p { margin: 8px 0 18px; color: var(--ink-soft); }
 .contact__done .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
-html.has-cursor .contact-modal :is(input, textarea) { cursor: text !important; }
 @media (max-width: 600px) {
   .contact__grid { grid-template-columns: 1fr; }
   .nav-actions .nav-resume { font-size: 0.78rem; letter-spacing: 0.08em; padding: 0 2px; }
