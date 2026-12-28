@@ -60,6 +60,9 @@ export function Interviews({ interviews }) {
       <Reveal className="section-head">
         <h2 id="interviews-title">Interviews</h2>
         <p>{interviews.intro}</p>
+        <p>
+          These come from real conversations. I've grouped what I heard under personas, without real names, to protect people's privacy.
+        </p>
       </Reveal>
       <div className="interviews">
         {interviews.groups.map((group, index) => (
