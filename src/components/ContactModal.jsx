@@ -3,30 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "./soft.jsx";
 import { trackEvent } from "../lib/analytics.js";
 import { CONTACT_OPEN_EVENT } from "../lib/contact.js";
-
-const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
-const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-
-let turnstileLoading = null;
-
-/** Loads Cloudflare's Turnstile script once, the first time the form opens. */
-function loadTurnstile() {
-  if (window.turnstile) {
-    return Promise.resolve(window.turnstile);
-  }
-  turnstileLoading ??= new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = TURNSTILE_SCRIPT;
-    script.async = true;
-    script.onload = () => resolve(window.turnstile);
-    script.onerror = () => {
-      turnstileLoading = null;
-      reject(new Error("Turnstile failed to load"));
-    };
-    document.head.appendChild(script);
-  });
-  return turnstileLoading;
-}
+import { useTurnstile } from "../lib/useTurnstile.js";
 
 /** The contact form in a pop-up. Messages go to /api/contact, which emails them to Rachel. Mounted once in Root. */
 export default function ContactModal() {
@@ -34,16 +11,14 @@ export default function ContactModal() {
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
   const [isOpen, setIsOpen] = useState(false);
-  const startedAtRef = useRef(0);
-  const turnstileRef = useRef(null);
-  const widgetIdRef = useRef(null);
-  const tokenRef = useRef("");
+  const openedAtRef = useRef(0);
 
   useEffect(() => {
     const open = () => {
-      setStatus((current) => (current === "sent" ? "idle" : current));
+      setStatus((current) => (current === "sending" ? current : "idle"));
       setError("");
-      startedAtRef.current = Date.now();
+      // fact: a phone's clock can be wrong, so this counts from page load instead
+      openedAtRef.current = performance.now();
       setIsOpen(true);
       dialogRef.current?.showModal();
     };
@@ -53,39 +28,7 @@ export default function ContactModal() {
 
   // Show the bot check while the form is on screen; it stays invisible for most visitors.
   const formShown = isOpen && status !== "sent";
-  useEffect(() => {
-    if (!TURNSTILE_SITE_KEY || !formShown) {
-      return undefined;
-    }
-    let cancelled = false;
-    loadTurnstile()
-      .then((turnstile) => {
-        if (cancelled || !turnstileRef.current) {
-          return;
-        }
-        widgetIdRef.current = turnstile.render(turnstileRef.current, {
-          sitekey: TURNSTILE_SITE_KEY,
-          appearance: "interaction-only",
-          callback: (token) => {
-            tokenRef.current = token;
-          },
-          "expired-callback": () => {
-            tokenRef.current = "";
-          },
-        });
-      })
-      .catch(() => {
-        // The server rejects the message without a token and the error shows the email address instead.
-      });
-    return () => {
-      cancelled = true;
-      tokenRef.current = "";
-      if (widgetIdRef.current !== null) {
-        window.turnstile?.remove(widgetIdRef.current);
-        widgetIdRef.current = null;
-      }
-    };
-  }, [formShown]);
+  const { enabled: hasBotCheck, containerRef, waitForToken, renewToken } = useTurnstile(formShown);
 
   const close = () => dialogRef.current?.close();
 
@@ -94,14 +37,19 @@ export default function ContactModal() {
     const form = event.currentTarget;
     setStatus("sending");
     setError("");
+    const turnstile = await waitForToken();
+    if (turnstile === null) {
+      setStatus("idle");
+      return;
+    }
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...Object.fromEntries(new FormData(form)),
-          startedAt: startedAtRef.current,
-          turnstile: tokenRef.current,
+          elapsedMs: performance.now() - openedAtRef.current,
+          turnstile,
         }),
       });
       const result = await response.json().catch(() => ({}));
@@ -119,10 +67,7 @@ export default function ContactModal() {
       setStatus("error");
       setError(caught.message || "Your message didn't send.");
       // Each token works once, so get a fresh one for the next try.
-      tokenRef.current = "";
-      if (widgetIdRef.current !== null) {
-        window.turnstile?.reset(widgetIdRef.current);
-      }
+      renewToken();
     }
   };
 
@@ -185,7 +130,7 @@ export default function ContactModal() {
                   <input name="website" tabIndex={-1} autoComplete="off" />
                 </label>
               </div>
-              {TURNSTILE_SITE_KEY && <div ref={turnstileRef} className="contact__turnstile" />}
+              {hasBotCheck && <div ref={containerRef} className="contact__turnstile" />}
               {status === "error" && (
                 <p className="contact__error" role="alert">
                   {error} You can also email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.

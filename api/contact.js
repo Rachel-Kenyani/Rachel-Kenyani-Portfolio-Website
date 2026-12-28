@@ -7,9 +7,8 @@
 const MIN_FILL_MS = 3000;
 
 /** True when the form was open long enough for a person to have filled it in. */
-export function filledByPerson(startedAt, now = Date.now()) {
-  const started = Number(startedAt);
-  return Number.isFinite(started) && started > 0 && now - started >= MIN_FILL_MS;
+export function filledByPerson(elapsedMs) {
+  return typeof elapsedMs === "number" && Number.isFinite(elapsedMs) && elapsedMs >= MIN_FILL_MS;
 }
 
 /** Asks Cloudflare whether the Turnstile token is genuine and unused. */
@@ -29,6 +28,24 @@ async function passesTurnstile(token, secret, ip) {
     return false;
   }
 }
+
+async function sendEmail(apiKey, email) {
+  try {
+    const result = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify(email),
+    });
+    if (!result.ok) {
+      console.error(`Contact form: Resend answered ${result.status}`);
+    }
+    return result.ok;
+  } catch {
+    console.error("Contact form: Resend could not be reached");
+    return false;
+  }
+}
+
 const LIMITS = { name: 100, email: 200, phone: 40, subject: 150, message: 5000 };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -62,14 +79,19 @@ export default async function handler(request, response) {
     response.setHeader("Allow", "POST");
     return response.status(405).json({ error: "Method not allowed." });
   }
-  const body = typeof request.body === "string" ? JSON.parse(request.body || "{}") : request.body;
+  let body;
+  try {
+    body = typeof request.body === "string" ? JSON.parse(request.body || "{}") : request.body;
+  } catch {
+    return response.status(400).json({ error: "We couldn't read that message. Please try again." });
+  }
 
   // Honeypot: people never see this field, bots fill it. Pretend success.
   if (body?.website) {
     return response.status(200).json({ ok: true });
   }
 
-  if (!filledByPerson(body?.startedAt)) {
+  if (!filledByPerson(body?.elapsedMs)) {
     return response.status(400).json({ error: "That was quicker than expected. Please wait a moment and send it again." });
   }
 
@@ -77,7 +99,7 @@ export default async function handler(request, response) {
   if (turnstileSecret) {
     const ip = String(request.headers?.["x-forwarded-for"] ?? "").split(",")[0].trim();
     if (!(await passesTurnstile(body?.turnstile, turnstileSecret, ip))) {
-      return response.status(400).json({ error: "We couldn't confirm you're not a bot. Please try again." });
+      return response.status(400).json({ error: "We couldn't confirm you're not a bot. If you see a box to tick, tick it, then try again." });
     }
   }
 
@@ -101,20 +123,16 @@ export default async function handler(request, response) {
 <p style="white-space:pre-wrap">${escapeHtml(fields.message)}</p>`;
   const text = `${rows.map(([label, value]) => `${label}: ${value}`).join("\n")}\n\n${fields.message}`;
 
-  const sent = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.CONTACT_FROM || "Portfolio contact <onboarding@resend.dev>",
-      to: [process.env.CONTACT_TO || "rachelkenyani@gmail.com"],
-      reply_to: fields.email,
-      subject: `Portfolio: ${fields.subject}`,
-      html,
-      text,
-    }),
+  const delivered = await sendEmail(apiKey, {
+    from: process.env.CONTACT_FROM || "Portfolio contact <onboarding@resend.dev>",
+    to: [process.env.CONTACT_TO || "rachelkenyani@gmail.com"],
+    reply_to: fields.email,
+    subject: `Portfolio: ${fields.subject}`,
+    html,
+    text,
   });
 
-  if (!sent.ok) {
+  if (!delivered) {
     return response.status(502).json({ error: "Your message didn't send. Please try again or email me directly." });
   }
   return response.status(200).json({ ok: true });
