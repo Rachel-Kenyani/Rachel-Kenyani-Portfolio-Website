@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { EMAIL } from "./soft.jsx";
 import { trackEvent } from "../lib/analytics.js";
 import { CONTACT_OPEN_EVENT } from "../lib/contact.js";
+import { reportError } from "../lib/errorTracking.js";
 import { useTurnstile } from "../lib/useTurnstile.js";
 
 /** The contact form in a pop-up. Messages go to /api/contact, which emails them to Rachel. Mounted once in Root. */
@@ -56,6 +57,9 @@ export default function ContactModal() {
       const result = await response.json().catch(() => ({}));
       if (response.status === 429) {
         throw new Error("You've sent a few messages in a short time. Please wait about 10 minutes and try again.");
+      }
+      if (response.status >= 500) {
+        reportError(new Error(`Contact form: the server answered ${response.status}`));
       }
       if (!response.ok) {
         // Vercel's own errors (firewall, timeouts) send an object here, not our message text.

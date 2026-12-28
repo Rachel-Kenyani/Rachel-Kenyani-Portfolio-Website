@@ -5053,3 +5053,8 @@ html:has(.cs-page--quiz) .up__label { background: #1f20aa; }
 
 .not-found__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 .not-found__links .btn:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+
+.page-error { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 48px var(--pad); background: var(--mint); text-align: center; }
+.page-error > p { max-width: 34rem; }
+.page-error__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.page-error .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }

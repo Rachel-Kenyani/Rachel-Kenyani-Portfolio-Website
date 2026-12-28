@@ -3,7 +3,7 @@ export const privacy = {
   description:
     "What rachelkenyani.com collects when you visit or use the contact form, which services handle it, how long it is kept and how to have it deleted.",
   updated: "28 December 2026",
-  lede: "This is my personal portfolio. I collect very little: what you send me through the contact form, and basic visit statistics if you allow them.",
+  lede: "This is my personal portfolio. I collect very little: what you send me through the contact form, basic visit statistics if you allow them, and a short report if a page breaks.",
   sections: [
     {
       title: "When you send me a message",
@@ -29,6 +29,13 @@ export const privacy = {
       analyticsChoice: true,
     },
     {
+      title: "When something breaks",
+      paragraphs: [
+        "If part of the site stops working while you're using it, your browser sends a report to a service called Sentry so I can fix it. The report has the error, the address of the page, the time, and your type of browser and device. It doesn't include your name, what you typed or what you clicked.",
+        "Nothing is sent while the site is working, and Sentry sets no cookies. It receives your IP address when the report arrives, as any website does, but I've told it not to save it. Reports are stored in Germany and deleted within 90 days.",
+      ],
+    },
+    {
       title: "Hosting and security",
       paragraphs: [
         "The site is hosted by Vercel. Like any web host, it receives your IP address and browser details in order to show you the page. I also use it to limit how many messages one address can send in a short time.",
@@ -49,6 +56,7 @@ export const privacy = {
         ["Vercel's privacy policy", "https://vercel.com/legal/privacy-notice"],
         ["Resend's privacy policy", "https://resend.com/legal/privacy-policy"],
         ["Cloudflare's privacy policy", "https://www.cloudflare.com/privacypolicy/"],
+        ["Sentry's privacy policy", "https://sentry.io/privacy/"],
         ["Google's privacy policy", "https://policies.google.com/privacy"],
       ],
     },

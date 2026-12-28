@@ -9,6 +9,7 @@ The source for [rachelkenyani.com](https://rachelkenyani.com): a home page, two 
 - One stylesheet, `src/index.css`
 - A Vercel function for the contact form, using Resend for email and Cloudflare Turnstile to block bots
 - Google Analytics, loaded only after a visitor allows it
+- Sentry for error reports, loaded only when something breaks
 
 ## Run it
 
@@ -37,6 +38,7 @@ Set these in Vercel. For local work, put them in `.env`, which Git ignores.
 | `CONTACT_TO`, `CONTACT_FROM` | Who contact messages go to and come from. |
 | `VITE_TURNSTILE_SITE_KEY` | Showing the bot test in the form. |
 | `VITE_GA_MEASUREMENT_ID` | Google Analytics. Without it, the consent prompt doesn't show. |
+| `VITE_SENTRY_DSN` | Sending error reports to Sentry. Set it for Production only. Without it, nothing is reported. |
 
 ## Where things are
 
@@ -45,6 +47,7 @@ Set these in Vercel. For local work, put them in `.env`, which Git ignores.
 | Home page | `src/App.jsx` |
 | Case studies | `src/pages/ArithmeTickCaseStudy.jsx`, `src/pages/QuizNightDramaCaseStudy.jsx` |
 | Case study layout | `src/pages/CaseStudy.jsx`, `src/components/CaseResearch.jsx` |
+| What error reports contain | `src/lib/errorReport.js` |
 | Search descriptions and static text for case studies | `src/data/caseStudies.js` |
 | Experience, testimonials and social links | `src/data/` |
 | Privacy policy | `src/data/privacy.js` |

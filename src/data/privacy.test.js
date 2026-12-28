@@ -13,6 +13,7 @@ const SERVICES_BY_HOST = {
   "*.google-analytics.com": "Google Analytics",
   "*.analytics.google.com": "Google Analytics",
   "challenges.cloudflare.com": "Cloudflare Turnstile",
+  "o4512559658762240.ingest.de.sentry.io": "Sentry",
   "fonts.googleapis.com": null,
   "fonts.gstatic.com": null,
 };
@@ -29,7 +30,7 @@ test("every outside host the site may contact is covered by the policy", () => {
 });
 
 test("the services that handle messages and hosting are named", () => {
-  for (const service of ["Resend", "Gmail", "Vercel"]) {
+  for (const service of ["Resend", "Gmail", "Vercel", "Sentry"]) {
     assert.ok(text.includes(service));
   }
 });
