@@ -87,9 +87,10 @@ writePage({
   },
   body: `<main class="crawler-fallback">
         <p><a href="/">Rachel Kenyani, Product Designer</a></p>
-        <h1>${esc(privacy.title)}</h1>
+        <h1>${esc(`${privacy.tagline} ${privacy.accent}`)}</h1>
         <p>${esc(privacy.lede)}</p>
         <p>Last updated ${esc(privacy.updated)}</p>
+        <ul>${privacy.glance.map((g) => `<li>${esc(g.title)}: ${esc(g.text)}</li>`).join("")}</ul>
         ${privacy.sections.map((s) => `<h2>${esc(s.title)}</h2>${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}${policyLinks(s.links)}`).join("")}
       </main>`,
 });

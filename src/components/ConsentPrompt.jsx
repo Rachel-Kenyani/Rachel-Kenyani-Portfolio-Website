@@ -33,9 +33,12 @@ export function AnalyticsChoice() {
   }
   return (
     <div className="policy__choice">
-      <p role="status">Google Analytics is {allowed ? "on" : "off"} in this browser.</p>
-      <button type="button" className="btn btn--soft" onClick={() => setConsent(allowed ? "refused" : "allowed")}>
-        {allowed ? "Turn off Google Analytics" : "Allow Google Analytics"}
+      <p role="status" className={`policy__status${allowed ? " policy__status--on" : ""}`}>
+        Google Analytics is {allowed ? "on" : "off"} in this browser.
+      </p>
+      <button type="button" className="btn" onClick={() => setConsent(allowed ? "refused" : "allowed")}>
+        {allowed ? "Turn off" : "Allow"}
+        <span className="visually-hidden"> Google Analytics</span>
       </button>
     </div>
   );

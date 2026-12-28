@@ -48,6 +48,20 @@ test("every detail the contact form asks for is named", () => {
   }
 });
 
+test("the short version matches what the full policy says", () => {
+  assert.equal(privacy.glance.length, 3);
+  assert.match(text, /don't sell your data or use it for advertising/);
+  assert.match(text, /Until you choose Allow, Google Analytics doesn't load/);
+  assert.match(text, /I'll delete yours if you ask/);
+});
+
+test("every icon the policy uses exists", () => {
+  const icons = read("../components/CaseIcons.jsx");
+  for (const { icon } of [...privacy.glance, ...privacy.sections]) {
+    assert.match(icons, new RegExp(`^  ${icon}: "`, "m"));
+  }
+});
+
 test("no detail is left as a placeholder", () => {
   assert.doesNotMatch(text, /\[/);
 });
