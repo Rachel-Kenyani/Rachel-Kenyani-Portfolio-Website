@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 
+import { AnalyticsChoice } from "../components/ConsentPrompt.jsx";
 import SiteMenu from "../components/SiteMenu.jsx";
 import { EMAIL } from "../components/soft.jsx";
 import Tuongee from "../components/Tuongee.jsx";
@@ -33,6 +34,7 @@ export default function Privacy() {
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {section.analyticsChoice && <AnalyticsChoice />}
             {section.links && (
               <ul>
                 {section.links.map(([label, href]) => (

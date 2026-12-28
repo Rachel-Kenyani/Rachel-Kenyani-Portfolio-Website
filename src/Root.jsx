@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 
 import App from "./App.jsx";
 import BackToTop from "./components/BackToTop.jsx";
+import ConsentPrompt from "./components/ConsentPrompt.jsx";
 import ContactModal from "./components/ContactModal.jsx";
 import CvModal from "./components/CvModal.jsx";
 import { useMotionPaused } from "./lib/motion.js";
@@ -33,6 +34,7 @@ export default function Root() {
     <MotionConfig reducedMotion={paused ? "always" : "user"}>
       <BrowserRouter>
         <ScrollToTopOnNavigate />
+        <ConsentPrompt />
         <Routes>
           <Route path="/" element={<App />} />
           <Route

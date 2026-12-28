@@ -3,14 +3,14 @@ export const privacy = {
   description:
     "What rachelkenyani.com collects when you visit or use the contact form, which services handle it, how long it is kept and how to have it deleted.",
   updated: "28 December 2026",
-  lede: "This is my personal portfolio. I collect very little: what you send me through the contact form, and basic visit statistics.",
+  lede: "This is my personal portfolio. I collect very little: what you send me through the contact form, and basic visit statistics if you allow them.",
   sections: [
     {
       title: "When you send me a message",
       paragraphs: [
         "The contact form asks for your name, email address, subject and message. A phone number is optional. I use these only to read your message and reply.",
         "Your message is delivered by a service called Resend and arrives in my Gmail inbox.",
-        "I keep messages for up to 12 months after we last wrote to each other, then delete them. You can ask me to delete yours sooner.",
+        "I keep messages in my inbox so I can look back at our conversation. I don't delete them after a set time, but I'll delete yours if you ask.",
       ],
     },
     {
@@ -22,11 +22,11 @@ export const privacy = {
     {
       title: "When you browse the site",
       paragraphs: [
-        "I use Google Analytics to see which pages people visit and what they click, such as opening a case study or my CV. It also records your type of device and browser, your approximate location, and the site you came from.",
+        "If you allow it, I use Google Analytics to see which pages people visit and what they click, such as opening a case study or my CV. It also records your type of device and browser, your approximate location, and the site you came from. Until you choose Allow, Google Analytics doesn't load and sets no cookies.",
         "Google Analytics sets cookies whose names start with _ga. They last up to two years and let it recognise a returning browser. Google keeps the details of each visit for 2 months, and the data tied to your browser's cookie for 14 months after your last visit.",
-        "To opt out, block cookies for this site in your browser or install Google's opt-out add-on. Everything here still works.",
+        "You can change your mind here at any time. Turning it off stops the tracking and removes the cookies. Everything on the site still works.",
       ],
-      links: [["Google Analytics opt-out add-on", "https://tools.google.com/dlpage/gaoptout"]],
+      analyticsChoice: true,
     },
     {
       title: "Hosting and security",
@@ -37,7 +37,7 @@ export const privacy = {
     {
       title: "Settings saved in your browser",
       paragraphs: [
-        "If you change the display settings, such as text size, contrast or animations, your choice is saved in your own browser so it's there next time. It isn't sent to me. Clearing your browser's data for this site removes it.",
+        "If you change the display settings, such as text size, contrast or animations, or answer the question about analytics, your choice is saved in your own browser so it's there next time. It isn't sent to me. Clearing your browser's data for this site removes it.",
       ],
     },
     {

@@ -1,4 +1,8 @@
+import { expiredAnalyticsCookies, getConsent, onConsentChange } from "./consent.js";
+
 const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
+
+export const analyticsAvailable = Boolean(measurementId);
 
 function ensureDataLayer() {
   window.dataLayer = window.dataLayer || [];
@@ -9,8 +13,7 @@ function ensureDataLayer() {
     };
 }
 
-export function initAnalytics() {
-  if (!measurementId || typeof window === "undefined") return;
+function loadAnalytics() {
   if (window.gtag) return;
 
   const script = document.createElement("script");
@@ -23,8 +26,26 @@ export function initAnalytics() {
   window.gtag("config", measurementId);
 }
 
+function applyConsent() {
+  const allowed = getConsent() === "allowed";
+  window[`ga-disable-${measurementId}`] = !allowed;
+  if (allowed) {
+    loadAnalytics();
+    return;
+  }
+  expiredAnalyticsCookies(document.cookie, window.location.hostname).forEach((cookie) => {
+    document.cookie = cookie;
+  });
+}
+
+export function initAnalytics() {
+  if (!analyticsAvailable || typeof window === "undefined") return;
+  applyConsent();
+  onConsentChange(applyConsent);
+}
+
 export function trackEvent(eventName, params = {}) {
-  if (!measurementId || typeof window === "undefined") return;
+  if (!analyticsAvailable || typeof window === "undefined" || getConsent() !== "allowed") return;
 
   ensureDataLayer();
   window.gtag("event", eventName, params);
