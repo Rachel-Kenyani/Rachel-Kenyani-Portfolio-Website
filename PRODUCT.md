@@ -46,7 +46,7 @@ A product designer who can build. She designs the whole system (multi-user flows
 ## Evidence on Hand
 
 - The full content brief, with each case study's decisions and their costs, is kept outside the repo.
-- **Quiz Night Drama** (client: Quiznight Drama, a Kenyan quiz night host club, named with permission, no NDA):
+- **Quiz Night Drama** (client: Quiz Night Drama, a Kenyan quiz night host club, named with permission, no NDA):
   - She designed and built it solo in about 7 weeks (first commit 18 Oct 2026).
   - Live and being tested, with no full nights run yet.
   - The source is at `~/Projects/trivia-night`.

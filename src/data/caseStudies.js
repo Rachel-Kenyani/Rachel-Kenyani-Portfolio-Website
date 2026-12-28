@@ -23,9 +23,9 @@ export const caseStudies = [
     name: "Quiz Night Drama",
     description:
       "How Rachel Kenyani designed and built Quiz Night Drama, a live system for a Kenyan quiz club with a host dashboard, team phone app and venue screen.",
-    lede: "A quiz night system for Quiznight Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
+    lede: "A quiz night system for Quiz Night Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
     facts: [
-      ["Client", "Quiznight Drama, Kenya"],
+      ["Client", "Quiz Night Drama, Kenya"],
       ["Role", "Sole designer and developer"],
       ["Timeline", "7 weeks, from Oct 2026"],
       ["Built with", "Next.js, TypeScript, Supabase, Anthropic AI"],

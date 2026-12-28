@@ -18,7 +18,7 @@ const study = {
   tagline: "Quiz nights, minus the",
   accent: "chaos",
   status: "Live with a Kenyan quiz club",
-  lede: "A quiz night system for Quiznight Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
+  lede: "A quiz night system for Quiz Night Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
   heroArt: (
     <div className="devices devices--quiz">
       <Browser
@@ -36,7 +36,7 @@ const study = {
     </div>
   ),
   facts: [
-    ["Client", "Quiznight Drama, Kenya"],
+    ["Client", "Quiz Night Drama, Kenya"],
     ["Role", "Sole designer and developer"],
     ["Timeline", "7 weeks, from Oct 2026"],
     ["Built with", "Next.js, TypeScript, Supabase, Anthropic AI"],
