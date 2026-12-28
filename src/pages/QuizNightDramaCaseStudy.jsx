@@ -1,4 +1,4 @@
-import { Browser, Phone } from "../components/soft.jsx";
+import { Phone } from "../components/soft.jsx";
 import CaseStudy from "./CaseStudy.jsx";
 
 const m = (file) => `/media/quiz-night-drama/${file}`;
@@ -8,32 +8,25 @@ const study = {
   navKey: "quiz",
   tone: "pink",
   theme: "quiz",
-  heroLinks: [
-    {
-      label: "Try It Out",
-      href: "https://quiz-night-drama.vercel.app",
-      primary: true,
-    },
-  ],
+  heroLink: {
+    label: "Visit the live site",
+    href: "https://quiz-night-drama.vercel.app",
+    note: "This is the club's own tool, so only their hosts can sign in. The screens on this page show how a night runs.",
+  },
   tagline: "Quiz nights, minus the",
   accent: "chaos",
   status: "Live with a Kenyan quiz club",
   lede: "A quiz night system for Quiz Night Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
   heroArt: (
-    <div className="devices devices--quiz">
-      <Browser
-        className="devices__browser"
-        eager
+    <>
+      <img
+        className="case-top__venue"
         src={m("screen-question-timer.webp")}
         alt="The venue screen showing a question, four answers and a countdown"
       />
-      <Phone
-        className="devices__phone"
-        eager
-        src={m("phone-question.webp")}
-        alt="A team's phone showing the same question"
-      />
-    </div>
+      <img className="case-top__host" src={m("host-nights.webp")} alt="The host's list of quiz nights" />
+      <Phone eager src={m("phone-question.webp")} alt="A team's phone showing the same question" />
+    </>
   ),
   facts: [
     ["Client", "Quiz Night Drama, Kenya"],

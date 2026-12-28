@@ -13,8 +13,7 @@ export const caseStudies = [
       ["Status", "In closed testing on Google Play"],
     ],
     links: [
-      ["Visit the ArithmeTick site", "https://arithmetick.rachelkenyani.com/"],
-      ["See how it works", "https://arithmetick.rachelkenyani.com/how-it-works"],
+      ["Visit the live site", "https://arithmetick.rachelkenyani.com/"],
     ],
   },
   {
@@ -31,6 +30,6 @@ export const caseStudies = [
       ["Built with", "Next.js, TypeScript, Supabase, Anthropic AI"],
       ["Status", "Live with a Kenyan quiz club"],
     ],
-    links: [["Try It Out", "https://quiz-night-drama.vercel.app"]],
+    links: [["Visit the live site", "https://quiz-night-drama.vercel.app"]],
   },
 ];

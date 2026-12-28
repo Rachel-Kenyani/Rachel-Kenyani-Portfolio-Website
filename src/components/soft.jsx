@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "../lib/motion.js";
 
@@ -95,34 +94,6 @@ export function Browser({ src, alt, className = "", eager = false }) {
         <i />
       </span>
       <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />
-    </figure>
-  );
-}
-
-/** A phone that slowly cycles through several real screens. Static when motion is reduced. */
-export function PhoneLoop({ screens, className = "", interval = 3200 }) {
-  const reduce = useReducedMotion();
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    if (reduce || screens.length < 2) return undefined;
-    const id = setInterval(() => setIndex((i) => (i + 1) % screens.length), interval);
-    return () => clearInterval(id);
-  }, [reduce, screens.length, interval]);
-
-  return (
-    <figure className={`phone phone--loop ${className}`}>
-      {screens.map((screen, i) => (
-        <img
-          key={screen.src}
-          src={screen.src}
-          alt={i === index ? screen.alt : ""}
-          aria-hidden={i === index ? undefined : true}
-          className={i === index ? "is-on" : ""}
-          loading={i === 0 ? "eager" : "lazy"}
-          decoding="async"
-        />
-      ))}
     </figure>
   );
 }

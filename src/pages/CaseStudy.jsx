@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { Browser, CV_PATH, Kiondo, Phone, Reveal } from "../components/soft.jsx";
+import { ArrowIcon, Browser, CV_PATH, Kiondo, Phone, Reveal } from "../components/soft.jsx";
 import CaseIcon from "../components/CaseIcons.jsx";
 import { trackEvent } from "../lib/analytics.js";
 import Cursor from "../components/Cursor.jsx";
@@ -208,29 +208,16 @@ export default function CaseStudy({ study }) {
       <header className={`case-top case-top--${study.theme || study.tone}`}>
         <SiteMenu current={study.navKey} links={HOME_LINKS} fixed />
         <div className="case-top__intro">
-          <p className="case-top__name">{study.name}</p>
           <h1 id="case-title">
             <span className="visually-hidden">{study.name}: </span>
             {study.tagline} <span className="case-top__accent">{study.accent}</span>
           </h1>
           <p className="case-top__lede">{study.lede}</p>
+          <p className="case-top__status">
+            <span>Status</span> {study.status}
+          </p>
         </div>
-        <div className="case-top__bento">
-          <div className={`case-top__tile case-top__tile--art case-hero__art case-hero__art--${study.tone}`}>{study.heroArt}</div>
-          {study.brand?.logo ? (
-            <div className="case-top__tile case-top__tile--logo">
-              <img src={study.brand.logo} alt={study.brand.logoAlt} />
-            </div>
-          ) : (
-            <div className="case-top__tile case-top__tile--brand">
-              <span>{study.name}</span>
-            </div>
-          )}
-          <div className="case-top__tile case-top__tile--status">
-            <p className="research__label">Status</p>
-            <p>{study.status}</p>
-          </div>
-        </div>
+        <div className="case-top__stage">{study.heroArt}</div>
       </header>
 
       <CaseContents items={contentsFor(study)} />
@@ -252,23 +239,20 @@ export default function CaseStudy({ study }) {
             <div className="case-details__role">
               <h2 className="research__label">What I delivered</h2>
               <p>{study.delivered}</p>
-              {study.heroLinks && (
-                <div className="case-details__links">
-                  {study.heroLinks.map((link) => (
-                    <a
-                      key={link.href}
-                      className={`case-details__link${link.primary ? " case-details__link--primary" : ""}`}
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() => trackEvent("outbound_click", { link_url: link.href, link_location: "case_details" })}
-                    >
-                      {link.label}
-                      <span className="visually-hidden"> (opens in a new tab)</span>
-                    </a>
-                  ))}
-                </div>
-              )}
+              <a
+                className="btn case-details__link"
+                href={study.heroLink.href}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent("outbound_click", { link_url: study.heroLink.href, link_location: "case_details" })}
+              >
+                <span>
+                  {study.heroLink.label}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </span>
+                <ArrowIcon />
+              </a>
+              {study.heroLink.note && <p className="case-details__note">{study.heroLink.note}</p>}
             </div>
           </Reveal>
         ) : (

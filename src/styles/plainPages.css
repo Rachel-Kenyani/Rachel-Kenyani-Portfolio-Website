@@ -54,6 +54,12 @@
 .case-top h1 { margin: 18px 0 0; font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
 .case-top__lede { margin: 22px auto 0; max-width: 44rem; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.65; color: var(--ink-soft); }
 .case-top__intro { padding-top: clamp(130px, 14vw, 170px); }
+.case-top__accent {
+  display: inline-block; padding: 0.02em 0.25em 0.08em; margin-left: 0.1em;
+  font-family: "Agu Display", var(--font); font-weight: 400; color: var(--top-solid);
+  background: var(--top-tint); transform: rotate(-1.5deg);
+}
+.case-icon { width: 22px; height: 22px; flex: none; }
 
 /* ==========================================================================
    Case study research, v2. Two accents per project: --rk-cool and --rk-warm.

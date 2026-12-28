@@ -1,4 +1,4 @@
-import { Phone, PhoneLoop } from "../components/soft.jsx";
+import { Phone } from "../components/soft.jsx";
 import CaseStudy from "./CaseStudy.jsx";
 
 const m = (file) => `/media/arithmetick/${file}`;
@@ -10,30 +10,21 @@ const study = {
   theme: "arithmetick",
   tagline: "Maths that starts on the",
   accent: "table",
-  brand: { logo: m("logo.webp"), logoAlt: "ArithmeTick logo: a teal owl in round glasses above the word arithmetick" },
   status: "In closed testing on Google Play",
   lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. It uses no camera, and once installed the games play without a connection on low-cost phones.",
   heroArt: (
-    <div className="devices">
+    <>
+      <Phone eager src={m("profiles.webp")} alt="ArithmeTick's welcome screen, where each child picks their own profile" />
       <Phone
-        className="phone--tablet devices__tablet"
+        eager
+        className="phone--tablet"
         src={m("grade3-tablet.webp")}
         alt="ArithmeTick on a tablet: a Grade 3 subtraction with a place-value grid and bottle caps"
       />
-      <PhoneLoop
-        className="devices__phone"
-        screens={[
-          { src: m("profiles.webp"), alt: "ArithmeTick's welcome screen, where each child picks their own profile" },
-          { src: m("map.webp"), alt: "The level map a child moves along" },
-          { src: m("level.webp"), alt: "Brijo the owl reading out a take-away word problem" },
-        ]}
-      />
-    </div>
+      <Phone eager src={m("map.webp")} alt="The level map a child moves along" />
+    </>
   ),
-  heroLinks: [
-    { label: "Visit the ArithmeTick site", href: "https://arithmetick.rachelkenyani.com/", primary: true },
-    { label: "See how it works", href: "https://arithmetick.rachelkenyani.com/how-it-works" },
-  ],
+  heroLink: { label: "Visit the live site", href: "https://arithmetick.rachelkenyani.com/" },
   facts: [
     ["Role", "Sole designer and mobile developer"],
     ["Timeline", "Sep 2026 – present"],

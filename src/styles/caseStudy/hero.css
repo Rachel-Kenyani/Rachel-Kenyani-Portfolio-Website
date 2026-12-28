@@ -1,129 +1,40 @@
-/* Case study */
-.case-hero__art {
-  position: relative;
-  min-height: 480px;
-  display: grid;
-  place-items: center;
-  border-radius: 48px;
-}
-.case-hero__art--green {
-  background: var(--green-soft);
-}
-.case-hero__art--pink {
-  background: var(--pink-soft);
-}
-.case-hero__art--green .phone {
-  width: min(220px, 55%);
-}
-.case-hero__art--pink .browser {
-  width: 88%;
-}
-.case-hero__art--pink .phone {
-  position: absolute;
-  width: min(140px, 30%);
-  right: 4%;
-  bottom: 6%;
-  transform: rotate(4deg);
-}
-@media (max-width: 860px) {
-  .case-hero__art {
-    min-height: 360px;
-  }
-}
-.cs-hero .case-hero__art {
-  margin: 0;
-}
-.cs-page--mint .case-hero__art {
-  background: var(--mint-deep);
-  border-radius: var(--card-radius-lg);
-  box-shadow: 0 30px 60px -40px var(--card-shade);
-}
-.cs-page--mint .case-hero__art { background: #8fcba8; }
+.case-top--arithmetick { --top-tint: #dcefe3; --top-solid: #0a5c3e; }
+.case-top--quiz { --top-tint: #e0e0f3; --top-solid: #1f20aa; --frame: #1c1a2b; }
+.case-top__status { margin-top: 22px; font-weight: 600; color: var(--top-solid); }
+.case-top__status span { margin-right: 8px; font-weight: 400; color: var(--ink-soft); }
 
-/* ArithmeTick hero, round 2: tablet + phone + Brijo, links to the product site */
-.cs-page--mint .case-hero__art {
-  position: relative; overflow: visible; min-height: 520px;
-  background: #8fcba8; border-radius: var(--card-radius-lg);
-}
-.devices { position: absolute; inset: 0; }
-.devices .phone { position: absolute; margin: 0; box-shadow: 0 30px 50px -24px rgba(0, 45, 30, 0.55); }
-.devices__tablet {
-  width: 46%; left: 12%; top: 9%; border-width: 10px; border-radius: 26px;
-  transform: rotate(-5deg); animation: dev-float 7s ease-in-out infinite;
-}
-.devices__phone {
-  width: 29%; right: 12%; top: 16%;
-  transform: rotate(4deg); animation: dev-float 6s ease-in-out -2s infinite;
-}
-@keyframes dev-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-.devices__tablet, .devices__phone { transition: transform var(--dur-slow) var(--ease); }
-@media (max-width: 860px) {
-  .cs-page--mint .case-hero__art { min-height: 0; aspect-ratio: 1 / 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .devices__tablet, .devices__phone { animation: none; }
-}
-.cs-page--mint .case-hero__art { background: var(--app-purple-700); }
-.cs-page--mint .devices .phone { box-shadow: 0 30px 50px -22px rgba(20, 5, 45, 0.75); }
-
-/* Venue screen at the back, team phone at the front */
-.devices--quiz .browser {
-  position: absolute; width: 74%; left: 6%; top: 14%; margin: 0;
-  transform: rotate(-3deg); animation: dev-float 7s ease-in-out infinite;
-  box-shadow: 0 30px 50px -22px rgba(28, 26, 43, 0.7);
-  transition: transform var(--dur-slow) var(--ease);
-}
-.devices--quiz .devices__phone { width: 27%; right: 7%; top: 30%; }
-
-/* Five smaller calls: let the grid flow */
-.devices--quiz .browser { width: 86%; left: 4%; top: 20%; }
-.devices--quiz .browser img { display: block; width: 100%; height: auto; }
-.devices--quiz .devices__phone { width: 26%; right: 4%; top: 24%; }
-@media (max-width: 560px) {
-  .devices--quiz .browser { width: 84%; left: 4%; top: 18%; }
-  .devices--quiz .devices__phone { width: 32%; right: 4%; top: auto; bottom: 10%; }
-}
-
-/* Hero device mock-ups: static display, no float or hover drift */
-.cs-page--mint .devices .phone,
-.cs-page--mint .devices .browser { animation: none; }
-.cs-page--mint .case-hero__art { background: var(--pink-soft); }
-.cs-page--mint .devices .phone { box-shadow: 0 30px 50px -22px rgba(92, 20, 38, 0.45); }
-.case-top--arithmetick { --top-tint: #dcefe3; --top-solid: #0a5c3e; --top-on-solid: #fff; }
-.case-top--quiz { --top-tint: #e0e0f3; --top-solid: #1f20aa; --top-on-solid: #fff; }
-.case-top__name { margin: 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.case-top__accent {
-  display: inline-block; padding: 0.02em 0.25em 0.08em; margin-left: 0.1em;
-  font-family: "Agu Display", var(--font); font-weight: 400; color: var(--top-solid);
-  background: var(--top-tint); transform: rotate(-1.5deg);
-}
-.case-top__bento {
-  display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(14px, 2vw, 28px);
+.case-top__stage {
+  position: relative; overflow: hidden; aspect-ratio: 1 / 1.05;
   width: min(100% - 2 * var(--pad), var(--max)); margin: 0 auto;
+  border-radius: clamp(24px, 3vw, 36px); background: var(--top-tint);
 }
-.case-top__tile { position: relative; overflow: hidden; border-radius: 28px; }
-.case-top .case-top__tile--art { grid-row: 1 / 3; min-height: clamp(320px, 40vw, 520px); margin: 0; background: var(--top-tint); }
-.case-top__tile--brand {
-  display: flex; align-items: center; justify-content: center; gap: 18px; padding: 24px;
-  background: var(--top-solid); color: var(--top-on-solid);
-  font-family: "Agu Display", var(--font); font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+.case-top__stage > * { position: absolute; bottom: 0; box-shadow: 0 24px 48px -22px rgba(20, 24, 60, 0.5); }
+
+.case-top__stage .phone { border-width: 4px; border-radius: 20px; }
+.case-top__stage .phone img { border-radius: 16px; }
+
+.case-top--arithmetick .case-top__stage { background: #bfe6ea url("/media/arithmetick/sky.webp") center top / cover no-repeat; }
+.case-top--arithmetick .phone:nth-child(1) { left: 4%; width: 32%; transform: translateY(22%); }
+.case-top--arithmetick .phone:nth-child(2) { left: 24%; z-index: 1; width: 52%; transform: translateY(12%); }
+.case-top--arithmetick .phone:nth-child(3) { right: 4%; width: 32%; transform: translateY(22%); }
+
+.case-top__venue { left: 6%; bottom: 41%; width: 88%; border-radius: 14px; }
+.case-top__host {
+  left: 6%; width: 58%; aspect-ratio: 3 / 2; border: 5px solid var(--frame); border-radius: 14px;
+  object-fit: cover; object-position: top; transform: translateY(4%);
 }
-.case-top__tile--brand img { width: clamp(64px, 7vw, 104px); height: auto; }
-.case-top__tile--status { display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 3vw, 36px); background: var(--cream-2); }
-.case-top__tile--status p:last-child { margin: 0; font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.45rem); font-weight: 500; line-height: 1.35; }
-@media (max-width: 820px) {
-  .case-top__bento { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
-  .case-top .case-top__tile--art { grid-column: 1 / -1; grid-row: auto; min-height: 300px; }
-}
-@media (max-width: 480px) {
-  .case-top__bento { grid-template-columns: minmax(0, 1fr); }
-  .case-top .case-top__tile--art { min-height: 0; }
+.case-top--quiz .phone { right: 6%; width: 29%; border-color: var(--frame); background: var(--frame); transform: translateY(14%); }
+
+@media (min-width: 761px) {
+  .case-top__stage { aspect-ratio: 1.9; }
+  .case-top__stage .phone { border-width: 7px; border-radius: 34px; }
+  .case-top__stage .phone img { border-radius: 27px; }
+  .case-top--arithmetick .phone:nth-child(1) { left: 12%; width: 19%; transform: translateY(8%); }
+  .case-top--arithmetick .phone:nth-child(2) { left: 34%; width: 32%; transform: translateY(6%); }
+  .case-top--arithmetick .phone:nth-child(3) { right: 12%; width: 19%; transform: translateY(8%); }
+  .case-top__venue { left: 26%; bottom: 32%; width: 56%; }
+  .case-top__host { left: 5%; width: 38%; transform: translateY(6%); }
+  .case-top--quiz .phone { right: 5%; width: 17%; transform: translateY(8%); }
 }
 
-/* Hero logo tile */
-.case-top__tile--logo { background: #d4eeea; display: grid; place-items: center; }
-.case-top__tile--logo img { width: 100%; height: 100%; object-fit: cover; }
-
-/* ArithmeTick hero mock-ups sit on the app's own sky */
-.case-top--arithmetick .case-top__tile--art { background: #bfe6ea url("/media/arithmetick/sky.webp") center top / cover no-repeat; }
 .cs-page--quiz #journey :is(h2, .case-top__accent) { color: #1f20aa; }

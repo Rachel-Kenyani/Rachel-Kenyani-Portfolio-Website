@@ -139,9 +139,9 @@ html[data-page="mint"] .up__label { background: var(--emerald); }
   --pink: #ff7ef6; --pink-soft: #ffedfe;
   --green: #6a48e0; --green-soft: #e0e0f3; --mint-deep: #e0e0f3;
 }
-.cs-page--quiz .cs-band--cream#decisions { background: #faf7fe; }
-.cs-page--quiz .cs-band--burgundy#built { background: #1c1a2b; }
-.cs-page--quiz .cs-band--burgundy#built h2 { color: var(--cream); }
+.cs-page--quiz .cs-band--cream#decisions { background: #fff; }
+.cs-page--quiz .cs-band--burgundy#built { background: #fff; }
+.cs-page--quiz .cs-band--burgundy#built h2 { color: var(--emerald); }
 .cs-page .cs-band--pink-soft#results { background: #fff; }
 
 /* Back to top on Quiz Night Drama */

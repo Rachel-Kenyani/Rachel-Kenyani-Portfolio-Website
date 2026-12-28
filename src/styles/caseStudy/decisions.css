@@ -143,8 +143,8 @@
   .step::before { left: 19px; top: 44px; }
   .step__num { position: static; width: 40px; height: 40px; }
   .step__body { opacity: 1; }
-  .step__shot { display: grid; place-items: center; margin-top: 20px; padding: 24px; border-radius: var(--card-radius); background: var(--mint-deep); }
-  .step__shot .phone { width: 200px; }
+  .step__shot { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; margin-top: 20px; padding: 24px; border-radius: var(--card-radius); background: var(--mint-deep); }
+  .step__shot .phone { width: min(200px, 100%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .step__body { transition: none; }

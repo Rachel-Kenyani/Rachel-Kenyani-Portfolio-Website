@@ -278,7 +278,7 @@ export function JourneyMap({ journey }) {
         <span className="flow__cap flow__cap--end">End</span>
       </Reveal>
       <div className="flow__more">
-        <button type="button" className="case-details__link case-details__link--primary" onClick={open}>
+        <button type="button" className="btn case-details__link" onClick={open}>
           View the full journey
         </button>
       </div>

@@ -27,15 +27,6 @@
   object-position: top;
   border-radius: 27px;
 }
-.phone--loop img {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.9s var(--ease);
-}
-.phone--loop img.is-on {
-  opacity: 1;
-}
 .browser {
   width: 100%;
   border-radius: 20px;
