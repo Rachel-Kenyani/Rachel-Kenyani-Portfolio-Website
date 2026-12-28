@@ -293,12 +293,13 @@ html[data-font="readable"] .menu__links {
 /* Name and actions share one row */
 @media (max-width: 760px) {
   .karibu__nav { flex-wrap: nowrap; }
-  .karibu__mark { white-space: nowrap; font-size: clamp(1.35rem, 1rem + 2.2vw, 1.6rem); }
+  .karibu__mark { white-space: nowrap; font-size: min(clamp(1.35rem, 1rem + 2.2vw, 1.6rem), 7vw); }
   .karibu__nav > * { min-width: 0; }
 }
 @media (max-width: 440px) {
+  .karibu__nav .menu-btn { padding: 0; }
   .karibu__nav .menu-btn > span:not(.menu-btn__icon) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 360px) {
-  .karibu__mark { font-size: 1.25rem; }
+  .karibu__mark { font-size: min(1.25rem, 6.6vw); }
 }
