@@ -126,7 +126,7 @@ const study = {
     },
     {
       src: m("screen-question.webp"),
-      alt: "The venue screen showing a multiple-choice question",
+      alt: "The venue screen showing a multiple-choice question with the answer revealed",
       caption:
         "The venue screen is designed to be read from across a noisy room.",
       frame: "browser",
@@ -449,8 +449,8 @@ const study = {
         "Other quiz apps treat marking as final. This one is designed for the argument at the bar.",
       cost: "The finale can be delayed, and the host has one more job at the busiest moment of the night.",
       shot: {
-        src: m("phone-waiting-octopus.webp"),
-        alt: "A team's card on their phone",
+        src: m("phone-flag.webp"),
+        alt: "A team flagging a mark on their phone, with a note for the host",
         frame: "phone",
       },
     },

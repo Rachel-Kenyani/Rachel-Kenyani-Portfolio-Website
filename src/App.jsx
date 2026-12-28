@@ -363,7 +363,7 @@ const PROJECTS = [
       },
       {
         src: "/media/quiz-night-drama/screen-drumroll.webp",
-        alt: "The drumroll before scores are revealed on the venue screen",
+        alt: "The drumroll before an answer is revealed on the venue screen",
         label: "drumroll",
       },
     ],
