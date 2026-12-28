@@ -35,6 +35,11 @@ test("the services that handle messages and hosting are named", () => {
   }
 });
 
+test("the approximate location in error reports is disclosed", () => {
+  const { paragraphs } = privacy.sections.find(({ title }) => title === "When something breaks");
+  assert.match(paragraphs.join(" "), /approximate location \(city and country\)/);
+});
+
 test("every detail the contact form asks for is named", () => {
   const fields = [...read("../components/ContactModal.jsx").matchAll(/name="(\w+)"/g)].map(([, name]) => name).filter((name) => name !== "website");
   assert.equal(fields.length, 5);

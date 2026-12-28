@@ -32,7 +32,7 @@ export const privacy = {
       title: "When something breaks",
       paragraphs: [
         "If part of the site stops working while you're using it, your browser sends a report to a service called Sentry so I can fix it. The report has the error, the address of the page, the time, and your type of browser and device. It doesn't include your name, what you typed or what you clicked.",
-        "Nothing is sent while the site is working, and Sentry sets no cookies. It receives your IP address when the report arrives, as any website does, but I've told it not to save it. Reports are stored in Germany and deleted within 90 days.",
+        "Nothing is sent while the site is working, and Sentry sets no cookies. It receives your IP address when the report arrives, as any website does. It uses that to add your approximate location (city and country) to the report, but I've told it not to save the address itself. Reports are stored in Germany and deleted within 90 days.",
       ],
     },
     {
