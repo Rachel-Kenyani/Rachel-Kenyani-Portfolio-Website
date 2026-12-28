@@ -1,114 +1,65 @@
-# Rachel Kenyani Portfolio
+# Rachel Kenyani portfolio
 
-A personal portfolio website built with React and Vite to showcase experience, selected projects, and contact channels.
+The source for [rachelkenyani.com](https://rachelkenyani.com): a home page, two case studies (ArithmeTick and Quiz Night Drama) and a privacy page.
 
-## Tech Stack
+## Built with
 
-- React 19
-- Vite 7
-- Sass
-- Bootstrap + React Bootstrap
-- Framer Motion
+- React 19 and React Router, bundled with Vite 7
+- Framer Motion for animation
+- One stylesheet, `src/index.css`
+- A Vercel function for the contact form, using Resend for email and Cloudflare Turnstile to block bots
+- Google Analytics, loaded only after a visitor allows it
 
-## Features
+## Run it
 
-- Single-page portfolio with smooth section navigation
-- Animated hero, experience timeline, projects grid, and contact section
-- Project filtering and sorting
-- Project action buttons: `View Research Doc` and `View on Behance`
-- Resume preview via PDF link
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ (recommended LTS)
-- npm or yarn
-
-### Install
+You need Node.js 20.19 or newer (or 22.12 or newer) and Yarn 1.
 
 ```bash
-npm install
+yarn install
+yarn dev
 ```
 
-or
+| Command | What it does |
+|---|---|
+| `yarn dev` | Starts the site locally. The contact form's API doesn't run here. |
+| `yarn test` | Runs the tests with Node's built-in test runner. |
+| `yarn lint` | Checks the code with ESLint. |
+| `yarn build` | Builds the site into `dist/`, then writes a static page for each route. |
 
-```bash
-yarn
-```
+## Environment variables
 
-### Run in Development
+Set these in Vercel. For local work, put them in `.env`, which Git ignores.
 
-```bash
-npm run dev
-```
+| Name | Used for |
+|---|---|
+| `RESEND_API_KEY` | Sending contact form messages. Secret. |
+| `TURNSTILE_SECRET_KEY` | Checking the bot test on the server. Secret. |
+| `CONTACT_TO`, `CONTACT_FROM` | Who contact messages go to and come from. |
+| `VITE_TURNSTILE_SITE_KEY` | Showing the bot test in the form. |
+| `VITE_GA_MEASUREMENT_ID` | Google Analytics. Without it, the consent prompt doesn't show. |
 
-### Build for Production
+## Where things are
 
-```bash
-npm run build
-```
+| To change | Edit |
+|---|---|
+| Home page | `src/App.jsx` |
+| Case studies | `src/pages/ArithmeTickCaseStudy.jsx`, `src/pages/QuizNightDramaCaseStudy.jsx` |
+| Case study layout | `src/pages/CaseStudy.jsx`, `src/components/CaseResearch.jsx` |
+| Search descriptions and static text for case studies | `src/data/caseStudies.js` |
+| Experience, testimonials and social links | `src/data/` |
+| Privacy policy | `src/data/privacy.js` |
+| CV file and pop-up | `public/Rachel Kenyani CV.pdf`, `src/components/CvModal.jsx` |
+| Contact form | `src/components/ContactModal.jsx`, `api/contact.js` |
+| Redirects and security headers | `vercel.json` |
 
-### Preview Production Build
+## Adding a page
 
-```bash
-npm run preview
-```
+1. Add the route in `src/Root.jsx`.
+2. Write its static version in `scripts/prerender.mjs`. Without this, the live site answers "Page not found".
+3. Add it to `public/sitemap.xml`.
 
-### Lint
+If the site starts using a new outside service, add it to the privacy policy too. The tests check this for services listed in `vercel.json`.
 
-```bash
-npm run lint
-```
+## Deploying
 
-## Project Structure
-
-```text
-src/
-  components/
-    Hero/
-    TopNav/
-    Experience/
-      data/experience.js
-    Projects/
-      data/projects.js
-      ui/ProjectCard.jsx
-    Contact/
-  assets/
-  App.jsx
-  main.jsx
-```
-
-## Content Updates
-
-Common places to edit content:
-
-- Projects data: `src/components/Projects/data/projects.js`
-- Experience entries: `src/components/Experience/data/experience.js`
-- Hero intro and resume link: `src/components/Hero/Hero.jsx`
-- Contact links/email: `src/components/Contact/Contact.jsx`
-
-### Project Link Fields
-
-Each project supports these optional fields:
-
-- `researchDoc`: Link to PDF/drive docs for research/case study details
-- `href`: Main project link (used for Behance in current entries)
-- `behance`: Optional explicit Behance URL (recommended for clarity)
-
-If a project has either `researchDoc` or a PDF `href`, the UI shows `View Research Doc`.
-If a project has a Behance URL (`behance` or Behance `href`), the UI shows `View on Behance`.
-
-## Assets
-
-Place images and PDFs in `src/` and reference them in component/data files using `/src/...`.
-
-## Deployment
-
-This app is static and can be deployed to platforms like:
-
-- Vercel
-- Netlify
-- GitHub Pages (with Vite-compatible config)
-
-Build output is generated in `dist/`.
+Vercel publishes `main` to the live site and builds a preview for other branches.

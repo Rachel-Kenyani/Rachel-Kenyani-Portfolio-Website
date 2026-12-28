@@ -1,10 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import { useReducedMotion } from "../lib/motion.js";
-
-import { trackEvent } from "../lib/analytics.js";
-import { openCv } from "../lib/cv.js";
 
 const MotionDiv = motion.div;
 const MotionPath = motion.path;
@@ -80,18 +76,6 @@ export function Kiondo({ className = "", tone = "pink", progress }) {
   );
 }
 
-/** A strand of Maasai-style beads, used as a quiet divider. */
-export function Beads({ className = "" }) {
-  return <div className={`beads ${className}`} role="presentation" />;
-}
-
-/** A beaded strand along the top of the page that fills as you read. */
-export function BeadProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-  return <MotionDiv className="bead-progress" style={{ scaleX }} aria-hidden="true" />;
-}
-
 /** A real screenshot in a light phone frame. */
 export function Phone({ src, alt, className = "", eager = false }) {
   return (
@@ -151,16 +135,6 @@ export function ArrowIcon() {
   );
 }
 
-/** An eye: for buttons that show something in place rather than going somewhere. */
-export function EyeIcon() {
-  return (
-    <svg className="icon icon--eye" viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-      <circle className="icon__pupil" cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  );
-}
-
 /** An envelope: for the email action. */
 export function MailIcon() {
   return (
@@ -168,68 +142,5 @@ export function MailIcon() {
       <rect x="2.2" y="4.2" width="15.6" height="11.6" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
       <path className="icon__flap" d="M2.8 5.4 10 10.8l7.2-5.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-  );
-}
-
-export function SiteNav({ current }) {
-  return (
-    <header className="nav">
-      <Link to="/" className="nav__name" aria-current={current === "home" ? "page" : undefined}>
-        Rachel Kenyani
-      </Link>
-      <nav aria-label="Main">
-        <ul>
-          <li>
-            <Link to="/projects/arithmetick" aria-current={current === "arithmetick" ? "page" : undefined}>
-              ArithmeTick
-            </Link>
-          </li>
-          <li>
-            <Link to="/projects/quiz-night-drama" aria-current={current === "quiz" ? "page" : undefined}>
-              Quiz Night Drama
-            </Link>
-          </li>
-          <li>
-            <a className="nav__cv" href={CV_PATH} onClick={(event) => openCv(event, "nav")}>
-              Resume
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </header>
-  );
-}
-
-/** Email and CV buttons, shared by the home contact and case study close. */
-export function ContactActions({ location }) {
-  return (
-    <div className="actions">
-      <a
-        className="btn btn--primary"
-        href={`mailto:${EMAIL}`}
-        onClick={() => trackEvent("contact_link_click", { contact_method: "email", link_location: location })}
-      >
-        {EMAIL}
-      </a>
-      <a className="btn btn--soft" href={CV_PATH} onClick={(event) => openCv(event, location)}>
-        Resume <EyeIcon />
-      </a>
-    </div>
-  );
-}
-
-export function SiteFoot() {
-  return (
-    <footer className="foot">
-      <p>Rachel Kenyani, Design Engineer. Nairobi, open to remote and relocation.</p>
-      <p>© {new Date().getFullYear()} Rachel Kenyani. All rights reserved.</p>
-      <ul>
-        <li>
-          <a href="https://www.linkedin.com/in/rachel-kenyani/" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-        </li>
-      </ul>
-    </footer>
   );
 }
