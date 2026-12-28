@@ -6001,7 +6001,7 @@ html[data-contrast="high"] .home > section::before { display: none; }
 .cs-page--quiz .cs-band--burgundy#built { background: #1d1a78; }
 .cs-page--quiz .cs-band--burgundy#built h2 { color: var(--cream); }
 .cs-page--quiz #built .build__step:nth-child(2) .build__icon { background: #e9e8ff; color: #1d1a78; }
-.cs-page--quiz .cs-band--pink-soft#results { background: #fdeafb; }
+.cs-page .cs-band--pink-soft#results { background: #fff; }
 
 /* Back to top on Quiz Night Drama */
 html:has(.cs-page--quiz) .up { background: radial-gradient(circle at 35% 30%, #3a36a8, #1d1a78); }
