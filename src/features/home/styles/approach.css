@@ -1,0 +1,303 @@
+.approach {
+  background: var(--green-soft);
+}
+.approach {
+  color: var(--cream);
+}
+.approach .section-head h2 {
+  color: var(--cream);
+}
+.approach .section-head p {
+  color: rgba(251, 246, 239, 0.82);
+}
+.thread {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(16px, 2.4vw, 36px);
+  margin: clamp(28px, 4vh, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the stitched thread that links the illustrations */
+.thread::before {
+  content: "";
+  position: absolute;
+  top: 46px;
+  left: 46px;
+  right: 46px;
+  border-top: 3px dashed rgba(246, 220, 192, 0.55);
+}
+.thread__step {
+  position: relative;
+}
+.thread__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--emerald);
+  box-shadow: 0 0 0 8px var(--emerald), 0 14px 28px rgba(0, 0, 0, 0.25);
+  transition: transform 0.4s var(--ease), background 0.4s var(--ease);
+}
+.thread__art svg {
+  width: 52px;
+  height: 52px;
+}
+.thread__step:hover .thread__art {
+  transform: translateY(-4px) rotate(-6deg);
+  background: var(--pink);
+}
+.thread__num {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  color: var(--cream);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.thread__step h3 {
+  margin: 22px 0 8px;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  color: var(--sand);
+}
+.thread__step p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(251, 246, 239, 0.8);
+}
+.thread__through {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 32px);
+  margin-top: clamp(28px, 5vh, 56px);
+  padding: clamp(20px, 3vh, 28px) clamp(20px, 3vw, 32px);
+  border: 3px dashed rgba(246, 220, 192, 0.55);
+  border-radius: 999px;
+  background: var(--emerald-deep);
+}
+.thread__art--small {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  background: var(--emerald-bright);
+  color: var(--emerald-deep);
+  box-shadow: none;
+}
+.thread__art--small svg {
+  width: 44px;
+  height: 44px;
+}
+.thread__through h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: var(--sand);
+}
+.thread__through p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(251, 246, 239, 0.82);
+}
+@media (max-width: 1000px) {
+  .thread {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .thread::before {
+    top: 46px;
+    bottom: 46px;
+    left: 44px;
+    right: auto;
+    border-top: 0;
+    border-left: 3px dashed rgba(246, 220, 192, 0.55);
+  }
+  .thread__step {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    column-gap: 22px;
+  }
+  .thread__step .thread__art { grid-row: span 2; }
+  .thread__step h3 { margin-top: 10px; }
+  .thread__through {
+    border-radius: 28px;
+    align-items: flex-start;
+  }
+}
+
+/* Accessibility strip: calmer badge so the icon reads clearly */
+.thread__art--small {
+  background: var(--sand);
+  color: var(--emerald-deep);
+}
+.thread__through p + p {
+  margin-top: 6px;
+}
+.thread__try {
+  font-weight: 600;
+  color: var(--emerald-bright) !important;
+}
+.approach, .approach .section-head h2 { color: var(--ink); }
+.approach .section-head p { color: var(--ink-soft); }
+.thread::before { border-top-color: rgba(0, 61, 43, 0.35); }
+.thread__art {
+  background: #fff;
+  color: var(--emerald);
+  box-shadow: 0 0 0 8px var(--mint), 0 10px 22px rgba(0, 61, 43, 0.14);
+}
+.thread__step h3 { color: var(--emerald); }
+.thread__step p { color: var(--ink-soft); }
+.thread__through {
+  background: var(--mint-deep);
+  border-color: rgba(0, 61, 43, 0.3);
+}
+.thread__art--small { background: #fff; color: var(--emerald); }
+.thread__through h3 { color: var(--emerald); }
+.thread__through p { color: var(--ink-soft); }
+.thread__try { color: var(--emerald) !important; }
+
+/* How I design: very faint texture, in emerald, revealed around the pointer like the other sections */
+.approach { position: relative; isolation: isolate; }
+.approach::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%23003d2b' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23003d2b'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(circle 280px at var(--lx, -600px) var(--ly, -600px), #000 0%, #000 40%, rgba(0, 0, 0, 0.6) 70%, transparent 100%);
+  mask-image: radial-gradient(circle 280px at var(--lx, -600px) var(--ly, -600px), #000 0%, #000 40%, rgba(0, 0, 0, 0.6) 70%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .approach::before { display: none; }
+}
+.journey .thread { margin-top: 0; }
+.journey__cowrie { display: none; }
+@media (min-width: 1001px) {
+  .journey .thread::before { display: none; }
+  .journey .thread { position: relative; z-index: 1; }
+  .journey .thread__step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .journey .thread__step:nth-child(even) { margin-top: 110px; }
+  .journey .thread__step p { max-width: 17rem; }
+  .journey__cowrie {
+    display: block;
+    position: absolute; top: 101px; z-index: 1;
+    width: 52px; height: 52px; max-width: none;
+    transform: translate(-50%, -50%) rotate(var(--turn, 0deg));
+    filter: drop-shadow(0 6px 8px rgba(0, 61, 43, 0.25));
+    pointer-events: none;
+  }
+  .journey__cowrie:nth-of-type(odd) { --turn: 36deg; }
+}
+
+/* mobile: the vertical guide becomes the same cord */
+@media (max-width: 1000px) {
+  .journey .thread::before {
+    border-left: 0;
+    width: 7px; left: 42px; border-radius: 4px;
+    background: #c9a877;
+    box-shadow: inset 0 0 0 1px rgba(90, 46, 28, 0.35);
+  }
+}
+.journey__rope { display: none; }
+@media (min-width: 1001px) {
+  .journey__rope { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .journey__strand {
+    position: absolute; height: 16px;
+    transform-origin: 0 50%;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='16' viewBox='0 0 26 16'><g fill='none' stroke='%235a2e1c' stroke-width='1.6' stroke-linecap='round'><path d='M0 4.5C4.5 12 8.5 12.5 13 8C17.4 3.6 21.6 4 26 11.5' fill='%23c9a877'/><path d='M0 11.5C4.5 4 8.6 3.6 13 8C17.4 12.4 21.4 12 26 4.5' fill='%23b08d5a'/><path d='M5.5 7l1.2 2.2M19.2 7.4l1.1 2.4' stroke-width='1' opacity='.6'/></g></svg>") left center / 26px 16px repeat-x;
+    filter: drop-shadow(0 3px 3px rgba(0, 61, 43, 0.18));
+  }
+  .journey .journey__cowrie { z-index: 1; }
+}
+.thread__card h3 { margin: 0 0 8px; }
+.journey .thread__step .thread__card h3 { margin-top: 0; }
+@media (min-width: 1001px) {
+  .journey .thread__card { width: 100%; }
+  .journey .thread__step p { max-width: none; }
+}
+
+/* mobile: the vertical guide is the same twisted rope tile as Experience */
+@media (max-width: 1000px) {
+  .journey .thread::before {
+    width: 16px; left: 38px; border-radius: 0; box-shadow: none; opacity: 1;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'><g fill='none' stroke='%235a2e1c' stroke-width='1.6' stroke-linecap='round'><path d='M4.5 0C12 4.5 12.5 8.5 8 13C3.6 17.4 4 21.6 11.5 26' fill='%23c9a877'/><path d='M11.5 0C4 4.5 3.6 8.6 8 13C12.4 17.4 12 21.4 4.5 26' fill='%23b08d5a'/><path d='M7 5.5l2.2 1.2M6.6 19.2l2.4 1.1' stroke-width='1' opacity='.6'/></g></svg>") center top / 16px 26px repeat-y;
+  }
+  .journey .thread__step { align-items: start; }
+  .journey .thread__step .thread__art { grid-row: auto; }
+  .journey .thread__card { margin-top: 0; }
+}
+@media (min-width: 1001px) {
+  .journey .thread {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: clamp(40px, 5vw, 72px);
+    row-gap: clamp(48px, 6vh, 72px);
+  }
+  .journey .thread__step,
+  .journey .thread__step:nth-child(even) { margin-top: 0; }
+  .journey .thread__step:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .journey .thread__step:nth-child(5) { grid-column: 2; grid-row: 2; }
+  .journey .thread__card { text-align: left; padding: 20px 22px 22px; }
+  .journey .thread__card p { max-width: none; }
+  .journey__cowrie--end { width: 76px; height: 76px; --turn: 18deg; }
+
+  /* Second row: Build and Measure share the full width */
+  .journey .thread { grid-template-columns: repeat(6, 1fr); }
+  .journey .thread__step:nth-child(1) { grid-column: 1 / span 2; grid-row: 1; }
+  .journey .thread__step:nth-child(2) { grid-column: 3 / span 2; grid-row: 1; }
+  .journey .thread__step:nth-child(3) { grid-column: 5 / span 2; grid-row: 1; }
+  .journey .thread__step:nth-child(4) { grid-column: 4 / span 3; grid-row: 2; }
+  .journey .thread__step:nth-child(5) { grid-column: 1 / span 3; grid-row: 2; }
+
+  /* Every step card the same height: equal rows, cards fill their step */
+  .journey .thread { grid-auto-rows: 1fr; align-items: stretch; }
+  .journey .thread__step { height: 100%; }
+  .journey .thread__card { flex: 1; }
+
+  /* Each row sizes to its own tallest card */
+  .journey .thread { grid-auto-rows: auto; }
+}
+
+/* Journey icon hover: deep emerald with white icon */
+.thread__step:hover .thread__art { background: #003d2b; color: #fff; }
+.approach, .skills { --card-tint: var(--emerald); --card-shade: rgba(0, 61, 43, 0.5); }
+
+/* Accessibility strip, accessible edition: solid emerald, readable measure, real button */
+.thread__through {
+  border: 0;
+  border-radius: var(--card-radius-lg);
+  background: var(--emerald);
+  padding: clamp(24px, 3vw, 36px) clamp(24px, 3.5vw, 44px);
+  align-items: flex-start;
+}
+.thread__through > div { max-width: 62ch; }
+.thread__through h3 { color: #fff; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); }
+.thread__through p { color: #fff; opacity: 1; font-size: 1rem; line-height: 1.6; }
+.thread__art--small { background: #fff; color: var(--emerald); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16); }
+.thread__try {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 16px; padding: 10px 18px;
+  border: 2px solid #fff; border-radius: 999px;
+  background: transparent; color: #fff !important;
+  font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.thread__try:hover { background: #fff; color: var(--emerald) !important; }
+.thread__try:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .thread__through { flex-direction: column; }
+}

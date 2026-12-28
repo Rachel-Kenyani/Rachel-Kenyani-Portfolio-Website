@@ -1,0 +1,180 @@
+.dot {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  color: var(--burgundy);
+  font-weight: 700;
+}
+.decisions {
+  padding-block: clamp(56px, 8vw, 104px) 0;
+}
+.decision {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding-block: 40px;
+}
+.decision--flip .decision__text {
+  order: 2;
+}
+.decision h3 {
+  margin: 16px 0 12px;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+}
+.decision__text > p:not([class]) {
+  font-size: 1.1rem;
+}
+.decision__usual,
+.decision__cost {
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink-soft);
+}
+.decision__shot {
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  border-radius: 48px;
+}
+.case--green .decision__shot {
+  background: var(--green-soft);
+}
+.case--pink .decision__shot {
+  background: var(--pink-soft);
+}
+.decision__shot--phone .phone {
+  width: min(230px, 70%);
+}
+@media (max-width: 860px) {
+  .decision--flip .decision__text {
+    order: 0;
+  }
+}
+.decision__shot--tablet .phone {
+  width: min(320px, 85%);
+}
+.cs .decision__usual,
+.cs .decision__cost {
+  background: #fff;
+}
+
+/* Decisions: each one a card, the screen in a mint well, notes as flat tints (no nested cards) */
+.cs-page--mint .decision.card {
+  margin-top: 24px; padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--card-radius-lg);
+}
+.cs-page--mint .decision .dot { background: var(--emerald); color: #fff; transition: transform var(--dur) var(--ease); }
+.cs-page--mint .decision.card:hover .dot { transform: rotate(-8deg) scale(1.1); }
+.cs-page--mint .decision h3 { color: var(--emerald); }
+.cs-page--mint .decision__text > p:not([class]) { color: var(--ink); }
+.cs-page--mint .cs .decision__usual, .cs-page--mint .cs .decision__cost {
+  background: var(--mint); border-radius: var(--card-radius-sm); color: var(--ink-soft);
+}
+.cs-page--mint .decision__shot { background: var(--mint-deep); border-radius: var(--card-radius); }
+.cs-page--mint .decision__shot > * { transition: transform var(--dur-slow) var(--ease); }
+.cs-page--mint .decision.card:hover .decision__shot > * { transform: translateY(-6px) rotate(1.5deg); }
+
+/* Key decisions, step by step: pinned screen left, dotted step line right */
+.steps {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 96px); margin-top: clamp(24px, 4vw, 48px);
+}
+.steps__stage {
+  position: sticky; top: max(96px, calc(50vh - 300px)); align-self: start;
+  display: grid; justify-items: center; gap: 18px;
+}
+.steps__screens {
+  display: grid; place-items: center; width: 100%;
+  min-height: 560px; padding: 32px;
+  border-radius: var(--card-radius-lg); background: var(--mint-deep);
+  box-shadow: 0 30px 60px -40px var(--card-shade);
+}
+.steps__screen.is-active { opacity: 1; transform: none; filter: none; }
+.steps__screen .phone--tablet { width: min(420px, 100%); }
+.steps__dots { display: flex; gap: 6px; }
+.steps__dots span {
+  width: 8px; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--emerald) 25%, transparent);
+  transition: width var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.steps__dots span.is-active { width: 26px; background: var(--emerald); }
+.steps__list { margin: 0; padding: 0; list-style: none; }
+.step {
+  position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 24px;
+  min-height: 60vh; padding-bottom: 48px;
+}
+.step:last-child { min-height: 0; }
+
+/* the dotted thread between numbers */
+.step::before {
+  content: ""; position: absolute; left: 23px; top: 52px; bottom: 0;
+  border-left: 2px dotted color-mix(in srgb, var(--emerald) 35%, transparent);
+}
+.step:last-child::before { display: none; }
+.step__num {
+  position: relative; z-index: 1; align-self: start;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--emerald) 35%, transparent);
+  background: var(--mint); color: var(--emerald); font-weight: 700;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.step.is-done .step__num { border-color: var(--emerald); }
+.step.is-active .step__num { background: var(--emerald); border-color: var(--emerald); color: #fff; transform: scale(1.08); box-shadow: 0 0 0 6px color-mix(in srgb, var(--emerald) 14%, transparent); }
+.step__body { opacity: 0.5; transition: opacity var(--dur) var(--ease); }
+.step.is-active .step__body { opacity: 1; }
+.step h3 { margin: 4px 0 12px; color: var(--emerald); font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 18ch; }
+.step__what { margin: 0; font-size: 1.1rem; line-height: 1.6; color: var(--ink); max-width: 52ch; }
+.step__note {
+  margin: 16px 0 0; padding: 16px 20px; max-width: 52ch;
+  border-radius: var(--card-radius-sm); background: #fff; color: var(--ink-soft); line-height: 1.55;
+  border: 1px solid color-mix(in srgb, var(--emerald) 12%, transparent);
+}
+.step__note b { display: block; margin-bottom: 4px; color: var(--emerald); font-size: 0.9rem; }
+.step__shot { display: none; }
+@media (max-width: 860px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps__stage { display: none; }
+  .step { min-height: 0; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
+  .step::before { left: 19px; top: 44px; }
+  .step__num { position: static; width: 40px; height: 40px; }
+  .step__body { opacity: 1; }
+  .step__shot { display: grid; place-items: center; margin-top: 20px; padding: 24px; border-radius: var(--card-radius); background: var(--mint-deep); }
+  .step__shot .phone { width: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step__body { transition: none; }
+}
+
+/* --- Decision notes: the usual approach is crossed-out grey, the trade-off a dotted ticket --- */
+.step__note {
+  display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start;
+}
+.step__note p { margin: 0; }
+.step__note--usual { background: rgba(255, 255, 255, 0.55); border: 1px solid transparent; color: var(--ink-soft); }
+.step__note--usual b { color: #6d5d61 !important; }
+.step__note--cost {
+  background: color-mix(in srgb, var(--mint) 55%, #fff);
+  border: 2px dotted color-mix(in srgb, var(--emerald) 45%, transparent);
+}
+.cs-page--mint .step__note--usual { background: #f4f6f5; }
+.cs-page--mint .step__note { border-color: color-mix(in srgb, var(--emerald) 16%, transparent); }
+
+/* Key decisions stay in the app's green; the screen panel picks up the hero green */
+.cs-page--mint .steps__screens { background: var(--hero-green); }
+
+/* ArithmeTick, round 4: no mascot/tags/swirl in the hero, bare mock-ups in key decisions, purple footer */
+.cs-page--mint .steps__screens { background: transparent; box-shadow: none; padding: 0; }
+.cs-page--quiz .steps__screen .phone { box-shadow: 0 30px 50px -28px rgba(28, 26, 43, 0.45); }
+.cs-page--quiz .step__note--cost { background: #faf7fe; border-color: rgba(31, 32, 170, 0.3); }
+
+/* Quiz Night Drama: inactive circles in pink, not green */
+.cs-page--quiz .step__num { background: #ffedfe; border-color: color-mix(in srgb, #a80080 35%, transparent); color: #a80080; }
+.cs-page--quiz .step.is-done .step__num { border-color: #a80080; }
+.cs-page--quiz .step.is-active .step__num { background: #1f20aa; border-color: #1f20aa; color: #fff; }
+.cs-page--quiz .steps__dots span { background: #f3c4ec; }
+.cs-page--quiz .steps__dots span.is-active { background: #1f20aa; }

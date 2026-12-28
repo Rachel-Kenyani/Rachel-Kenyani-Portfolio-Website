@@ -6,7 +6,7 @@ The source for [rachelkenyani.com](https://rachelkenyani.com): a home page, two 
 
 - React 19 and React Router, bundled with Vite 7
 - Framer Motion for animation
-- One stylesheet, `src/index.css`
+- Plain CSS, split by area
 - A Vercel function for the contact form, using Resend for email and Cloudflare Turnstile to block bots
 - Google Analytics, loaded only after a visitor allows it
 - Sentry for error reports, loaded only when something breaks
@@ -44,9 +44,12 @@ Set these in Vercel. For local work, put them in `.env`, which Git ignores.
 
 | To change | Edit |
 |---|---|
-| Home page | `src/App.jsx` |
+| Home page | `src/features/home/` |
 | Case studies | `src/pages/ArithmeTickCaseStudy.jsx`, `src/pages/QuizNightDramaCaseStudy.jsx` |
 | Case study layout | `src/pages/CaseStudy.jsx`, `src/components/CaseResearch.jsx` |
+| Shared styles | `src/styles/` |
+| Home page styles | `src/features/home/styles/` |
+| Case study styles | `src/styles/caseStudy/` |
 | What error reports contain | `src/lib/errorReport.js` |
 | Search descriptions and static text for case studies | `src/data/caseStudies.js` |
 | Experience, testimonials and social links | `src/data/` |
@@ -57,11 +60,13 @@ Set these in Vercel. For local work, put them in `.env`, which Git ignores.
 
 ## Adding a page
 
-1. Add the route in `src/Root.jsx`.
+1. Add the route in `src/pages/index.js`.
 2. Write its static version in `scripts/prerender.mjs`. Without this, the live site answers "Page not found".
 3. Add it to `public/sitemap.xml`.
 
 If the site starts using a new outside service, add it to the privacy policy too. The tests check this for services listed in `vercel.json`.
+
+The order of the `@import` lines in each `index.css` matters: later files win.
 
 ## Checks
 

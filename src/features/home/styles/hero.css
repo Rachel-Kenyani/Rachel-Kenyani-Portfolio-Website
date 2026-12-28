@@ -1,0 +1,173 @@
+.karibu {
+  position: relative;
+  color: var(--sand);
+  background: var(--night);
+}
+.karibu__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
+    radial-gradient(120% 80% at 50% 0%, var(--ember) 0%, #6e2230 38%, var(--night) 72%);
+}
+.karibu__words {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  justify-self: center;
+  text-align: center;
+  padding: 4vh var(--pad) calc(4vh + 80px);
+  max-width: 1100px;
+}
+.karibu .slots {
+  font-size: clamp(3.6rem, 1rem + 12vw, 11.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Hero mats: two woven mats framing "Karibu sana." */
+.karibu .slots {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  font-size: clamp(3rem, 11vw, 11rem);
+}
+.mat {
+  position: absolute;
+  z-index: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.mat__img {
+  display: block;
+  width: 100%;
+  background: center / 100% 100% no-repeat;
+  clip-path: circle(45.5% at 50% 50%);
+  animation: mat-spin 1.5s var(--ease);
+}
+.mat__img--right {
+  animation-direction: reverse;
+}
+.mat--settled .mat__img {
+  animation: none;
+}
+@keyframes mat-spin {
+  from {
+    rotate: -12deg;
+  }
+}
+.mat--left {
+  width: 1.45em;
+  font-size: clamp(3rem, 11vw, 11rem);
+  left: -0.95em;
+  top: -0.75em;
+}
+.mat--right {
+  width: 1.3em;
+  font-size: clamp(3rem, 11vw, 11rem);
+  right: -1.4em;
+  top: -0.3em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mat__img {
+    animation: none;
+  }
+}
+
+/* Mats: opposite corners of the hero, angled toward each other */
+.karibu__stage > .mat {
+  z-index: 1;
+  font-size: 1rem;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55));
+}
+.karibu__stage > .mat--left {
+  width: clamp(150px, 19vw, 290px);
+  left: -3vw;
+  top: 20vh;
+  right: auto;
+  rotate: -14deg;
+}
+.karibu__stage > .mat--right {
+  width: clamp(140px, 17vw, 260px);
+  right: -3vw;
+  bottom: 4vh;
+  top: auto;
+  left: auto;
+  rotate: 16deg;
+}
+.karibu__words {
+  z-index: 2;
+}
+@media (max-width: 860px) {
+  .karibu__stage > .mat--left { width: 30vw; left: -10vw; top: 16vh; }
+  .karibu__stage > .mat--right { width: 28vw; right: -10vw; bottom: 3vh; }
+}
+
+/* Headline: letters scroll up through colours */
+.slots {
+  display: inline-flex;
+}
+.slot {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 0.92;
+  clip-path: inset(0 -0.1em);
+}
+.slot__letter {
+  display: inline-block;
+}
+
+/* Hero: pinned stage, welcome then intro */
+.karibu__panels {
+  position: relative;
+  z-index: 2;
+  display: grid;
+}
+.karibu__panel {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+.karibu__words--intro {
+  max-width: 1320px;
+}
+.karibu {
+  background: transparent;
+  height: 250svh;
+}
+.karibu .karibu__stage {
+  grid-template-rows: 1fr auto;
+  padding-top: 80px;
+}
+.karibu .karibu__panels {
+  grid-template-rows: 1fr;
+}
+
+/* Shorter welcome: the hero pins for well under a screen of scrolling before the intro lands */
+.karibu { height: 170svh; }
+
+/* Hero no longer needs scroll to swap panels: one screen tall */
+.karibu { height: 100svh; }
+
+/* Hero: CV button under the intro */
+.karibu__cta { display: flex; justify-content: center; margin-top: clamp(20px, 3vh, 32px); }
+
+/* Hero: back to the welcome, under the intro */
+.karibu__replay {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.78);
+  font: inherit; font-size: 0.95rem; cursor: pointer; text-underline-offset: 5px;
+}
+.karibu__replay:hover { color: #fff; text-decoration: underline; }
+.karibu__replay:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }

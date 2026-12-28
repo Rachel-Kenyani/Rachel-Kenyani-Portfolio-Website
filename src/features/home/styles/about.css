@@ -1,0 +1,248 @@
+/* About */
+.about {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding-block: clamp(40px, 6vh, 72px);
+}
+.about__portrait {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: min(460px, 62vh);
+  width: 100%;
+  justify-self: center;
+}
+.about__portrait img {
+  position: absolute;
+  inset: 9%;
+  width: 82%;
+  height: 82%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.about__text h2 {
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem);
+}
+.about__lead {
+  margin: 14px 0 16px;
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--burgundy);
+}
+.about__text p + p {
+  margin-top: 12px;
+}
+.about__text p:not(.about__lead) {
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.work2__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+@media (max-width: 860px) {
+  .about,
+  .work2__grid {
+    grid-template-columns: 1fr;
+  }
+}
+.home > .about {
+  display: grid;
+}
+
+/* Colour for every slide */
+.about {
+  background: var(--pink-soft);
+}
+
+/* ===== Round 5: numbers, approach, experience rows, skills ===== */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 28px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(122, 30, 51, 0.18);
+}
+.numbers div {
+  min-width: 0;
+}
+.numbers dt {
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--burgundy);
+}
+.numbers dd {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+@media (max-width: 760px) {
+  .numbers {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* About: the woven mat sits still behind the portrait */
+.about__portrait .about__mat {
+  background: center / cover no-repeat;
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: circle(45.5%);
+  filter: drop-shadow(0 20px 28px rgba(31, 23, 25, 0.25));
+}
+.about__portrait img:not(.about__mat) {
+  inset: 13%;
+  width: 74%;
+  height: 74%;
+  box-shadow: 0 0 0 6px var(--pink-soft);
+}
+
+/* About: the texture's pink beads turn white so they read on the pink background */
+.about::before {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%23FBF3EA' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23FFFFFF'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
+}
+@media (max-height: 820px) and (min-width: 861px) {
+  .about__lead { font-size: 1.25rem; margin: 10px 0 12px; }
+  .about__text p:not(.about__lead) { font-size: 0.94rem; line-height: 1.5; }
+  .about__text p + p { margin-top: 8px; }
+  .numbers { margin-top: 18px; padding-top: 14px; }
+}
+
+/* About numbers: read off a tailor's tape measure */
+.numbers--tape {
+  position: relative;
+  border-top: 0;
+  padding-top: 52px;
+}
+.numbers--tape::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -14px;
+  right: 0;
+  height: 30px;
+  border-radius: 3px 0 0 3px;
+  background:
+    repeating-linear-gradient(90deg, var(--burgundy) 0 1.5px, transparent 1.5px 50px) 0 0 / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--burgundy) 0 1px, transparent 1px 10px) 0 0 / 100% 7px no-repeat,
+    #f3d38a;
+  box-shadow: 0 6px 14px rgba(122, 30, 51, 0.12);
+  rotate: -0.6deg;
+}
+.numbers--tape::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -22px;
+  width: 12px;
+  height: 36px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8b8b8b, #d9d9d9 45%, #9a9a9a);
+  rotate: -0.6deg;
+}
+.numbers--tape div {
+  position: relative;
+  padding-left: 16px;
+  border-left: 2px solid var(--burgundy);
+}
+.numbers--tape div::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: -2px;
+  width: 2px;
+  height: 24px;
+  background: var(--burgundy);
+}
+.numbers--tape div::after {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  box-shadow: 0 0 0 3px #f3d38a;
+}
+@media (max-height: 820px) and (min-width: 861px) {
+  .numbers--tape { padding-top: 46px; }
+}
+html[data-contrast="high"] .about,
+html[data-contrast="high"] .xp,
+html[data-contrast="high"] .work2,
+html[data-contrast="high"] .skills {
+  color: #000;
+}
+
+/* About: industries set large, Lilit-style band under the tape */
+.industries {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(122, 30, 51, 0.22);
+}
+.industries__label {
+  margin: 0 0 10px;
+  font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--burgundy);
+}
+.industries__list {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 4px 0; margin: 0; padding: 0; list-style: none;
+}
+.industries__list li {
+  font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem);
+  font-weight: 800; line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.industries__list li + li::before {
+  content: "";
+  display: inline-block;
+  width: 0.28em; height: 0.28em; margin: 0 0.45em;
+  vertical-align: middle;
+  background: var(--pink);
+  transform: rotate(45deg);
+}
+.about > .industries {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  margin-top: 0;
+  padding: 18px 0 0;
+}
+.about > .industries .industries__label { margin: 0; max-width: 9em; line-height: 1.3; }
+.about > .industries .industries__list { justify-content: space-between; }
+@media (max-width: 760px) {
+  .about > .industries { grid-template-columns: 1fr; }
+}
+
+/* Laptops and up: keep all four industries on one line, scaling the type to fit */
+@media (min-width: 761px) {
+  .about > .industries .industries__list { flex-wrap: nowrap; white-space: nowrap; }
+  .about > .industries .industries__list li { font-size: clamp(1.3rem, 2.5vw, 2.5rem); }
+}
+
+/* Industries: a tidy left-aligned wrap */
+@media (max-width: 760px) {
+  .about > .industries .industries__list { justify-content: flex-start; gap: 6px 0; }
+  .industries__list li { font-size: 1.45rem; }
+  .about > .industries .industries__list, .industries__list { gap: 2px 18px; }
+  .industries__list li + li::before { display: none; }
+}

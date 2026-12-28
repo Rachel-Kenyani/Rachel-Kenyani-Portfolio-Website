@@ -1,0 +1,80 @@
+/* Hero: calm, light, the product beside the name */
+.cs-page--mint .cs-hero {
+  background: transparent; color: var(--ink);
+  padding-bottom: clamp(32px, 4vw, 56px);
+}
+.cs-page--mint .cs-hero h1 {
+  order: 1; color: var(--emerald);
+  font-size: clamp(2.8rem, 1.8rem + 3.6vw, 4.8rem); line-height: 1; letter-spacing: -0.035em;
+}
+.cs-page--mint .section-head p, .cs-page--mint .prose__body, .cs-page--mint .cs li { color: var(--ink-soft); }
+.cs-page--mint .summary dl > div + div { padding-left: 20px; border-left: 1px solid color-mix(in srgb, var(--emerald) 14%, transparent); }
+.cs-page--mint .summary dt { color: var(--emerald); font-weight: 600; font-size: 0.85rem; }
+.cs-page--mint :is(.summary__delivered, .decision__usual, .decision__cost, .pending) b { color: var(--emerald); }
+@media (max-width: 760px) {
+  .cs-page--mint .summary dl { grid-template-columns: 1fr 1fr; }
+  .cs-page--mint .summary dl > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+.cs-page--mint .cs-hero { background: var(--mint); padding-bottom: clamp(48px, 6vw, 88px); }
+
+/* On white, white surfaces need a tint or a stronger edge to read as cards */
+.cs-page--mint :is(.fact, .problem__part--0, .call, .build__step, .watch) {
+  border-color: color-mix(in srgb, var(--emerald) 16%, transparent);
+}
+
+/* ==========================================================================
+   ArithmeTick, round 3: white body, pigmented hero and footer,
+   and the home page's palette (pink, burgundy, sand, ember) woven through
+   ========================================================================== */
+.cs-page--mint { --hero-green: #a9d8bc; }
+
+/* Hero: a solid, more pigmented green */
+.cs-page--mint .cs-hero { background: var(--hero-green); }
+
+/* ArithmeTick hero, round 3: the app's own purple (tokens from arithmetick.rachelkenyani.com) */
+.cs-page--mint {
+  --app-purple: #3e0e79; --app-purple-700: #5a3596; --app-purple-500: #7e4fcb;
+  --app-purple-100: #ecdefe; --app-sun: #ffd54a; --app-ink: #29183d;
+}
+.cs-page--mint .cs-hero { background: var(--app-purple); color: #fff; }
+.cs-page--mint .cs-hero::before {
+  mix-blend-mode: screen; opacity: 0.35;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%237E4FCB' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23FFD54A'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
+}
+.cs-page--mint .cs-hero h1 { color: #fff; }
+
+/* Case study heroes: footer pink with burgundy ink, both themes */
+.cs-page--mint .cs-hero { background: var(--pink); color: var(--burgundy-deep); }
+.cs-page--mint .cs-hero::before {
+  mix-blend-mode: multiply; opacity: 0.22;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%237A1E33' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%237A1E33'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
+}
+.case-top { --top-tint: var(--pink-soft); --top-solid: var(--burgundy); --top-on-solid: #fff; background: #fff; color: var(--ink); padding-bottom: clamp(24px, 4vw, 48px); }
+.case-top__intro { max-width: 52rem; margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--pad) clamp(32px, 4vw, 48px); text-align: center; }
+.case-top h1 { margin: 18px 0 0; font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.case-top__lede { margin: 22px auto 0; max-width: 44rem; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.65; color: var(--ink-soft); }
+.case-top__intro { padding-top: clamp(130px, 14vw, 170px); }
+
+/* ==========================================================================
+   Case study research, v2. Two accents per project: --rk-cool and --rk-warm.
+   ArithmeTick: emerald and orange. Quiz Night Drama: indigo and magenta.
+   ========================================================================== */
+.cs-page { --rk-cool: #0a5c3e; --rk-cool-2: #34b98a; --rk-cool-soft: #e3f3ea; --rk-warm: #7a1e33; --rk-warm-2: #e88aa3; --rk-warm-soft: #fbe4ea; }
+.policy-top .case-top__intro { padding-bottom: clamp(24px, 4vw, 48px); }
+.policy__date { margin: 16px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+.policy { width: min(100% - 2 * var(--pad), 38rem); margin: 0 auto; padding: 0 0 clamp(56px, 8vw, 104px); }
+.policy > section { width: auto; max-width: none; margin: 0; padding: 0; }
+.policy > section + section { margin-top: clamp(32px, 4vw, 44px); }
+.policy h2 { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.65rem); line-height: 1.25; }
+.policy p { margin: 12px 0 0; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.7; }
+.policy ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.policy a { color: var(--burgundy); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.policy li a { display: inline-flex; align-items: center; min-height: 44px; }
+.policy a:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+.not-found__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.not-found__links .btn:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+
+.page-error { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 48px var(--pad); background: var(--mint); text-align: center; }
+.page-error > p { max-width: 34rem; }
+.page-error__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.page-error .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }

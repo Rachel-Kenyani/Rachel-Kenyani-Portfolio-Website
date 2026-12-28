@@ -1,0 +1,150 @@
+.prose,
+.built {
+  padding-block: clamp(56px, 8vw, 104px) 0;
+}
+.prose > div,
+.built > div {
+  max-width: 44rem;
+}
+.prose__body {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+  font-size: 1.1rem;
+}
+.prose__body ul,
+.built ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prose__body li,
+.built li {
+  position: relative;
+  padding-left: 28px;
+}
+.prose__body li::before,
+.built li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+.phone--tablet {
+  aspect-ratio: 5 / 8;
+}
+.cursor-ring.is-active {
+  width: 56px;
+  height: 56px;
+  margin: -21px 0 0 -24px;
+}
+.cs > section.cs-band {
+  width: 100%;
+  margin: 0;
+  padding-block: clamp(64px, 8vw, 112px);
+  padding-inline: max(var(--pad), calc((100% - var(--max)) / 2));
+}
+.cs-band--sand {
+  background: var(--sand);
+}
+.cs-band--cream {
+  background: var(--cream);
+}
+.cs-band--pink-soft {
+  background: var(--pink-soft);
+}
+.cs-band--green-soft {
+  background: var(--green-soft);
+}
+.cs-band--green {
+  background: var(--green);
+  color: var(--sand);
+}
+.cs-band--burgundy {
+  background: var(--burgundy);
+  color: var(--sand);
+}
+.cs-band--green h2,
+.cs-band--burgundy h2 {
+  color: var(--sand);
+}
+.cs-band--green .prose__body,
+.cs-band--burgundy li {
+  color: rgba(246, 220, 192, 0.9);
+}
+.cs-band--burgundy li::before {
+  background: var(--pink);
+}
+.cs .prose__body blockquote,
+.cs .prose__body aside {
+  color: var(--ink);
+}
+
+/* Bands: no colour of their own, the page is one ground */
+.cs-page--mint .cs > section.cs-band {
+  background: transparent; color: var(--ink);
+  padding-block: clamp(40px, 5vw, 72px);
+}
+.cs-page--mint .cs h2 { color: var(--emerald); }
+
+/* Prose sections sit in white panels with a readable measure */
+.cs-page--mint .panel {
+  max-width: none; padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--card-radius-lg); background: #fff;
+  border: 1px solid color-mix(in srgb, var(--emerald) 12%, transparent);
+  box-shadow: 0 16px 30px -24px var(--card-shade);
+}
+.cs-page--mint .panel > :not(h2) { max-width: 62ch; }
+
+/* Back to top on the mint page: emerald instead of near-black */
+html[data-page="mint"] .up { background: radial-gradient(circle at 35% 30%, #0b5a41, var(--emerald)); }
+html[data-page="mint"] .up__arrow { box-shadow: 0 0 0 2px var(--emerald); }
+html[data-page="mint"] .up__label { background: var(--emerald); }
+.cs-page--mint .cs > section.cs-band:first-child { padding-top: clamp(40px, 5vw, 64px); }
+
+/* Texture on the white body: soft, two-tone, still cursor-revealed */
+.cs-page--mint .cs-band::before { opacity: 0.04; }
+
+/* ==========================================================================
+   Shared case study layout: Quiz Night Drama in its own brand colours
+   (indigo and magenta, taken from the product's screens)
+   ========================================================================== */
+.cs-page--quiz {
+  --app-purple: #1f20aa; --app-purple-700: #17187f; --app-purple-500: #6a48e0;
+  --app-purple-100: #e0e0f3; --app-sun: #ff7ef6; --app-ink: #1c1a2b;
+}
+.cs-page--quiz .cs-hero::before {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%236A48E0' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23FF7EF6'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
+}
+@media (min-width: 1200px) {
+  .cs--toc > section.cs-band, .cs-page--mint .cs--toc > section.cs-band {
+    padding-left: max(240px, calc((100% - var(--max)) / 2));
+  }
+  .cs--toc > section.cs-band, .cs-page--mint .cs--toc > section.cs-band { padding-left: max(284px, calc((100% - var(--max)) / 2)); }
+}
+.cs-page--quiz { --rk-cool: #1f20aa; --rk-cool-2: #6a48e0; --rk-cool-soft: #e0e0f3; --rk-warm: #a80080; --rk-warm-2: #ff7ef6; --rk-warm-soft: #ffedfe; }
+.cs-page--quiz .case-toc a[aria-current="location"] { background: var(--rk-cool-soft); color: var(--rk-cool); }
+.cs-page--quiz .case-toc__bar span { background: var(--rk-warm); }
+
+/* Quiz Night Drama palette: journey, decisions, build, results */
+.cs-page--quiz :is(#summary, #problem, #personas, #interviews, #journey, #insights, #competitors, #decisions, #product, #built, #results) {
+  --emerald: #1f20aa; --emerald-deep: #17187f; --emerald-bright: #6a48e0;
+  --burgundy: #a80080; --burgundy-deep: #8f006d;
+  --pink: #ff7ef6; --pink-soft: #ffedfe;
+  --green: #6a48e0; --green-soft: #e0e0f3; --mint-deep: #e0e0f3;
+}
+.cs-page--quiz .cs-band--cream#decisions { background: #faf7fe; }
+.cs-page--quiz .cs-band--burgundy#built { background: #1c1a2b; }
+.cs-page--quiz .cs-band--burgundy#built h2 { color: var(--cream); }
+.cs-page .cs-band--pink-soft#results { background: #fff; }
+
+/* Back to top on Quiz Night Drama */
+html:has(.cs-page--quiz) .up { background: radial-gradient(circle at 35% 30%, #6a48e0, #1f20aa); }
+html:has(.cs-page--quiz) .up__arrow { background: #a80080; box-shadow: 0 0 0 2px #1f20aa; }
+html:has(.cs-page--quiz) .up__label { background: #1f20aa; }

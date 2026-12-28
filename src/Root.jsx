@@ -1,17 +1,16 @@
 import { MotionConfig } from "framer-motion";
-import { useLayoutEffect } from "react";
+import { Suspense, useEffect, useLayoutEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 
-import App from "./App.jsx";
 import BackToTop from "./components/BackToTop.jsx";
 import ConsentPrompt from "./components/ConsentPrompt.jsx";
 import ContactModal from "./components/ContactModal.jsx";
 import CvModal from "./components/CvModal.jsx";
+import ErrorBoundary from "./components/ErrorBoundary.jsx";
+import LazyPage from "./components/LazyPage.jsx";
 import { useMotionPaused } from "./lib/motion.js";
-import ArithmeTickCaseStudy from "./pages/ArithmeTickCaseStudy.jsx";
-import NotFound from "./pages/NotFound.jsx";
-import Privacy from "./pages/Privacy.jsx";
-import QuizNightDramaCaseStudy from "./pages/QuizNightDramaCaseStudy.jsx";
+import { internalPath } from "./lib/pageLoader.js";
+import { pageLoader, routes } from "./pages/index.js";
 
 /**
  * Every route change lands at the top of the new page, instantly (no smooth scroll from the
@@ -28,28 +27,46 @@ function ScrollToTopOnNavigate() {
   return null;
 }
 
+function usePreloadOnIntent() {
+  useEffect(() => {
+    const preload = (event) => {
+      const path = internalPath(event.target, window.location.origin);
+      if (path && path !== window.location.pathname) {
+        pageLoader.preload(path);
+      }
+    };
+    const events = ["pointerover", "touchstart", "focusin"];
+    events.forEach((name) => document.addEventListener(name, preload, { passive: true }));
+    return () => events.forEach((name) => document.removeEventListener(name, preload));
+  }, []);
+}
+
+function Pages() {
+  const { pathname } = useLocation();
+  return (
+    <Suspense fallback={null}>
+      <ErrorBoundary key={pathname}>
+        <Routes>
+          {routes.map((path) => (
+            <Route key={path} path={path} element={<LazyPage key={path} path={path} />} />
+          ))}
+          <Route path="/cv" element={<Navigate to="/" replace />} />
+        </Routes>
+      </ErrorBoundary>
+    </Suspense>
+  );
+}
+
 /** Framer animations follow the system setting, or stop entirely once the visitor pauses motion. */
 export default function Root() {
   const paused = useMotionPaused();
+  usePreloadOnIntent();
   return (
     <MotionConfig reducedMotion={paused ? "always" : "user"}>
       <BrowserRouter>
         <ScrollToTopOnNavigate />
         <ConsentPrompt />
-        <Routes>
-          <Route path="/" element={<App />} />
-          <Route
-            path="/projects/arithmetick"
-            element={<ArithmeTickCaseStudy />}
-          />
-          <Route
-            path="/projects/quiz-night-drama"
-            element={<QuizNightDramaCaseStudy />}
-          />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/cv" element={<Navigate to="/" replace />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Pages />
         <CvModal />
         <ContactModal />
         <BackToTop />

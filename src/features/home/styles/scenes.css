@@ -1,0 +1,147 @@
+.home > section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  width: 100%;
+  padding-inline: max(var(--pad), calc((100% - var(--max)) / 2));
+}
+
+/* ===== One stage: fixed background, content fades over it ===== */
+.home-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--scene-bg, var(--night));
+  transition: background-color 0.5s var(--ease);
+}
+html[data-scene="night"] { --scene-bg: var(--night); }
+html[data-scene="pink"] { --scene-bg: var(--pink-soft); }
+html[data-scene="green"] { --scene-bg: var(--green-soft); }
+html[data-scene="cream"] { --scene-bg: var(--cream); }
+html[data-scene="sand"] { --scene-bg: var(--sand); }
+html[data-scene="cream2"] { --scene-bg: var(--cream-2); }
+html[data-scene="burgundy"] { --scene-bg: var(--burgundy); }
+html[data-scene="foot"] { --scene-bg: #3a1820; }
+.home > section,
+.home ~ .home-foot > .tuongee,
+.home-foot > .tuongee,
+.karibu + div > .marquee,
+div[data-scene] > .marquee {
+  background: transparent;
+  border-top: 0;
+}
+.home > section,
+.marquee,
+.home-foot > .tuongee {
+  will-change: opacity;
+}
+html[data-scene="hero"] { --scene-bg: var(--night); }
+html[data-scene="hero"] .karibu__nav--fixed {
+  background-color: transparent;
+}
+html:is([data-scene="pink"], [data-scene="green"], [data-scene="cream"], [data-scene="sand"], [data-scene="cream2"]) .karibu__nav--fixed {
+  color: var(--burgundy);
+}
+html:is([data-scene="pink"], [data-scene="green"], [data-scene="cream"], [data-scene="sand"], [data-scene="cream2"]) .karibu__nav--fixed .menu-btn__icon {
+  background: var(--burgundy);
+}
+html:is([data-scene="pink"], [data-scene="green"], [data-scene="cream"], [data-scene="sand"], [data-scene="cream2"]) .karibu__nav--fixed .menu-btn__icon i {
+  background: var(--cream);
+}
+.home > section {
+  padding-top: max(96px, 10vh);
+  padding-bottom: clamp(32px, 5vh, 56px);
+}
+html[data-scene="emerald"] { --scene-bg: var(--emerald); }
+
+/* ===== Scene light: a soft silk-like sheen and glow over every background colour ===== */
+.home-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 60% at 12% 0%, rgba(255, 255, 255, 0.1), transparent 70%),
+    radial-gradient(80% 70% at 100% 100%, rgba(0, 0, 0, 0.1), transparent 70%),
+    linear-gradient(118deg, transparent 32%, rgba(255, 255, 255, 0.06) 44%, transparent 52%, rgba(255, 255, 255, 0.04) 64%, transparent 74%);
+}
+
+/* Emerald gets its own deep jewel glow */
+.home-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(60% 55% at 18% 12%, #00694a 0%, transparent 70%),
+    radial-gradient(70% 60% at 90% 95%, #001a12 0%, transparent 70%);
+  transition: opacity 0.5s var(--ease);
+}
+html[data-scene="emerald"] .home-bg::before {
+  opacity: 1;
+}
+
+/* Emerald stays saturated: the white sheen is softened so it doesn't wash the green out */
+html[data-scene="emerald"] .home-bg::after {
+  opacity: 0.35;
+}
+html[data-scene="green"] { --scene-bg: var(--mint); }
+
+/* ===== Selected Work, round 2: white section, white cards, media on its own panel ===== */
+html[data-scene="sand"] { --scene-bg: #ffffff; }
+.words .section-head { text-align: center; margin-inline: auto; }
+
+/* ===== Tighter rhythm between sections ===== */
+.home > section { padding-top: clamp(72px, 8vh, 88px); padding-bottom: clamp(20px, 3vh, 36px); }
+.home .section-head { margin-bottom: clamp(20px, 2.6vw, 32px); }
+
+/* Footer: the hero's ember glow over night, with the same grain and pointer-revealed texture */
+html[data-scene="foot"] { --scene-bg: var(--night); }
+.home-foot > .tuongee,
+.home ~ .home-foot > .tuongee {
+  isolation: isolate;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
+    radial-gradient(120% 80% at 50% 0%, var(--ember) 0%, #6e2230 38%, var(--night) 72%);
+}
+
+/* Page background between sections: one solid colour, no sheen or streaks */
+.home-bg::after { display: none; }
+
+/* Home: leave room for the "On this page" sidebar on wide screens */
+@media (min-width: 1200px) {
+  .home > section { padding-left: max(284px, calc((100% - var(--max)) / 2)); }
+}
+
+/* Home sections: an even woven texture, a shade deeper than the section's own colour */
+.home > section { position: relative; isolation: isolate; }
+.home > section::before {
+  content: ""; display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  opacity: 0.18; mix-blend-mode: normal; animation: none; transform: none;
+  background: var(--tex, transparent);
+  -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23000'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23000'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
+  -webkit-mask-size: 48px 48px; mask-size: 48px 48px;
+  -webkit-mask-repeat: repeat; mask-repeat: repeat;
+}
+.home > section[data-scene="pink"] { --tex: #f6d5de; }
+.home > section[data-scene="sand"] { --tex: #f3eee8; }
+.home > section[data-scene="cream"] { --tex: #f2e9dc; }
+.home > section[data-scene="green"] { --tex: color-mix(in srgb, var(--mint) 88%, #0a5c3e); }
+html[data-contrast="high"] .home > section::before { display: none; }
+
+/* Home textures: only around the cursor (pattern mask intersected with the spotlight) */
+.home > section::before {
+  -webkit-mask-image: var(--tex-pattern), radial-gradient(circle 280px at var(--lx, -600px) var(--ly, -600px), #000 0%, #000 40%, rgba(0, 0, 0, 0.6) 70%, transparent 100%);
+  mask-image: var(--tex-pattern), radial-gradient(circle 280px at var(--lx, -600px) var(--ly, -600px), #000 0%, #000 40%, rgba(0, 0, 0, 0.6) 70%, transparent 100%);
+  -webkit-mask-size: 48px 48px, 100% 100%; mask-size: 48px 48px, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.home > section {
+  --tex-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23000'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .home > section::before { display: none; }
+}

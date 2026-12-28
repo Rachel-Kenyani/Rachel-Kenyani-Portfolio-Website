@@ -2,13 +2,16 @@
 // link previews and AI agents that don't run JavaScript get page-specific
 // titles, descriptions, structured data and readable text. React replaces the
 // body on load, as it does for the home page.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { caseStudies } from "../src/data/caseStudies.js";
 import { privacy } from "../src/data/privacy.js";
 import { notFound, pageTitle, SITE } from "../src/data/site.js";
+import { pageAssets } from "./pageAssets.mjs";
 
 const shell = readFileSync("dist/index.html", "utf8");
+const manifest = JSON.parse(readFileSync("dist/.vite/manifest.json", "utf8"));
+const withAssets = (html, module) => html.replace("</head>", `${pageAssets(manifest, module)}</head>`);
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -17,7 +20,7 @@ function setMeta(html, pattern, value) {
   return html.replace(pattern, (_, before, after) => `${before}${esc(value)}${after}`);
 }
 
-function writePage({ path, title, description, type, ld, body }) {
+function writePage({ path, module, title, description, type, ld, body }) {
   const url = `${SITE}/${path}`;
   let html = shell;
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
@@ -37,7 +40,7 @@ function writePage({ path, title, description, type, ld, body }) {
   html = html.replace(/<main class="crawler-fallback">[\s\S]*?<\/main>/, body);
 
   mkdirSync(`dist/${path}`, { recursive: true });
-  writeFileSync(`dist/${path}/index.html`, html);
+  writeFileSync(`dist/${path}/index.html`, withAssets(html, module));
 }
 
 for (const s of caseStudies) {
@@ -62,13 +65,14 @@ for (const s of caseStudies) {
         <dl>${s.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
         <ul>${s.links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul>
       </main>`;
-  writePage({ path, title: pageTitle(`${s.name} case study`), description: s.description, type: "article", ld, body });
+  writePage({ path, module: s.module, title: pageTitle(`${s.name} case study`), description: s.description, type: "article", ld, body });
 }
 
 const policyLinks = (links = []) => (links.length ? `<ul>${links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul>` : "");
 
 writePage({
   path: "privacy",
+  module: "src/pages/Privacy.jsx",
   title: pageTitle(privacy.title),
   description: privacy.description,
   type: "website",
@@ -103,5 +107,7 @@ missing = missing.replace(
         <ul><li><a href="/">Home</a></li>${caseStudies.map((s) => `<li><a href="/projects/${s.slug}">${esc(s.name)}</a></li>`).join("")}</ul>
       </main>`,
 );
-writeFileSync("dist/404.html", missing);
+writeFileSync("dist/404.html", withAssets(missing, "src/pages/NotFound.jsx"));
+writeFileSync("dist/index.html", withAssets(shell, "src/features/home/Home.jsx"));
+rmSync("dist/.vite", { recursive: true });
 console.log(`prerender: wrote ${caseStudies.length} case study pages, the privacy page and the not found page`);

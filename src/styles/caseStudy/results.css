@@ -1,0 +1,56 @@
+/* --- Testing: road to launch, a watch list, a pending note --- */
+.testing__intro { margin: 12px 0 0; max-width: 60ch; font-size: 1.1rem; line-height: 1.6; color: var(--ink-soft); }
+.testing { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.road {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 8px; padding: 0; list-style: none; position: relative;
+}
+.road::before {
+  content: ""; position: absolute; left: 12px; right: 33%; top: 11px;
+  border-top: 3px dotted color-mix(in srgb, var(--emerald) 40%, transparent);
+}
+.road__stop { position: relative; display: flex; flex-direction: column; gap: 2px; padding-top: 34px; }
+.road__pin {
+  position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--mint); border: 3px solid color-mix(in srgb, var(--emerald) 35%, transparent);
+}
+.road__stop--now .road__pin { background: var(--emerald); border-color: var(--emerald); box-shadow: 0 0 0 6px color-mix(in srgb, var(--emerald) 15%, transparent); animation: cs-ping 2.4s var(--ease) infinite; }
+@keyframes cs-ping { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--emerald) 6%, transparent); } }
+.road__stop b { color: var(--emerald); font-size: 1.1rem; }
+.road__stop span { color: var(--ink-soft); font-size: 0.92rem; }
+.road__stop em {
+  align-self: flex-start; margin-top: 6px; padding: 2px 10px; border-radius: 999px;
+  background: var(--emerald); color: #fff; font-style: normal; font-size: 0.8rem; font-weight: 600;
+}
+.road__stop--later { opacity: 0.7; }
+.watch { padding: clamp(22px, 3vw, 32px); border-radius: var(--card-radius-lg); }
+.watch h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 1.1rem; color: var(--emerald); }
+.watch ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: watch; }
+.watch li {
+  counter-increment: watch; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start;
+  color: var(--ink); line-height: 1.5;
+}
+.watch li::before {
+  content: counter(watch); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--mint); color: var(--emerald); font-weight: 700; font-size: 0.85rem;
+}
+.watch li::first-letter { text-transform: uppercase; }
+@media (max-width: 760px) {
+  .testing { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 1fr; gap: 18px; }
+  .road::before { left: 11px; right: auto; top: 12px; bottom: 12px; border-top: 0; border-left: 3px dotted color-mix(in srgb, var(--emerald) 40%, transparent); }
+  .road__stop { padding: 0 0 0 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .road__stop--now .road__pin { animation: none; }
+}
+
+/* Let the new structured sections use the full width (older prose rule caps children at 44rem) */
+.cs-page--mint :is(.prose, .built) > :is(.problem, .build, .testing, div) { max-width: none; }
+
+/* Testing: watch list in pink, pending note on sand */
+.watch { --card-tint: var(--burgundy); }
+.watch h3 { color: var(--burgundy); }
+.watch li::before { background: var(--pink-soft); color: var(--burgundy); }
+.cs-page--quiz .road__pin { background: #ffedfe; border-color: color-mix(in srgb, #a80080 40%, transparent); }
+.cs-page--quiz .road__stop--now .road__pin { background: #1f20aa; border-color: #1f20aa; }

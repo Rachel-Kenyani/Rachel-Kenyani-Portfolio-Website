@@ -1,0 +1,51 @@
+/* ==========================================================================
+   CV pop-up: the PDF as-is on a paper sheet, in a native <dialog>
+   ========================================================================== */
+.cv-modal {
+  width: min(100% - 24px, 920px);
+  max-width: none; max-height: calc(100dvh - 24px);
+  margin: auto; padding: 0;
+  border: 0; border-radius: var(--card-radius-lg);
+  background: var(--sand); color: var(--ink);
+  box-shadow: 0 50px 100px -40px rgba(30, 10, 15, 0.7);
+  overflow: hidden;
+}
+.cv-modal::backdrop { background: rgba(31, 23, 25, 0.62); backdrop-filter: blur(4px); }
+.cv-modal[open] { animation: cv-in var(--dur) var(--ease); }
+.cv-modal[open]::backdrop { animation: cv-fade var(--dur) var(--ease); }
+@keyframes cv-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+@keyframes cv-fade { from { opacity: 0; } }
+.cv-modal__inner { display: flex; flex-direction: column; max-height: calc(100dvh - 24px); }
+.cv-modal__bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+  padding: 16px clamp(16px, 3vw, 28px);
+  border-bottom: 1px solid color-mix(in srgb, var(--burgundy) 14%, transparent);
+}
+.cv-modal__bar h2 { margin: 0; font-size: 1.25rem; letter-spacing: -0.01em; }
+.cv-modal__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cv-modal__actions .btn { padding-block: 10px; font-size: 0.92rem; }
+.cv-modal__close {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: rgba(122, 30, 51, 0.08); color: var(--burgundy);
+  cursor: pointer; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.cv-modal__close:hover { background: var(--burgundy); color: #fff; }
+.cv-modal__close:focus-visible, .cv-modal__actions .btn:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .cv-modal[open], .cv-modal[open]::backdrop { animation: none; }
+}
+@media (max-width: 560px) {
+  .cv-modal__actions { width: 100%; }
+  .cv-modal__close { margin-left: auto; order: -1; }
+}
+
+/* CV pop-up in soft pink instead of sand */
+.cv-modal { background: var(--pink-soft); }
+.cv-modal__bar { border-bottom-color: rgba(122, 30, 51, 0.16); }
+.resume .cv-modal__close { border: 1.5px solid var(--burgundy); background: transparent; }
+.resume .cv-modal__close:hover { background: var(--burgundy); color: #fff; }
+@media (max-width: 560px) {
+  .resume .cv-modal__actions { display: contents; }
+  .resume .cv-modal__close { grid-column: 2; grid-row: 1; order: 0; margin: 0; }
+}
+.contact-modal .cv-modal__inner { position: relative; overflow-y: auto; overscroll-behavior: contain; }

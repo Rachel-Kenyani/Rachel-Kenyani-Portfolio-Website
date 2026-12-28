@@ -7,9 +7,11 @@ import { trackEvent } from "../lib/analytics.js";
 import Cursor from "../components/Cursor.jsx";
 import SiteMenu from "../components/SiteMenu.jsx";
 import Tuongee from "../components/Tuongee.jsx";
-import { CaseContents, Competitors, Insights, Interviews, JourneyMap, Personas } from "../components/CaseResearch.jsx";
+import CaseContents from "../components/CaseContents.jsx";
+import { Competitors, Insights, Interviews, JourneyMap, Personas } from "../components/CaseResearch.jsx";
 import { homeMenuLinks } from "../data/menu.js";
 import { pageTitle } from "../data/site.js";
+import "../styles/caseStudy/index.css";
 
 const HOME_LINKS = homeMenuLinks(false);
 

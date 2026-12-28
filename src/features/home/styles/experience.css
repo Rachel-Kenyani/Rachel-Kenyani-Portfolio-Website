@@ -1,0 +1,406 @@
+/* Experience */
+.xp {
+  padding-block: clamp(48px, 7vw, 96px);
+}
+
+/* Experience accordion */
+.xp .section-head p {
+  margin-top: 10px;
+}
+.xp {
+  background: var(--cream);
+  color: var(--ink);
+}
+.jobs {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.job {
+  display: grid;
+  grid-template-columns: 120px minmax(180px, 0.8fr) 2fr;
+  gap: 28px;
+  align-items: center;
+  padding: 20px 28px 20px 20px;
+  border-radius: var(--round);
+  background: #fff;
+  border: 1px solid rgba(43, 22, 26, 0.08);
+}
+.job__logo {
+  display: grid;
+  place-items: center;
+  height: 80px;
+  margin: 0;
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--cream-2);
+}
+.job__logo img {
+  max-height: 56px;
+}
+.job__company {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.job__role {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+}
+.job__when {
+  margin: 4px 0 0;
+  padding: 0;
+  background: none;
+  font-size: 0.92rem;
+  color: var(--burgundy);
+}
+@media (max-width: 760px) {
+  .job {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px;
+  }
+  .job__logo {
+    width: 140px;
+  }
+}
+
+/* ===== Experience: timeline rows, detail from the CV ===== */
+.jobs {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(122, 30, 51, 0.22);
+}
+.job {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.32fr) 1fr;
+  gap: clamp(20px, 4vw, 64px);
+  align-items: start;
+  padding: clamp(24px, 3vw, 40px) 0;
+  border: 0;
+  border-bottom: 1px solid rgba(122, 30, 51, 0.22);
+  border-radius: 0;
+  background: none;
+}
+.job__when { margin: 0; color: var(--burgundy); font-size: inherit; }
+.job__dates { margin: 0; font-weight: 600; font-size: 1rem; }
+.job__length {
+  display: flex; align-items: center; gap: 12px;
+  margin: 4px 0 0; color: var(--ink-soft); font-size: 0.92rem;
+}
+.job__now {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  font-size: 0.75rem; color: var(--emerald);
+}
+.job__now::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: currentColor; box-shadow: 0 0 0 4px rgba(0, 105, 74, 0.18);
+}
+.job__head { display: flex; align-items: center; gap: 18px; }
+.job__logo {
+  flex: none; display: grid; place-items: center;
+  width: 64px; height: 64px; padding: 8px; margin: 0;
+  border-radius: 16px; background: #fff;
+  border: 1px solid rgba(122, 30, 51, 0.12);
+}
+.job__logo img { max-width: 100%; max-height: 44px; object-fit: contain; }
+.job__role {
+  margin: 0; color: var(--ink);
+  font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem);
+  letter-spacing: -0.02em; line-height: 1.15;
+}
+.job__company { margin: 4px 0 0; color: var(--burgundy); font-weight: 600; }
+.job__company span { color: var(--ink-soft); font-weight: 400; }
+.job__points {
+  display: grid; gap: 10px;
+  margin: 20px 0 0; padding: 0 0 0 calc(64px + 18px); list-style: none;
+}
+.job__points li {
+  position: relative; padding-left: 22px;
+  color: var(--ink-soft); font-size: 1.02rem; line-height: 1.6;
+}
+.job__points li::before {
+  content: ""; position: absolute; left: 0; top: 0.62em;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--pink);
+}
+@media (max-width: 760px) {
+  .job { grid-template-columns: 1fr; gap: 14px; }
+  .job__points { padding-left: 0; }
+}
+
+/* Experience texture: the shared overlay vanishes on cream, so draw it in burgundy/pink */
+.xp::before,
+.words::before {
+  mix-blend-mode: multiply;
+  opacity: 0.175;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%237A1E33' stroke-opacity='0.35' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23D9758F'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
+}
+
+/* Experience, round 2: three columns (dates | role | what I did), as in the reference */
+.xp .section-head.xp__head {
+  max-width: none;
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  justify-content: space-between; gap: 16px 48px;
+}
+.xp .section-head.xp__head p { max-width: 26rem; margin: 0; color: var(--ink-soft); }
+.job {
+  grid-template-columns: minmax(150px, 0.55fr) minmax(220px, 1fr) 1.6fr;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(24px, 2.6vw, 36px) 0;
+}
+.job__dates {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0;
+}
+.job__head { display: block; }
+.job__head .job__logo { width: 52px; height: 52px; margin-bottom: 14px; border-radius: 14px; }
+.job__head .job__logo img { max-height: 36px; }
+.job__company { margin-top: 6px; }
+.job__points { margin: 0; padding: 0; }
+.job__points li::before {
+  width: 7px; height: 7px; border-radius: 1px;
+  background: none; border: 1.5px solid var(--burgundy);
+}
+@media (max-width: 960px) {
+  .job { grid-template-columns: 1fr 1.6fr; }
+  .job__when { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .job { grid-template-columns: 1fr; }
+}
+
+/* Experience timeline: a beaded strand (Maasai necklace) with a beaded disc per role */
+.jobs {
+  position: relative;
+  border-top: 0;
+  padding-left: 56px;
+}
+.jobs::before {
+  content: "";
+  position: absolute;
+  left: 15px; top: 34px; bottom: 34px;
+  width: 6px;
+  background:
+    repeating-linear-gradient(to bottom,
+      var(--burgundy) 0 6px, transparent 6px 9px,
+      var(--pink) 9px 15px, transparent 15px 18px,
+      #e2a72e 18px 24px, transparent 24px 27px,
+      var(--emerald) 27px 33px, transparent 33px 36px,
+      #f4ede4 36px 42px, transparent 42px 45px);
+  border-radius: 3px;
+}
+.job { position: relative; }
+.job::before {
+  content: "";
+  position: absolute;
+  left: -56px; top: clamp(20px, 2.4vw, 32px);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--cream) 0 5px, transparent 5.5px),
+    repeating-conic-gradient(var(--bead-a, var(--burgundy)) 0 15deg, var(--bead-b, #e2a72e) 15deg 30deg);
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--bead-a, var(--burgundy));
+  -webkit-mask: radial-gradient(circle, transparent 0 4px, #000 4.5px);
+  mask: radial-gradient(circle, transparent 0 4px, #000 4.5px);
+}
+.job:nth-child(5n + 2)::before { --bead-a: var(--emerald); --bead-b: #f4ede4; }
+.job:nth-child(5n + 3)::before { --bead-a: var(--pink); --bead-b: var(--burgundy); }
+.job:nth-child(5n + 4)::before { --bead-a: #e2a72e; --bead-b: var(--emerald); }
+.job:nth-child(5n + 5)::before { --bead-a: var(--ink); --bead-b: var(--pink); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .job:first-child::before { animation: bead-spin 14s linear infinite; }
+}
+@keyframes bead-spin { to { transform: rotate(360deg); } }
+@media (max-width: 640px) {
+  .jobs { padding-left: 44px; }
+  .jobs::before { left: 11px; }
+  .job::before { left: -44px; width: 28px; height: 28px; }
+}
+
+/* Dates column wide enough for "Aug 2025 to Nov 2025" on one line */
+@media (min-width: 961px) {
+  .job { grid-template-columns: 12.5em minmax(200px, 1fr) 1.7fr; }
+  .job__dates { white-space: nowrap; }
+}
+
+/* Timeline marker: a ring of five cowrie shells instead of the beaded disc */
+.job::before {
+  width: 52px; height: 52px;
+  left: -64px;
+  top: clamp(12px, 1.8vw, 24px);
+  background: url("/art/cowries.webp") center / contain no-repeat;
+  box-shadow: none;
+  -webkit-mask: none; mask: none;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 640px) {
+  .job::before { left: -50px; width: 40px; height: 40px; }
+}
+.job::before {
+  width: 60px; height: 60px; left: -68px;
+  background:
+    url("/art/cowries.webp") center / 100% no-repeat,
+    radial-gradient(circle, var(--cream) 0 62%, transparent 63%);
+  mix-blend-mode: normal;
+}
+
+/* Larger cowries, and a twisted sisal cord in place of the bead strand */
+.job::before { width: 76px; height: 76px; left: -76px; top: clamp(4px, 1.2vw, 16px); }
+.jobs::before {
+  left: 14px; width: 8px; border-radius: 4px;
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.18), transparent 35%, rgba(255, 255, 255, 0.35) 55%, transparent 70%, rgba(0, 0, 0, 0.22)),
+    repeating-linear-gradient(-55deg, #c9a877 0 4px, #a8834f 4px 6px, #dcc193 6px 10px);
+}
+@media (max-width: 640px) {
+  .job::before { left: -52px; width: 52px; height: 52px; }
+  .jobs::before { left: 10px; }
+}
+@media (min-width: 641px) {
+  .jobs { padding-left: 84px; }
+  .jobs::before { left: 30px; }
+  .job::before { left: -88px; }
+}
+
+/* Leather thong in place of the sisal cord; cowries shown whole */
+.job::before {
+  background:
+    url("/art/cowries.webp") center / contain no-repeat,
+    radial-gradient(circle, var(--cream) 0 46%, transparent 47%);
+}
+.jobs::before {
+  width: 7px;
+  border-radius: 4px;
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.35), transparent 30%, rgba(255, 220, 190, 0.28) 50%, transparent 68%, rgba(0, 0, 0, 0.4)),
+    linear-gradient(to bottom, #5a2e1c, #4a2416 40%, #5e301d 70%, #4a2416);
+}
+@media (min-width: 641px) {
+  .job::before { width: 88px; height: 88px; left: -94px; top: clamp(-2px, 0.8vw, 10px); }
+}
+
+/* Bead clusters threaded on the leather cord, between roles */
+.job::after {
+  content: "";
+  position: absolute;
+  left: -56px;
+  bottom: clamp(18px, 2vw, 28px);
+  width: 13px;
+  height: 43px;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px) 0 0 / 13px 13px no-repeat,
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px) 0 15px / 13px 13px no-repeat,
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px) 0 30px / 13px 13px no-repeat,
+    radial-gradient(circle, var(--burgundy) 0 6px, transparent 6.5px) 0 0 / 13px 13px no-repeat,
+    radial-gradient(circle, #e2a72e 0 6px, transparent 6.5px) 0 15px / 13px 13px no-repeat,
+    radial-gradient(circle, var(--emerald) 0 6px, transparent 6.5px) 0 30px / 13px 13px no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+.job:nth-child(even)::after {
+  background-image:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, var(--pink) 0 6px, transparent 6.5px),
+    radial-gradient(circle, #f4ede4 0 6px, transparent 6.5px),
+    radial-gradient(circle, var(--burgundy) 0 6px, transparent 6.5px);
+}
+.job:last-child::after { display: none; }
+@media (max-width: 640px) {
+  .job::after { left: -37px; }
+}
+.job::after { transform: scale(1.45); transform-origin: center bottom; }
+
+/* Hand-drawn cord: two twisted strands, with a wrapped knot under each cowrie */
+@media (min-width: 641px) {
+  .jobs::before { left: 26px; }
+}
+.jobs::before {
+  width: 16px;
+  border-radius: 0;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'><g fill='none' stroke='%235a2e1c' stroke-width='1.6' stroke-linecap='round'><path d='M4.5 0C12 4.5 12.5 8.5 8 13C3.6 17.4 4 21.6 11.5 26' fill='%23c9a877'/><path d='M11.5 0C4 4.5 3.6 8.6 8 13C12.4 17.4 12 21.4 4.5 26' fill='%23b08d5a'/><path d='M7 5.5l2.2 1.2M6.6 19.2l2.4 1.1' stroke-width='1' opacity='.6'/></g></svg>") center top / 16px 26px repeat-y;
+}
+@media (max-width: 640px) {
+  .jobs::before { left: 7px; }
+}
+.job::after,
+.job:nth-child(even)::after {
+  display: block;
+  left: -61px;
+  bottom: auto;
+  top: calc(clamp(-2px, 0.8vw, 10px) + 80px);
+  width: 22px;
+  height: 26px;
+  transform: rotate(-4deg);
+  filter: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 22 26'><g stroke='%235a2e1c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3 4.5C8 2.6 14 2.4 19.2 4.3L19.6 21.6C14.2 23.6 8 23.5 2.6 21.7Z' fill='%23d9b98a'/><path d='M3.1 9.6C8.2 8 13.8 7.8 19.3 9.4M3 14.6C8.4 13 14 13 19.4 14.4M2.8 19C8 17.6 14 17.4 19.5 18.8' fill='none'/><path d='M8 23.2l-1.6 2.3M14 23.3l1.8 2.2' fill='none'/></g></svg>") center / contain no-repeat;
+}
+.job:last-child::after { display: block; }
+@media (max-width: 640px) {
+  .job::after, .job:nth-child(even)::after { left: -41px; top: 54px; width: 18px; height: 22px; }
+}
+.job:first-child::before { animation: none !important; }
+
+/* Illustrated cowries to match the hand-drawn cord */
+.job::before {
+  background:
+    url("/art/cowries.svg") center / contain no-repeat,
+    radial-gradient(circle, var(--cream) 0 46%, transparent 47%);
+}
+
+/* Experience: each role is threaded on as it scrolls in */
+.jobs::before { opacity: 0.28; }
+.job__cord {
+  position: absolute;
+  left: -58px; /* centre on the cord (jobs x = 34) */
+  top: 0; bottom: 0;
+  width: 16px;
+  background: inherit;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'><g fill='none' stroke='%235a2e1c' stroke-width='1.6' stroke-linecap='round'><path d='M4.5 0C12 4.5 12.5 8.5 8 13C3.6 17.4 4 21.6 11.5 26' fill='%23c9a877'/><path d='M11.5 0C4 4.5 3.6 8.6 8 13C12.4 17.4 12 21.4 4.5 26' fill='%23b08d5a'/><path d='M7 5.5l2.2 1.2M6.6 19.2l2.4 1.1' stroke-width='1' opacity='.6'/></g></svg>") center top / 16px 26px repeat-y;
+  transform-origin: top;
+  z-index: -1;
+}
+.job:last-child .job__cord { bottom: auto; height: 120px; }
+@media (max-width: 640px) {
+  .job__cord { left: -37px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .job__cord { transform: scaleY(0); transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.35s; }
+  html:not([data-motion="off"]) .job::before {
+    opacity: 0; transform: scale(0.3) rotate(-160deg);
+    transition: opacity 0.4s ease, transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  html:not([data-motion="off"]) .job::after {
+    opacity: 0; transform: translateY(-26px) rotate(-4deg);
+    transition: opacity 0.3s ease 0.35s, transform 0.6s cubic-bezier(0.34, 1.7, 0.64, 1) 0.35s;
+  }
+  html:not([data-motion="off"]) .job > :is(.job__when, .job__head, .job__points) {
+    opacity: 0; transform: translateX(-32px);
+    transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html:not([data-motion="off"]) .job > .job__head { transition-delay: 0.15s; }
+  html:not([data-motion="off"]) .job > .job__points { transition-delay: 0.3s; }
+  html:not([data-motion="off"]) .job.is-in .job__cord { transform: scaleY(1); }
+  html:not([data-motion="off"]) .job.is-in::before { opacity: 1; transform: none; }
+  html:not([data-motion="off"]) .job.is-in::after { opacity: 1; transform: rotate(-4deg); }
+  html:not([data-motion="off"]) .job.is-in > :is(.job__when, .job__head, .job__points) { opacity: 1; transform: none; }
+}
+.job::before, .job::after { z-index: 1; }
+.job__cord { top: 44px; bottom: -44px; }
+.job:last-child .job__cord { bottom: auto; }
+
+/* Experience: keep the cowrie marker clear of the dates */
+@media (max-width: 640px) {
+  .job > :not(.job__cord) { padding-left: 14px; }
+
+  /* Centre the cowrie on the leather cord on phones */
+  .job::before { left: -55px; }
+
+  /* Centre the knot on the cord on phones */
+  .job::after, .job:nth-child(even)::after { left: -38px; }
+}

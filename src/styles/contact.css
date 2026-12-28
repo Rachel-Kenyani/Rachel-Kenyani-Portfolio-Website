@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Contact form pop-up
+   ========================================================================== */
+.contact-modal { width: min(100% - 24px, 720px); background: var(--pink-soft); }
+.contact__close { position: absolute; top: 16px; right: 16px; z-index: 1; border: 1.5px solid var(--burgundy); background: var(--pink-soft); }
+.contact__body { padding: clamp(32px, 5vw, 52px) clamp(18px, 5vw, 48px) clamp(24px, 4vw, 40px); text-align: center; }
+
+/* Inline padding keeps the heading clear of the absolutely positioned close button. */
+.contact__body h2 { margin: 0; padding-inline: 52px; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem); letter-spacing: -0.02em; }
+@media (max-width: 560px) {
+  .contact__close { top: 12px; right: 12px; }
+  .contact__body { padding-top: 72px; }
+  .contact__body h2 { padding-inline: 0; }
+}
+.contact__lede { margin: 14px auto 26px; max-width: 30rem; color: var(--ink-soft); line-height: 1.6; }
+.contact__card {
+  padding: clamp(18px, 3vw, 28px); border-radius: 24px; background: #fff; text-align: left;
+  box-shadow: 0 30px 60px -40px rgba(60, 20, 30, 0.45);
+}
+.contact__note { margin: 0 0 16px; font-size: 0.8rem; color: var(--ink-soft); }
+.contact__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.contact__grid label { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 600; }
+.contact__wide { grid-column: 1 / -1; }
+.contact__grid :is(input, textarea) {
+  width: 100%; min-height: 46px; padding: 11px 14px; border: 1px solid rgba(31, 23, 25, 0.22); border-radius: 12px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 0.95rem; font-weight: 400;
+}
+.contact__grid textarea { resize: vertical; min-height: 140px; }
+.contact__grid :is(input, textarea)::placeholder { color: #7d6d71; }
+.contact__grid :is(input, textarea):focus-visible { outline: 3px solid var(--burgundy); outline-offset: 1px; border-color: var(--burgundy); }
+.contact__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact__turnstile:not(:empty) { margin-top: 16px; }
+.contact__send { width: 100%; justify-content: center; margin-top: 20px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.contact__send:disabled { opacity: 0.6; cursor: progress; }
+.contact__error { margin: 16px 0 0; color: #a1122f; font-size: 0.9rem; }
+.contact__error a { color: inherit; }
+.contact__done { text-align: center; }
+.contact__done h3 { margin: 0; font-size: 1.3rem; }
+.contact__done p { margin: 8px 0 18px; color: var(--ink-soft); }
+.contact__done .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+@media (max-width: 600px) {
+  .contact__grid { grid-template-columns: 1fr; }
+}
+.contact-modal :is(.contact__send, .contact__done .btn) { background: var(--burgundy); color: #fff; }
+.contact-modal :is(.contact__send, .contact__done .btn):hover:not(:disabled) { background: var(--burgundy-deep); }
+.contact__send:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+.contact__privacy { margin: 14px 0 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.6; text-align: center; }
+.contact__privacy a { color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; }

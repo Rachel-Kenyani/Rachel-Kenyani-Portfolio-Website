@@ -1,6 +1,7 @@
 export const caseStudies = [
   {
     slug: "arithmetick",
+    module: "src/pages/ArithmeTickCaseStudy.jsx",
     name: "ArithmeTick",
     description:
       "How Rachel Kenyani designed and built ArithmeTick, a maths app for Kenyan children aged 6 to 10 whose games play offline on low-cost phones.",
@@ -18,6 +19,7 @@ export const caseStudies = [
   },
   {
     slug: "quiz-night-drama",
+    module: "src/pages/QuizNightDramaCaseStudy.jsx",
     name: "Quiz Night Drama",
     description:
       "How Rachel Kenyani designed and built Quiz Night Drama, a live system for a Kenyan quiz club with a host dashboard, team phone app and venue screen.",

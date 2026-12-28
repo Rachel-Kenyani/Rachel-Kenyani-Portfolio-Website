@@ -1,0 +1,123 @@
+.words {
+  background: var(--burgundy);
+  color: #fff;
+}
+.words .section-head h2 {
+  color: var(--sand);
+}
+
+/* ===== Testimonials: Experience's cream and texture, a stacked card deck ===== */
+.words { background: var(--cream); color: var(--ink); }
+.words .section-head h2 { color: var(--ink); }
+.deck {
+  position: relative;
+  width: min(100%, 640px);
+  margin: clamp(8px, 2vw, 24px) auto 0;
+  padding-bottom: 56px;
+}
+.deck__stage { display: grid; }
+.deck__card {
+  grid-area: 1 / 1;
+  display: flex; flex-direction: column;
+  margin: 0;
+  padding: clamp(24px, 3.4vw, 40px);
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid rgba(122, 30, 51, 0.1);
+  box-shadow: 0 30px 60px -36px rgba(60, 20, 30, 0.45);
+  transform-origin: 50% 100%;
+  transition: transform 0.6s var(--ease), opacity 0.6s var(--ease), filter 0.6s var(--ease);
+}
+.deck__card[data-depth="0"] { z-index: 3; transform: none; }
+.deck__card[data-depth="1"] { z-index: 2; transform: translate(9%, 4%) rotate(5deg) scale(0.95); opacity: 0.85; }
+.deck__card[data-depth="2"] { z-index: 1; transform: translate(-9%, 5%) rotate(-5deg) scale(0.92); opacity: 0.7; }
+.deck__card[data-depth="3"] { z-index: 0; transform: translateY(6%) scale(0.88); opacity: 0; }
+.deck__card:not([data-depth="0"]) > * { visibility: hidden; }
+.deck__head {
+  display: flex; align-items: center; gap: 14px;
+  padding-bottom: 20px; margin-bottom: 20px;
+  border-bottom: 1px solid rgba(122, 30, 51, 0.12);
+}
+.deck__photo {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--pink);
+}
+.deck__who { display: grid; gap: 2px; }
+.deck__who b { font-size: 1.05rem; color: var(--ink); }
+.deck__who span { font-size: 0.92rem; color: var(--ink-soft); }
+.deck__company {
+  margin-left: auto;
+  font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; color: var(--burgundy);
+}
+.deck__mark {
+  display: block; height: 0.55em;
+  font-size: 4rem; line-height: 1; font-weight: 800; color: var(--pink);
+}
+.deck__quote {
+  margin: 12px 0 0;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem); line-height: 1.6; color: var(--ink);
+}
+.deck__arrow {
+  position: absolute; top: calc(50% - 28px - 26px);
+  display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid rgba(122, 30, 51, 0.15); background: #fff; color: var(--burgundy);
+  box-shadow: 0 10px 20px -12px rgba(60, 20, 30, 0.45);
+  cursor: pointer; z-index: 4;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.deck__arrow:hover { background: var(--burgundy); color: #fff; }
+.deck__arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.deck__arrow--prev { left: -84px; }
+.deck__arrow--next { right: -84px; }
+.deck__dots {
+  position: absolute; left: 0; right: 0; bottom: -18px;
+  display: flex; justify-content: center;
+}
+.deck__dot {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px;
+  background: none; cursor: pointer;
+}
+.deck__dot::before {
+  content: ""; width: 10px; height: 10px; border-radius: 5px;
+  background: rgba(122, 30, 51, 0.6);
+  transition: width 0.3s var(--ease), background 0.3s var(--ease);
+}
+.deck__dot[aria-current="true"]::before { width: 28px; background: var(--burgundy); }
+.deck__arrow:focus-visible, .deck__dot:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; }
+.deck__dot:focus-visible { outline-offset: -4px; }
+@media (max-width: 860px) {
+  .deck__arrow { top: auto; bottom: -12px; width: 44px; height: 44px; }
+  .deck__arrow--prev { left: 0; }
+  .deck__arrow--next { right: 0; }
+  .deck__dots { bottom: -12px; }
+  .deck { padding-bottom: 64px; }
+  .deck__card[data-depth="1"] { transform: translate(4%, 3%) rotate(3deg) scale(0.96); }
+  .deck__card[data-depth="2"] { transform: translate(-4%, 4%) rotate(-3deg) scale(0.93); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck__card, .deck__dot::before { transition: none; }
+}
+.words .deck .deck__head { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: 14px; margin-top: 0; }
+.words .deck .deck__who { text-align: left; }
+.words .deck .deck__company { align-self: center; }
+main > section.words { min-height: 0; justify-content: flex-start; }
+.words .deck .deck__who b { color: var(--ink); font-weight: 700; }
+.words .deck .deck__who span { color: var(--ink-soft); }
+
+/* Testimonials: company logo top-right */
+.deck__logo {
+  margin-left: auto;
+  max-width: 120px; max-height: 40px; width: auto; height: auto;
+  object-fit: contain;
+}
+@media (max-width: 480px) {
+  .deck__head { flex-wrap: wrap; }
+  .deck__who { flex: 1 1 calc(100% - 70px); min-width: 0; }
+  .deck__logo { margin-left: 70px; }
+}
+.deck__card {
+  border-radius: var(--card-radius-lg);
+  border-color: color-mix(in srgb, var(--card-tint) 12%, transparent);
+}

@@ -1,0 +1,16 @@
+.policy__choice { display: grid; justify-items: start; gap: 12px; margin-top: 16px; }
+.policy__choice p { margin: 0; color: var(--ink); }
+.consent {
+  position: fixed; z-index: 61; left: clamp(12px, 2.5vw, 32px); bottom: clamp(12px, 2.5vw, 32px);
+  width: min(26rem, 100% - 24px); padding: 18px 20px; border-radius: 20px;
+  background: #fff; color: var(--ink);
+  border: 1px solid rgba(122, 30, 51, 0.15); box-shadow: 0 18px 40px -16px rgba(30, 10, 15, 0.45);
+}
+.consent p { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+.consent a { color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; }
+.consent__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.consent .btn, .policy__choice .btn { justify-content: center; min-height: 44px; padding: 0 16px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.consent :is(a, button):focus-visible, .policy__choice button:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+@media print {
+  .consent { display: none; }
+}

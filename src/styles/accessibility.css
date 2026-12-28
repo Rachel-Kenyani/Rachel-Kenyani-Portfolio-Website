@@ -1,0 +1,197 @@
+.a11y-nav {
+  position: relative;
+}
+.a11y-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 0.85rem var(--font);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.a11y-btn:hover,
+.a11y-btn[aria-expanded="true"] {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+@media (max-width: 640px) {
+  .a11y-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .a11y-btn {
+    padding: 0 10px;
+  }
+}
+.a11y-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 70;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100svh - 110px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(27, 17, 19, 0.3);
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.a11y-panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--burgundy);
+}
+.a11y-panel__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(122, 30, 51, 0.12);
+}
+.a11y-panel__row label,
+.a11y-panel__row > span {
+  font-weight: 600;
+}
+.a11y-panel__row p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.a11y-sizes {
+  display: flex;
+  gap: 6px;
+}
+.a11y-sizes button {
+  min-width: 48px;
+  min-height: 40px;
+  border: 1px solid rgba(122, 30, 51, 0.3);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--burgundy);
+  font: 700 0.95rem var(--font);
+  cursor: pointer;
+}
+.a11y-sizes button[aria-checked="true"] {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+.a11y-switch {
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: #cdbfc2;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.a11y-switch span {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.a11y-switch[aria-checked="true"] {
+  background: var(--emerald);
+}
+.a11y-switch[aria-checked="true"] span {
+  transform: translateX(22px);
+}
+.a11y-panel button:focus-visible,
+.a11y-btn:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+.a11y-panel__reset {
+  margin-top: 10px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--burgundy);
+  font: 600 0.9rem var(--font);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .a11y-panel {
+    position: fixed;
+    top: 84px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-height: calc(100svh - 100px);
+    overflow-y: auto;
+  }
+}
+.a11y-panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.a11y-panel__head h2 {
+  margin: 0;
+}
+.a11y-panel__head .a11y-panel__reset {
+  margin: 0;
+  flex: none;
+}
+
+/* Ping on the Accessibility toggle when opened from the page */
+.a11y-btn--ping { animation: a11y-ping 0.8s var(--ease) 2; }
+@keyframes a11y-ping {
+  0% { box-shadow: 0 0 0 0 rgba(242, 184, 198, 0.9); }
+  100% { box-shadow: 0 0 0 14px rgba(242, 184, 198, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-btn--ping { animation: none; outline: 3px solid var(--pink); }
+}
+
+/* Case study hero: frosted-glass Accessibility button, like the home page nav,
+   so the texture blurs away behind the label */
+.cs-page--mint .a11y-btn {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(122, 30, 51, 0.45);
+  color: var(--burgundy-deep);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background-color var(--dur) var(--ease);
+}
+.cs-page--mint .a11y-btn:hover,
+.cs-page--mint .a11y-btn[aria-expanded="true"] { background: rgba(255, 255, 255, 0.7); color: var(--burgundy-deep); }
+
+/* Accessibility: icon button with a tooltip */
+.a11y-btn--icon { position: relative; width: 44px; min-width: 44px; padding: 0; justify-content: center; }
+.a11y-btn--icon span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.a11y-btn--icon::after {
+  content: attr(data-tooltip); position: absolute; top: calc(100% + 10px); left: 50%; transform: translate(-50%, -4px);
+  padding: 6px 10px; border-radius: 8px; background: var(--ink); color: #fff;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0; text-transform: none; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s var(--ease), transform 0.15s var(--ease);
+}
+.a11y-btn--icon:is(:hover, :focus-visible)::after { opacity: 1; transform: translate(-50%, 0); }
+.a11y-btn--icon[aria-expanded="true"]::after { opacity: 0; }

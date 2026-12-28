@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Back to top: cowrie rosette, bead progress ring, launch + "Karibu tena!"
+   ========================================================================== */
+.up {
+  position: fixed; right: clamp(16px, 2.5vw, 32px); bottom: clamp(16px, 2.5vw, 32px); z-index: 60;
+  display: grid; place-items: center;
+  width: 76px; height: 76px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a2228, var(--night, #1f1719));
+  box-shadow: 0 18px 30px -12px rgba(30, 10, 15, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+.up > * { grid-area: 1 / 1; }
+.up__ring { width: 100%; height: 100%; overflow: visible; }
+.up__bead { fill: rgba(255, 255, 255, 0.18); transition: r 0.35s var(--ease), fill 0.35s var(--ease); }
+.up__bead.is-on { fill: var(--bead); }
+.up__cowrie { width: 46px; height: 46px; max-width: none; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45)); }
+.up__arrow {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--burgundy); color: #fff;
+  box-shadow: 0 0 0 2px var(--night, #1f1719);
+  transform: translate(26px, 26px);
+  transition: transform 0.4s var(--ease);
+}
+.up:hover .up__arrow, .up:focus-visible .up__arrow { transform: translate(26px, 20px); }
+.up:hover .up__arrow svg { animation: up-bob 0.7s var(--ease) infinite alternate; }
+@keyframes up-bob { to { transform: translateY(-3px); } }
+.up:hover .up__cowrie { animation: up-wiggle 0.5s ease-in-out infinite; }
+@keyframes up-wiggle { 0%, 100% { translate: 0 0; } 25% { translate: -1.5px -1px; } 75% { translate: 1.5px -1px; } }
+.up { overflow: visible; }
+.up__label {
+  position: absolute; right: calc(100% + 10px); top: 50%;
+  padding: 8px 14px; border-radius: 999px;
+  background: var(--night, #1f1719); color: #fff;
+  font-weight: 600; font-size: 0.88rem; white-space: nowrap;
+  box-shadow: 0 10px 20px -10px rgba(30, 10, 15, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transform: translateY(-50%);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur) var(--ease);
+  pointer-events: none;
+}
+.up:hover .up__label, .up:focus-visible .up__label {
+  background: rgba(255, 255, 255, 0.92); color: var(--burgundy-deep);
+  transform: translate(-4px, -50%);
+}
+.up:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+.up__trail {
+  position: fixed; z-index: 59; pointer-events: none;
+  right: calc(clamp(16px, 2.5vw, 32px) + 38px); bottom: calc(clamp(16px, 2.5vw, 32px) + 38px);
+}
+.up__spark {
+  position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgba(31, 23, 25, 0.35);
+}
+.up__welcome {
+  position: fixed; top: 84px; left: 50%; z-index: 70; translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 12px 24px; border-radius: 20px;
+  background: var(--pink); color: var(--burgundy-deep);
+  font-weight: 800; font-size: 1.15rem;
+  box-shadow: 0 20px 40px -20px rgba(60, 20, 30, 0.6);
+  pointer-events: none;
+}
+.up__welcome small { font-weight: 500; font-size: 0.8rem; opacity: 0.8; }
+@media (prefers-reduced-motion: reduce) {
+  .up:hover .up__cowrie, .up:hover .up__arrow svg { animation: none; }
+  .up__label { transition: none; }
+}
+@media (max-width: 560px) {
+  .up { width: 64px; height: 64px; }
+  .up__cowrie { width: 38px; height: 38px; }
+}
+@media print {
+  .up, .up__trail, .up__welcome { display: none !important; }
+}
+
+/* Back to top: the button alone, no label over the content */
+@media (max-width: 760px) {
+  .up { width: 60px; height: 60px; }
+  .up__cowrie { width: 36px; height: 36px; }
+  .up__label { display: none; }
+}
