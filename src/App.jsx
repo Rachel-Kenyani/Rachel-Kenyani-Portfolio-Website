@@ -24,6 +24,7 @@ import {
 } from "./components/ApproachIcons.jsx";
 import ProjectCard from "./components/ProjectCard.jsx";
 import { Kiondo, Reveal } from "./components/soft.jsx";
+import { HOME_TITLE } from "./data/site.js";
 import { testimonials } from "./data/testimonials.js";
 import TestimonialDeck from "./components/TestimonialDeck.jsx";
 import JourneyRope from "./components/JourneyRope.jsx";
@@ -562,7 +563,7 @@ function Home() {
   useSectionHash();
 
   useEffect(() => {
-    document.title = "Portfolio of Rachel Kenyani";
+    document.title = HOME_TITLE;
     // Jump straight to a linked section (e.g. /#work), then again once fonts settle the layout
     const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
     if (target) {

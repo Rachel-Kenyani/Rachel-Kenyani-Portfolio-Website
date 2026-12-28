@@ -6173,3 +6173,6 @@ html:has(.cs-page--quiz) .up__label { background: #1f20aa; }
 .consent .btn, .policy__choice .btn { justify-content: center; min-height: 44px; padding: 0 16px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .consent :is(a, button):focus-visible, .policy__choice button:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
 @media print { .consent { display: none; } }
+
+.not-found__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.not-found__links .btn:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }

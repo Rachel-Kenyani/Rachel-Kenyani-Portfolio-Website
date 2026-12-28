@@ -1,7 +1,5 @@
 {
-  "rewrites": [
-    { "source": "/((?!assets/|api/|.*\\.[a-zA-Z0-9]+$).*)", "destination": "/index.html" }
-  ],
+  "redirects": [{ "source": "/cv", "destination": "/", "permanent": false }],
   "headers": [
     {
       "source": "/(.*)",

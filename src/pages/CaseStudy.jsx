@@ -9,6 +9,7 @@ import SiteMenu from "../components/SiteMenu.jsx";
 import Tuongee from "../components/Tuongee.jsx";
 import { CaseContents, Competitors, Insights, Interviews, JourneyMap, Personas } from "../components/CaseResearch.jsx";
 import { homeMenuLinks } from "../data/menu.js";
+import { pageTitle } from "../data/site.js";
 
 const HOME_LINKS = homeMenuLinks(false);
 
@@ -180,7 +181,7 @@ function DecisionSteps({ decisions }) {
  */
 export default function CaseStudy({ study }) {
   useEffect(() => {
-    document.title = `${study.name} case study | Rachel Kenyani`;
+    document.title = pageTitle(`${study.name} case study`);
   }, [study.name]);
 
   // A themed study paints the whole page one colour (html, so overscroll matches too)

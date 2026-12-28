@@ -9,6 +9,7 @@ import ContactModal from "./components/ContactModal.jsx";
 import CvModal from "./components/CvModal.jsx";
 import { useMotionPaused } from "./lib/motion.js";
 import ArithmeTickCaseStudy from "./pages/ArithmeTickCaseStudy.jsx";
+import NotFound from "./pages/NotFound.jsx";
 import Privacy from "./pages/Privacy.jsx";
 import QuizNightDramaCaseStudy from "./pages/QuizNightDramaCaseStudy.jsx";
 
@@ -47,7 +48,7 @@ export default function Root() {
           />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/cv" element={<Navigate to="/" replace />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <CvModal />
         <ContactModal />

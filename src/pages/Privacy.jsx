@@ -6,12 +6,13 @@ import { EMAIL } from "../components/soft.jsx";
 import Tuongee from "../components/Tuongee.jsx";
 import { homeMenuLinks } from "../data/menu.js";
 import { privacy } from "../data/privacy.js";
+import { pageTitle } from "../data/site.js";
 
 const MENU_LINKS = homeMenuLinks(false);
 
 export default function Privacy() {
   useEffect(() => {
-    document.title = `${privacy.title} | Rachel Kenyani`;
+    document.title = pageTitle(privacy.title);
   }, []);
 
   return (

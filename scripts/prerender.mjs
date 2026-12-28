@@ -4,45 +4,11 @@
 // body on load, as it does for the home page.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
+import { caseStudies } from "../src/data/caseStudies.js";
 import { privacy } from "../src/data/privacy.js";
+import { notFound, pageTitle, SITE } from "../src/data/site.js";
 
-const SITE = "https://rachelkenyani.com";
 const shell = readFileSync("dist/index.html", "utf8");
-
-const studies = [
-  {
-    slug: "arithmetick",
-    name: "ArithmeTick",
-    description:
-      "ArithmeTick case study by Rachel Kenyani, Product Designer. A maths app for Kenyan children aged 6 to 10 that plays offline on low-cost phones, designed and built in Figma, React Native and Expo.",
-    lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. It uses no camera, and once installed the games play without a connection on low-cost phones.",
-    facts: [
-      ["Role", "Sole designer and mobile developer"],
-      ["Timeline", "Sep 2026 – present"],
-      ["Built with", "Figma, React Native, Expo"],
-      ["Status", "In closed testing on Google Play"],
-    ],
-    links: [
-      ["Visit the ArithmeTick site", "https://arithmetick.rachelkenyani.com/"],
-      ["See how it works", "https://arithmetick.rachelkenyani.com/how-it-works"],
-    ],
-  },
-  {
-    slug: "quiz-night-drama",
-    name: "Quiz Night Drama",
-    description:
-      "Quiz Night Drama case study by Rachel Kenyani, Product Designer. A live quiz night system for a Kenyan quiz club: host dashboard, team phone app and venue screen, designed and built in Next.js, TypeScript and Supabase.",
-    lede: "A quiz night system for Quiznight Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
-    facts: [
-      ["Client", "Quiznight Drama, Kenya"],
-      ["Role", "Sole designer and developer"],
-      ["Timeline", "7 weeks, from Oct 2026"],
-      ["Built with", "Next.js, TypeScript, Supabase, Anthropic AI"],
-      ["Status", "Live with a Kenyan quiz club"],
-    ],
-    links: [["Try It Out", "https://quiz-night-drama.vercel.app"]],
-  },
-];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -74,7 +40,7 @@ function writePage({ path, title, description, type, ld, body }) {
   writeFileSync(`dist/${path}/index.html`, html);
 }
 
-for (const s of studies) {
+for (const s of caseStudies) {
   const path = `projects/${s.slug}`;
   const url = `${SITE}/${path}`;
   const ld = {
@@ -96,14 +62,14 @@ for (const s of studies) {
         <dl>${s.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
         <ul>${s.links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul>
       </main>`;
-  writePage({ path, title: `${s.name} case study | Rachel Kenyani, Product Designer`, description: s.description, type: "article", ld, body });
+  writePage({ path, title: pageTitle(`${s.name} case study`), description: s.description, type: "article", ld, body });
 }
 
 const policyLinks = (links = []) => (links.length ? `<ul>${links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul>` : "");
 
 writePage({
   path: "privacy",
-  title: `${privacy.title} | Rachel Kenyani, Product Designer`,
+  title: pageTitle(privacy.title),
   description: privacy.description,
   type: "website",
   ld: {
@@ -123,4 +89,19 @@ writePage({
         ${privacy.sections.map((s) => `<h2>${esc(s.title)}</h2>${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}${policyLinks(s.links)}`).join("")}
       </main>`,
 });
-console.log(`prerender: wrote ${studies.length} case study pages and the privacy page`);
+
+let missing = shell.replace(/<title>[^<]*<\/title>/, `<title>${esc(pageTitle(notFound.title))}</title>`);
+missing = setMeta(missing, /(<meta name="robots" content=")[^"]*(")/, "noindex");
+missing = missing.replace(/\s*<link rel="canonical"[^>]*>/, "").replace(/\s*<meta\s+(property="og:|name="(description|twitter:))[^>]*>/g, "");
+missing = missing.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
+missing = missing.replace("html,body{background:#1b1113}", "html,body{background:#fbf6ef}").replace("{display:block;color:#fbf6ef}.crawler-fallback a{color:#f4c9d2}", "{display:block}");
+missing = missing.replace(
+  /<main class="crawler-fallback">[\s\S]*?<\/main>/,
+  `<main class="crawler-fallback">
+        <h1>${esc(notFound.title)}</h1>
+        <p>${esc(notFound.lede)}</p>
+        <ul><li><a href="/">Home</a></li>${caseStudies.map((s) => `<li><a href="/projects/${s.slug}">${esc(s.name)}</a></li>`).join("")}</ul>
+      </main>`,
+);
+writeFileSync("dist/404.html", missing);
+console.log(`prerender: wrote ${caseStudies.length} case study pages, the privacy page and the not found page`);
