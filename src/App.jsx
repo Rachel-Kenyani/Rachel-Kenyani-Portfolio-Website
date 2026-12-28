@@ -377,26 +377,23 @@ const HEADLINE_COLOURS = ["#F2B8C6", "#F08A5D", "#F6DCC0", "#FBF3EA"];
  * "Karibu sana." flips through colours like a split-flap board: each letter scrolls up and out
  * while the same letter in the next colour scrolls up from below, one letter after another.
  */
-function Headline({ reduce }) {
+function Headline({ still }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (reduce) {
+    if (still || index === HEADLINE_COLOURS.length - 1) {
       return undefined;
     }
-    const id = setInterval(
-      () => setIndex((i) => (i + 1) % HEADLINE_COLOURS.length),
-      2800,
-    );
-    return () => clearInterval(id);
-  }, [reduce]);
+    const id = setTimeout(() => setIndex(index + 1), 2800);
+    return () => clearTimeout(id);
+  }, [still, index]);
 
   const colour = HEADLINE_COLOURS[index];
 
   return (
-    <h1 className="slots" aria-label="Karibu sana.">
+    <div className="slots" aria-hidden="true">
       {HEADLINE.split("").map((letter, i) => (
-        <span key={i} className="slot" aria-hidden="true">
+        <span key={i} className="slot">
           <AnimatePresence initial={false} mode="popLayout">
             <MotionSpan
               key={index}
@@ -416,7 +413,7 @@ function Headline({ reduce }) {
           </AnimatePresence>
         </span>
       ))}
-    </h1>
+    </div>
   );
 }
 
@@ -431,7 +428,7 @@ function Mat({ mat, progress, reduce, settled }) {
   const outward = mat.side === "left" ? "-110%" : "110%";
   return (
     <MotionDiv
-      className={`mat mat--${mat.side}`}
+      className={`mat mat--${mat.side} ${settled ? "mat--settled" : ""}`}
       style={{ y }}
       aria-hidden="true"
     >
@@ -585,6 +582,7 @@ function Home() {
       <div className="home-bg" aria-hidden="true" />
       <SiteMenu links={MENU_LINKS} fixed />
       <header id="top" className="karibu" ref={heroRef} data-scene="hero">
+        <h1 className="visually-hidden">Rachel Kenyani, Product Designer and Software Developer</h1>
         <MotionDiv className="karibu__stage" style={{ opacity: stageOpacity }}>
           {MATS.map((mat) => (
             <Mat
@@ -614,7 +612,7 @@ function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Headline reduce={reduce} />
+                <Headline still={reduce || showIntro} />
                 <p className="karibu__sub">Karibu Sana — welcome to my portfolio.</p>
               </MotionDiv>
             </MotionDiv>

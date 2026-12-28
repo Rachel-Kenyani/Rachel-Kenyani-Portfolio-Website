@@ -1107,7 +1107,7 @@ main > .beads--divider {
   padding: 4vh var(--pad) calc(4vh + 80px);
   max-width: 1100px;
 }
-.karibu h1 {
+.karibu .slots {
   font-size: clamp(3.6rem, 1rem + 12vw, 11.5rem);
   font-weight: 700;
   line-height: 0.92;
@@ -1461,7 +1461,7 @@ main > .beads--divider {
   position: relative;
   display: inline-block;
 }
-.karibu h1 {
+.karibu .slots {
   position: relative;
   z-index: 1;
   white-space: nowrap;
@@ -1481,14 +1481,17 @@ main > .beads--divider {
   width: 100%;
   background: center / 100% 100% no-repeat;
   clip-path: circle(45.5% at 50% 50%);
-  animation: mat-spin 90s linear infinite;
+  animation: mat-spin 1.5s var(--ease);
 }
 .mat__img--right {
   animation-direction: reverse;
 }
+.mat--settled .mat__img {
+  animation: none;
+}
 @keyframes mat-spin {
-  to {
-    rotate: 360deg;
+  from {
+    rotate: -12deg;
   }
 }
 .mat--left {
@@ -3984,26 +3987,32 @@ main > section.skills { padding-top: clamp(56px, 7vw, 96px); padding-bottom: cla
 .deck__arrow--prev { left: -84px; }
 .deck__arrow--next { right: -84px; }
 .deck__dots {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  display: flex; justify-content: center; gap: 8px;
+  position: absolute; left: 0; right: 0; bottom: -18px;
+  display: flex; justify-content: center;
 }
 .deck__dot {
-  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px;
-  background: rgba(122, 30, 51, 0.25); cursor: pointer;
+  display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px;
+  background: none; cursor: pointer;
+}
+.deck__dot::before {
+  content: ""; width: 10px; height: 10px; border-radius: 5px;
+  background: rgba(122, 30, 51, 0.6);
   transition: width 0.3s var(--ease), background 0.3s var(--ease);
 }
-.deck__dot[aria-current="true"] { width: 28px; background: var(--burgundy); }
+.deck__dot[aria-current="true"]::before { width: 28px; background: var(--burgundy); }
 .deck__arrow:focus-visible, .deck__dot:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; }
+.deck__dot:focus-visible { outline-offset: -4px; }
 @media (max-width: 860px) {
   .deck__arrow { top: auto; bottom: -12px; width: 44px; height: 44px; }
   .deck__arrow--prev { left: 0; }
   .deck__arrow--next { right: 0; }
-  .deck__dots { bottom: 6px; }
+  .deck__dots { bottom: -12px; }
   .deck { padding-bottom: 64px; }
   .deck__card[data-depth="1"] { transform: translate(4%, 3%) rotate(3deg) scale(0.96); }
   .deck__card[data-depth="2"] { transform: translate(-4%, 4%) rotate(-3deg) scale(0.93); }
 }
-@media (prefers-reduced-motion: reduce) { .deck__card, .deck__dot { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .deck__card, .deck__dot::before { transition: none; } }
 .words .deck .deck__head { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: 14px; margin-top: 0; }
 .words .deck .deck__who { text-align: left; }
 .words .deck .deck__company { align-self: center; }
