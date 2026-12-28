@@ -158,7 +158,6 @@ main > section,
 
 /* Small screens */
 @media (max-width: 860px) {
-  .project,
   .decision {
       grid-template-columns: 1fr;
     }

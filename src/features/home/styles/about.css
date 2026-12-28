@@ -40,14 +40,8 @@
   font-size: 1.02rem;
   line-height: 1.6;
 }
-.work2__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
 @media (max-width: 860px) {
-  .about,
-  .work2__grid {
+  .about {
     grid-template-columns: 1fr;
   }
 }

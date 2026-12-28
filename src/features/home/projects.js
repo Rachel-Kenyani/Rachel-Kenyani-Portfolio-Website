@@ -1,71 +1,43 @@
+import { caseStudies } from "../../data/caseStudies.js";
+
+const SHOWN_FACTS = ["Role", "Built with"];
+
+function fromCaseStudy(slug) {
+  const { name, facts } = caseStudies.find((study) => study.slug === slug);
+  return { key: slug, name, href: `/projects/${slug}`, facts: facts.filter(([label]) => SHOWN_FACTS.includes(label)) };
+}
+
 export const PROJECTS = [
   {
-    name: "ArithmeTick",
-    href: "/projects/arithmetick",
-    key: "arithmetick",
-    tone: "green",
-    category: "Mobile app · EdTech",
-    summary:
-      "A Kenyan CBC maths app for children aged 6 to 10, which I designed and built in React Native.",
+    ...fromCaseStudy("arithmetick"),
+    category: "Mobile app, EdTech",
+    summary: "A maths app for Kenyan children aged 6 to 10. It follows the CBC curriculum, and the games play offline.",
     // cover: "/media/arithmetick/cover.webp",
     // video: "/media/arithmetick/reel.mp4",
-    live: "https://arithmetick.rachelkenyani.com",
-    status: "In closed testing on Google Play",
-    role: "Sole designer and mobile developer",
-    focus:
-      "Offline-first Kenyan CBC maths for ages 6 to 10, physical co-play with bottle caps and fingers, Kenya Data Protection Act 2019 privacy choices, and Brijo the Owl in React Native and Expo",
-    outcome: "Closed testing on Google Play with 12 testers",
+    figures: [
+      ["12", "testers in Google Play's closed test"],
+      ["15 min", "limit on each play session"],
+    ],
     screens: [
-      {
-        src: "/media/arithmetick/profiles.webp",
-        alt: "ArithmeTick's child profile picker",
-        label: "profiles",
-      },
-      {
-        src: "/media/arithmetick/map.webp",
-        alt: "ArithmeTick's level map",
-        label: "level map",
-      },
-      {
-        src: "/media/arithmetick/level.webp",
-        alt: "Brijo the owl reading a word problem",
-        label: "word problem",
-      },
+      { src: "/media/arithmetick/profiles.webp", alt: "ArithmeTick's welcome screen, where each child picks their own profile" },
+      { src: "/media/arithmetick/map.webp", alt: "The level map a child moves along" },
+      { src: "/media/arithmetick/badges.webp", alt: "Badges a child has earned" },
     ],
   },
   {
-    name: "Quiz Night Drama",
-    href: "/projects/quiz-night-drama",
-    key: "quiz-night-drama",
-    tone: "pink",
-    category: "Web app · Trivia",
-    summary:
-      "A quiz platform with host, team and venue views, now live with a Kenyan quiz club.",
+    ...fromCaseStudy("quiz-night-drama"),
+    category: "Web app, live events",
+    summary: "A quiz night system for the host, the teams and the venue screen, now live with a Kenyan quiz club.",
     // cover: "/media/quiz-night-drama/cover.webp",
     // video: "/media/quiz-night-drama/reel.mp4",
-    live: "https://quiz-night-drama.vercel.app/login",
-    status: "Live with a Kenyan quiz club",
-    role: "Sole designer and developer",
-    focus:
-      "Live multi-screen quiz platform across host, team and venue views, built for noisy rooms",
-    outcome: "Live with a Kenyan quiz club, built in 7 weeks",
-    device: "laptop",
+    figures: [
+      ["3", "connected apps in one live system"],
+      ["7 weeks", "to design and build"],
+    ],
     screens: [
-      {
-        src: "/media/quiz-night-drama/host-setup.webp",
-        alt: "The host setting up a quiz night",
-        label: "host setup",
-      },
-      {
-        src: "/media/quiz-night-drama/screen-question.webp",
-        alt: "A question on the venue screen",
-        label: "venue question",
-      },
-      {
-        src: "/media/quiz-night-drama/screen-drumroll.webp",
-        alt: "The drumroll before an answer is revealed on the venue screen",
-        label: "drumroll",
-      },
+      { src: "/media/quiz-night-drama/screen-question-timer.webp", alt: "The venue screen showing a question, four answers and a countdown", wide: true },
+      { src: "/media/quiz-night-drama/host-nights.webp", alt: "The host's list of quiz nights", wide: true },
+      { src: "/media/quiz-night-drama/phone-question.webp", alt: "The same question on a team's phone" },
     ],
   },
 ];

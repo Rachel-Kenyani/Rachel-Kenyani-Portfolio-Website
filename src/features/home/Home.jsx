@@ -3,7 +3,6 @@ import { useEffect } from "react";
 import CaseContents from "../../components/CaseContents.jsx";
 import Cursor from "../../components/Cursor.jsx";
 import Experience from "../../components/Experience.jsx";
-import ProjectCard from "../../components/ProjectCard.jsx";
 import SiteMenu from "../../components/SiteMenu.jsx";
 import TestimonialDeck from "../../components/TestimonialDeck.jsx";
 import Tuongee from "../../components/Tuongee.jsx";
@@ -15,6 +14,7 @@ import { useSectionHash } from "../../lib/useSectionHash.js";
 import About from "./About.jsx";
 import Approach from "./Approach.jsx";
 import Hero from "./Hero.jsx";
+import ProjectCard from "./ProjectCard.jsx";
 import Services from "./Services.jsx";
 import Tools from "./Tools.jsx";
 import { PROJECTS } from "./projects.js";
@@ -76,7 +76,7 @@ export default function Home() {
               and design through to the live app.
             </p>
           </Reveal>
-          <div className="work2__grid">
+          <div className="work2__list">
             {PROJECTS.map((project) => (
               <ProjectCard key={project.key} project={project} />
             ))}
