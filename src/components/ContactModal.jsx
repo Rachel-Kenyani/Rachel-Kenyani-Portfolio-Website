@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { EMAIL } from "./soft.jsx";
 import { trackEvent } from "../lib/analytics.js";
@@ -139,6 +140,12 @@ export default function ContactModal() {
               <button type="submit" className="btn btn--primary contact__send" disabled={status === "sending"}>
                 {status === "sending" ? "Sending..." : "Send message"}
               </button>
+              <p className="contact__privacy">
+                I only use your details to reply.{" "}
+                <Link to="/privacy" onClick={close}>
+                  How I handle your data
+                </Link>
+              </p>
             </form>
           )}
         </div>

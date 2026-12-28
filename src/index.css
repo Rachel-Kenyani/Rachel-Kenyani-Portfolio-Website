@@ -5439,7 +5439,7 @@ html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background
 .section-ticker span { color: var(--burgundy); }
 
 /* Footer copyright */
-.tuongee__copy { margin-top: 10px; font-size: 0.85rem; opacity: 0.6; }
+.tuongee__copy { margin-top: 10px; font-size: 0.85rem; opacity: 0.8; }
 
 .section-ticker.marquee {
   position: relative; z-index: 1;
@@ -6134,3 +6134,18 @@ html:has(.cs-page--quiz) .up__label { background: #1d1a78; }
   }
   .cs-page--quiz .flow__step:not(.flow__step--6)::before { border-top-color: #1d1a78; }
 }
+
+.policy-top .case-top__intro { padding-bottom: clamp(24px, 4vw, 48px); }
+.policy__date { margin: 16px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+.policy { width: min(100% - 2 * var(--pad), 38rem); margin: 0 auto; padding: 0 0 clamp(56px, 8vw, 104px); }
+.policy > section { width: auto; max-width: none; margin: 0; padding: 0; }
+.policy > section + section { margin-top: clamp(32px, 4vw, 44px); }
+.policy h2 { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.65rem); line-height: 1.25; }
+.policy p { margin: 12px 0 0; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.7; }
+.policy ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.policy a { color: var(--burgundy); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.policy li a { display: inline-flex; align-items: center; min-height: 44px; }
+.policy a:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+.tuongee__privacy { display: inline-flex; align-items: center; min-height: 44px; margin-left: 16px; color: inherit; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 4px; }
+.contact__privacy { margin: 14px 0 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.6; text-align: center; }
+.contact__privacy a { color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; }

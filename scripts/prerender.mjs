@@ -4,6 +4,8 @@
 // body on load, as it does for the home page.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
+import { privacy } from "../src/data/privacy.js";
+
 const SITE = "https://rachelkenyani.com";
 const shell = readFileSync("dist/index.html", "utf8");
 
@@ -49,18 +51,32 @@ function setMeta(html, pattern, value) {
   return html.replace(pattern, (_, before, after) => `${before}${esc(value)}${after}`);
 }
 
-for (const s of studies) {
-  const url = `${SITE}/projects/${s.slug}`;
-  const title = `${s.name} case study | Rachel Kenyani, Product Designer`;
+function writePage({ path, title, description, type, ld, body }) {
+  const url = `${SITE}/${path}`;
   let html = shell;
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
-  html = setMeta(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, s.description);
+  html = setMeta(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, description);
   html = setMeta(html, /(<link rel="canonical" href=")[^"]*(")/, url);
   html = setMeta(html, /(<meta property="og:url" content=")[^"]*(")/, url);
   html = setMeta(html, /(<meta property="og:title" content=")[^"]*(")/, title);
-  html = setMeta(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, s.description);
-  html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />');
+  html = setMeta(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, description);
+  html = html.replace('<meta property="og:type" content="website" />', `<meta property="og:type" content="${type}" />`);
 
+  // Case studies open on cream, not the home hero's night colour.
+  html = html.replace("html,body{background:#1b1113}", "html,body{background:#fbf6ef}");
+  html = html.replace("{display:block;color:#fbf6ef}.crawler-fallback a{color:#f4c9d2}", "{display:block}");
+  html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n  </head>`);
+
+  if (!/<main class="crawler-fallback">[\s\S]*?<\/main>/.test(html)) throw new Error("prerender: no crawler <main> in dist/index.html");
+  html = html.replace(/<main class="crawler-fallback">[\s\S]*?<\/main>/, body);
+
+  mkdirSync(`dist/${path}`, { recursive: true });
+  writeFileSync(`dist/${path}/index.html`, html);
+}
+
+for (const s of studies) {
+  const path = `projects/${s.slug}`;
+  const url = `${SITE}/${path}`;
   const ld = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -73,11 +89,6 @@ for (const s of studies) {
     isPartOf: { "@id": `${SITE}/#website` },
     about: s.lede,
   };
-  // Case studies open on cream, not the home hero's night colour.
-  html = html.replace("html,body{background:#1b1113}", "html,body{background:#fbf6ef}");
-  html = html.replace("{display:block;color:#fbf6ef}.crawler-fallback a{color:#f4c9d2}", "{display:block}");
-  html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n  </head>`);
-
   const body = `<main class="crawler-fallback">
         <p><a href="/">Rachel Kenyani, Product Designer</a></p>
         <h1>${esc(s.name)} case study</h1>
@@ -85,10 +96,31 @@ for (const s of studies) {
         <dl>${s.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
         <ul>${s.links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul>
       </main>`;
-  if (!/<main class="crawler-fallback">[\s\S]*?<\/main>/.test(html)) throw new Error("prerender: no crawler <main> in dist/index.html");
-  html = html.replace(/<main class="crawler-fallback">[\s\S]*?<\/main>/, body);
-
-  mkdirSync(`dist/projects/${s.slug}`, { recursive: true });
-  writeFileSync(`dist/projects/${s.slug}/index.html`, html);
+  writePage({ path, title: `${s.name} case study | Rachel Kenyani, Product Designer`, description: s.description, type: "article", ld, body });
 }
-console.log(`prerender: wrote ${studies.length} case study pages`);
+
+const policyLinks = (links = []) => (links.length ? `<ul>${links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul>` : "");
+
+writePage({
+  path: "privacy",
+  title: `${privacy.title} | Rachel Kenyani, Product Designer`,
+  description: privacy.description,
+  type: "website",
+  ld: {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE}/privacy#page`,
+    url: `${SITE}/privacy`,
+    name: privacy.title,
+    description: privacy.description,
+    isPartOf: { "@id": `${SITE}/#website` },
+  },
+  body: `<main class="crawler-fallback">
+        <p><a href="/">Rachel Kenyani, Product Designer</a></p>
+        <h1>${esc(privacy.title)}</h1>
+        <p>${esc(privacy.lede)}</p>
+        <p>Last updated ${esc(privacy.updated)}</p>
+        ${privacy.sections.map((s) => `<h2>${esc(s.title)}</h2>${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}${policyLinks(s.links)}`).join("")}
+      </main>`,
+});
+console.log(`prerender: wrote ${studies.length} case study pages and the privacy page`);

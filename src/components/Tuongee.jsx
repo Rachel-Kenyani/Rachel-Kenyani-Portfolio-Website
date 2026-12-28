@@ -50,6 +50,9 @@ export default function Tuongee({
         <p className="tuongee__small">Rachel Kenyani, Design Engineer. Nairobi, open to remote and relocation.</p>
         <p className="tuongee__copy">
           <small>© {new Date().getFullYear()} Rachel Kenyani. All rights reserved.</small>
+          <Link to="/privacy" className="tuongee__privacy">
+            Privacy
+          </Link>
         </p>
       </div>
       <div className="tuongee__cowries" aria-hidden="true">
