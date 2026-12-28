@@ -39,7 +39,7 @@ const study = {
     ["Client", "Quiznight Drama, Kenya"],
     ["Role", "Sole designer and developer"],
     ["Timeline", "7 weeks, from Oct 2026"],
-    ["Built with", "Next.js, TypeScript, Supabase, OpenAI"],
+    ["Built with", "Next.js, TypeScript, Supabase, Anthropic AI"],
   ],
   delivered:
     "Three connected apps in one live system: a host dashboard, a team app for phones, and a venue screen. It's built so many quiz clubs can share it without seeing each other's data.",
