@@ -60,6 +60,10 @@ Set these in Vercel. For local work, put them in `.env`, which Git ignores.
 
 If the site starts using a new outside service, add it to the privacy policy too. The tests check this for services listed in `vercel.json`.
 
+## Checks
+
+GitHub runs the tests, lint, build and a security check of the packages on every push (`.github/workflows/checks.yml`).
+
 ## Deploying
 
 Vercel publishes `main` to the live site and builds a preview for other branches.
