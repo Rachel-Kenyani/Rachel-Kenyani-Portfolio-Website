@@ -68,7 +68,7 @@ const PROJECTS = [
     name: "Quiz Night Drama",
     href: "/projects/quiz-night-drama",
     meta: "Live product · Web, solo designer and developer",
-    text: "A live pub-quiz system with a host dashboard, a team phone app and a venue screen, built in Next.js and Supabase.",
+    text: "A live quiz night system with a host dashboard, a team phone app and a venue screen, built in Next.js and Supabase.",
   },
 ];
 

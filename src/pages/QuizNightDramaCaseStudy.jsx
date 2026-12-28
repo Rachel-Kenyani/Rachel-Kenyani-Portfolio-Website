@@ -18,7 +18,7 @@ const study = {
   tagline: "Quiz nights, minus the",
   accent: "chaos",
   status: "Live with a Kenyan quiz club",
-  lede: "A pub-quiz system for Quiznight Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
+  lede: "A quiz night system for Quiznight Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
   heroArt: (
     <div className="devices devices--quiz">
       <Browser
@@ -88,7 +88,7 @@ const study = {
     {
       icon: "test",
       label: "Care",
-      text: "Team data is deleted 90 days after a night, and automated accessibility checks run at phone width before anything ships.",
+      text: "A club's results are deleted only when its owner deletes the organization, and automated accessibility checks run at phone width before anything ships.",
     },
   ],
   testing: {
@@ -338,7 +338,7 @@ const study = {
   competitors: {
     product: "Quiz Night Drama",
     intro:
-      "I benchmarked Quiz Night Drama against three live-quiz tools on how a weekly pub quiz is planned, played and kept.",
+      "I benchmarked Quiz Night Drama against three live-quiz tools on how a weekly quiz night is planned, played and kept.",
     matrix: {
       products: ["quiz.com", "Kahoot!", "Mentimeter", "Quiz Night Drama"],
       rows: [
@@ -348,7 +348,7 @@ const study = {
             "Quick live quizzes",
             "Classrooms and events",
             "Meetings and talks",
-            "Weekly pub quizzes",
+            "Weekly quiz nights",
           ],
         },
         {
@@ -496,7 +496,7 @@ const study = {
     "Designed the flows and screens for all three apps, then built them in Next.js and TypeScript.",
     "Supabase keeps every phone and the venue screen in sync in real time.",
     "Row-level security on every table, so one club can never see another club's data.",
-    "Team data is deleted 90 days after a night, and automated accessibility checks run at phone width before anything ships.",
+    "A club's results are deleted only when its owner deletes the organization, and automated accessibility checks run at phone width before anything ships.",
   ],
   resultsTitle: "Where it stands",
   results: (

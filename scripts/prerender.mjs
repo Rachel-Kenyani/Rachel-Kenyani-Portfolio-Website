@@ -31,13 +31,13 @@ const studies = [
     slug: "quiz-night-drama",
     name: "Quiz Night Drama",
     description:
-      "Quiz Night Drama case study by Rachel Kenyani, Product Designer. A live pub-quiz system for a Kenyan quiz club: host dashboard, team phone app and venue screen, designed and built in Next.js, TypeScript and Supabase.",
-    lede: "A pub-quiz system for Quiznight Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
+      "Quiz Night Drama case study by Rachel Kenyani, Product Designer. A live quiz night system for a Kenyan quiz club: host dashboard, team phone app and venue screen, designed and built in Next.js, TypeScript and Supabase.",
+    lede: "A quiz night system for Quiznight Drama, a quiz club in Kenya. The host plans each night with help from AI and runs it from a phone. Teams answer on their own phones, and the venue screen shows the questions and scores.",
     facts: [
       ["Client", "Quiznight Drama, Kenya"],
       ["Role", "Sole designer and developer"],
       ["Timeline", "7 weeks, from Oct 2026"],
-      ["Built with", "Next.js, TypeScript, Supabase, OpenAI"],
+      ["Built with", "Next.js, TypeScript, Supabase, Anthropic AI"],
       ["Status", "Live with a Kenyan quiz club"],
     ],
     links: [["Try It Out", "https://quiz-night-drama.vercel.app"]],
