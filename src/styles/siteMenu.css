@@ -297,9 +297,30 @@ html[data-font="readable"] .menu__links {
   .karibu__nav > * { min-width: 0; }
 }
 @media (max-width: 440px) {
-  .karibu__nav .menu-btn { padding: 0; }
-  .karibu__nav .menu-btn > span:not(.menu-btn__icon) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :is(.karibu__nav, .menu__bar) .menu-btn { padding: 0; }
+  :is(.karibu__nav, .menu__bar) .menu-btn > span:not(.menu-btn__icon) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 360px) {
   .karibu__mark { font-size: min(1.25rem, 6.6vw); }
+}
+
+/* Light and dark button: the smallest phones have it in the full-screen menu only */
+:root:not([data-scheme="dark"]) .theme-btn__sun,
+:root[data-scheme="dark"] .theme-btn__moon { display: none; }
+@media (max-width: 380px) {
+  .karibu__mark { font-size: min(1.25rem, 5.6vw); }
+}
+@media (max-width: 340px) {
+  .karibu__mark { font-size: min(1.25rem, 6.6vw); }
+  .karibu__nav .theme-btn { display: none; }
+}
+
+/* Larger text: the direct links need more room, so the full menu stays on longer */
+@media (min-width: 900px) and (max-width: 1080px) {
+  :root[data-text="larger"] .karibu__nav .nav-links { display: none; }
+  :root[data-text="larger"] .nav-actions > .menu-btn { display: inline-flex; }
+}
+@media (min-width: 900px) and (max-width: 959px) {
+  :root[data-text="large"] .karibu__nav .nav-links { display: none; }
+  :root[data-text="large"] .nav-actions > .menu-btn { display: inline-flex; }
 }

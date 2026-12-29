@@ -6,11 +6,6 @@ import {
 } from "../lib/a11y.js";
 import { setMotionPaused, useMotionPaused } from "../lib/motion.js";
 
-const THEMES = [
-  { value: "light", label: "Light", hint: "Light" },
-  { value: "dark", label: "Dark", hint: "Dark" },
-];
-
 const TEXT_SIZES = [
   { value: "default", label: "A", hint: "Default text size" },
   { value: "large", label: "A+", hint: "Large text" },
@@ -62,7 +57,7 @@ function Switch({ label, description, checked, onChange }) {
   );
 }
 
-/** A nav button that opens display settings: theme, text size, contrast, a plainer font, underlined links, the standard cursor and motion. */
+/** A nav button that opens display settings: text size, contrast, a plainer font, underlined links, the standard cursor and motion. */
 export default function AccessibilityPanel() {
   const settings = useA11ySettings();
   const paused = useMotionPaused();
@@ -161,12 +156,6 @@ export default function AccessibilityPanel() {
             </button>
           </div>
 
-          <Choices
-            label="Theme"
-            options={THEMES}
-            value={settings.scheme}
-            onChange={(value) => setA11ySetting("theme", value)}
-          />
           <Choices
             label="Text size"
             options={TEXT_SIZES}

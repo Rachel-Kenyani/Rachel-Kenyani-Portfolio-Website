@@ -7,6 +7,7 @@ import { CV_PATH } from "./soft.jsx";
 import { openCv } from "../lib/cv.js";
 import { openContact } from "../lib/contact.js";
 import AccessibilityPanel from "./AccessibilityPanel.jsx";
+import ThemeButton from "./ThemeButton.jsx";
 import { SOCIAL_LINKS as LINKS } from "../data/social.js";
 
 const MotionDiv = motion.div;
@@ -92,6 +93,7 @@ export default function SiteMenu({ links, current, fixed = false }) {
             </a>
           </li>
         </ul>
+        <ThemeButton />
         <AccessibilityPanel />
         <button
           ref={buttonRef}
@@ -153,20 +155,23 @@ export default function SiteMenu({ links, current, fixed = false }) {
                 <Link to="/" className="karibu__mark" onClick={close}>
                   Rachel Kenyani
                 </Link>
-                <button
-                  type="button"
-                  className="menu-btn"
-                  onClick={() => {
-                    close();
-                    buttonRef.current?.focus();
-                  }}
-                >
-                  <span>Close</span>
-                  <span className="menu-btn__icon is-open" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                </button>
+                <div className="nav-actions">
+                  <ThemeButton />
+                  <button
+                    type="button"
+                    className="menu-btn"
+                    onClick={() => {
+                      close();
+                      buttonRef.current?.focus();
+                    }}
+                  >
+                    <span>Close</span>
+                    <span className="menu-btn__icon is-open" aria-hidden="true">
+                      <i />
+                      <i />
+                    </span>
+                  </button>
+                </div>
               </div>
               <ul className="menu__links">
                 {links.map((link, index) => (
@@ -184,7 +189,7 @@ export default function SiteMenu({ links, current, fixed = false }) {
                       <Link
                         to={link.href}
                         onClick={close}
-                        aria-current={link.key === current ? "page" : undefined}
+                        aria-current={current && link.key === current ? "page" : undefined}
                       >
                         {link.label}
                       </Link>
