@@ -1,0 +1,35 @@
+/* Room to grow: the intro is never cut off, and with larger text big type stops at the screen's edge and tight columns stack */
+.karibu__panels { grid-template-columns: minmax(0, 1fr); }
+.menu__links { text-align: center; }
+html[data-font="readable"] .menu__links li { line-height: 1.2; }
+html[data-font="readable"] .karibu__words--intro .karibu__intro { line-height: 1.3; }
+
+:root:is([data-text="large"], [data-text="larger"]) .a11y-panel__head { flex-wrap: wrap; gap: 4px 16px; }
+:root:is([data-text="large"], [data-text="larger"]) .thread__try { border-radius: 28px; text-align: left; }
+
+@media (max-width: 760px) {
+  .home > .karibu, .karibu .karibu__stage { height: auto; min-height: 100svh; }
+  :root:is([data-text="large"], [data-text="larger"]) :is(.karibu .slots, .mat--left, .mat--right) { font-size: min(3rem, 16vw); }
+  :root:is([data-text="large"], [data-text="larger"]) .karibu__words--intro .karibu__intro { font-size: min(1.8rem, 10vw); }
+  :root:is([data-text="large"], [data-text="larger"]) .menu__links { font-size: min(2rem, 10.6vw); }
+  :root:is([data-text="large"], [data-text="larger"]) .insight__num { font-size: min(3.4rem, 18vw); }
+  :root:is([data-text="large"], [data-text="larger"]) .insight__finding h3 { font-size: min(1.2rem, 7vw); }
+}
+@media (max-width: 480px) {
+  :root:is([data-text="large"], [data-text="larger"]) .karibu__mark { font-size: min(1.25rem, 5.6vw); }
+  :root:is([data-text="large"], [data-text="larger"]) .btn { padding-inline: 18px; font-size: min(1rem, 5.6vw); }
+  :root:is([data-text="large"], [data-text="larger"]) :is(.work-card__figures, .work-card__facts) { grid-template-columns: minmax(0, 1fr); }
+  :root:is([data-text="large"], [data-text="larger"]) .journey .thread__step { grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; }
+  :root:is([data-text="large"], [data-text="larger"]) .journey .thread__step .thread__art { width: 64px; height: 64px; }
+  :root:is([data-text="large"], [data-text="larger"]) .journey .thread__step .thread__art svg { width: 36px; height: 36px; }
+  :root:is([data-text="large"], [data-text="larger"]) .journey .thread::before { left: 24px; }
+  :root:is([data-text="large"], [data-text="larger"]) :is(.thread__try, .resume__download .btn) { font-size: min(0.95rem, 5.1vw); }
+  :root:is([data-text="large"], [data-text="larger"]) .compare--matrix tbody td:not(.compare__ours) { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  :root:is([data-text="large"], [data-text="larger"]) .flow__step { padding-inline: 14px; }
+  :root:is([data-text="large"], [data-text="larger"]) .flow__step h3 { font-size: 2.6vw; }
+}
+@container (min-width: 640px) and (max-width: 1000px) {
+  :root:is([data-text="large"], [data-text="larger"]) .work-card__link { padding-inline: 18px; font-size: min(1rem, 2.6vw); }
+}
