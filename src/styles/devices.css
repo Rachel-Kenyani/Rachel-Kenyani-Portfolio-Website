@@ -54,7 +54,7 @@
 .kiondo__coil {
   stroke-width: 6.5;
   stroke-linecap: round;
-  stroke: var(--pink);
+  stroke: var(--accent-mid);
 }
 .kiondo__stitch {
   stroke-width: 6.5;
@@ -62,20 +62,20 @@
   stroke: rgba(255, 255, 255, 0.75);
 }
 .kiondo--burgundy .kiondo__coil {
-  stroke: var(--burgundy);
+  stroke: var(--accent);
 }
 .kiondo--green .kiondo__coil {
-  stroke: var(--green-soft);
+  stroke: var(--accent-3-soft);
 }
 .kiondo--green .kiondo__stitch {
-  stroke: var(--green);
+  stroke: var(--accent-3);
   opacity: 0.35;
 }
 .kiondo--white .kiondo__coil {
   stroke: #fff;
 }
 .kiondo--white .kiondo__stitch {
-  stroke: var(--pink);
+  stroke: var(--accent-mid);
 }
 
 /* Action icons: eye for "View my CV" (opens in place), envelope for email */

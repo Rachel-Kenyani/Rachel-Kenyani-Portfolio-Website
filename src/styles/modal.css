@@ -6,7 +6,7 @@
   max-width: none; max-height: calc(100dvh - 24px);
   margin: auto; padding: 0;
   border: 0; border-radius: var(--card-radius-lg);
-  background: var(--sand); color: var(--ink);
+  background: var(--warm-soft); color: var(--text);
   box-shadow: 0 50px 100px -40px rgba(30, 10, 15, 0.7);
   overflow: hidden;
 }
@@ -19,18 +19,18 @@
 .cv-modal__bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
   padding: 16px clamp(16px, 3vw, 28px);
-  border-bottom: 1px solid color-mix(in srgb, var(--burgundy) 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
 }
 .cv-modal__bar h2 { margin: 0; font-size: 1.25rem; letter-spacing: -0.01em; }
 .cv-modal__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .cv-modal__actions .btn { padding-block: 10px; font-size: 0.92rem; }
 .cv-modal__close {
   display: grid; place-items: center; width: 44px; height: 44px;
-  border: 0; border-radius: 50%; background: rgba(122, 30, 51, 0.08); color: var(--burgundy);
+  border: 0; border-radius: 50%; background: color-mix(in srgb, var(--burgundy) 8%, transparent); color: var(--accent);
   cursor: pointer; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.cv-modal__close:hover { background: var(--burgundy); color: #fff; }
-.cv-modal__close:focus-visible, .cv-modal__actions .btn:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+.cv-modal__close:hover { background: var(--accent); color: var(--on-accent); }
+.cv-modal__close:focus-visible, .cv-modal__actions .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .cv-modal[open], .cv-modal[open]::backdrop { animation: none; }
 }
@@ -40,10 +40,10 @@
 }
 
 /* CV pop-up in soft pink instead of sand */
-.cv-modal { background: var(--pink-soft); }
-.cv-modal__bar { border-bottom-color: rgba(122, 30, 51, 0.16); }
-.resume .cv-modal__close { border: 1.5px solid var(--burgundy); background: transparent; }
-.resume .cv-modal__close:hover { background: var(--burgundy); color: #fff; }
+.cv-modal { background: var(--accent-soft); }
+.cv-modal__bar { border-bottom-color: color-mix(in srgb, var(--burgundy) 16%, transparent); }
+.resume .cv-modal__close { border: 1.5px solid var(--accent); background: transparent; }
+.resume .cv-modal__close:hover { background: var(--accent); color: var(--on-accent); }
 @media (max-width: 560px) {
   .resume .cv-modal__actions { display: contents; }
   .resume .cv-modal__close { grid-column: 2; grid-row: 1; order: 0; margin: 0; }

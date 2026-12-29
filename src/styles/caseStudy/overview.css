@@ -1,7 +1,7 @@
 .summary__delivered {
   margin-top: 28px;
   padding-top: 24px;
-  border-top: 1px solid var(--cream-2);
+  border-top: 1px solid var(--page-alt);
   font-size: 1.1rem;
 }
 .summary__delivered b,
@@ -10,7 +10,7 @@
   display: block;
   margin-bottom: 4px;
   font-size: 0.9rem;
-  color: var(--burgundy);
+  color: var(--accent);
 }
 .cs .summary {
   width: auto;
@@ -26,11 +26,11 @@
 
 /* Summary: one white card, facts in a ruled row */
 .cs-page--mint .cs .summary.card {
-  padding: clamp(24px, 3vw, 36px); background: #fff;
-  border: 1px solid color-mix(in srgb, var(--emerald) 12%, transparent);
+  padding: clamp(24px, 3vw, 36px); background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 12%, transparent);
   border-radius: var(--card-radius-lg);
 }
-.cs-page--mint .summary__delivered { border-top-color: color-mix(in srgb, var(--emerald) 14%, transparent); color: var(--ink); }
+.cs-page--mint .summary__delivered { border-top-color: color-mix(in srgb, var(--accent-2) 14%, transparent); color: var(--text); }
 
 /* ==========================================================================
    ArithmeTick, round 2: sections with structure and character
@@ -41,22 +41,22 @@
 .problem__part { padding: clamp(24px, 3vw, 36px); border-radius: var(--card-radius-lg); }
 .problem__part h3 {
   display: flex; align-items: center; gap: 10px; margin: 0 0 16px;
-  font-size: 0.95rem; color: var(--emerald);
+  font-size: 0.95rem; color: var(--accent-2);
 }
-.problem__part h3 .case-icon { width: 36px; height: 36px; padding: 7px; border-radius: 10px; background: var(--mint); }
+.problem__part h3 .case-icon { width: 36px; height: 36px; padding: 7px; border-radius: 10px; background: var(--accent-2-soft); }
 .problem__lead {
   margin: 0 0 12px; font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem); font-weight: 700;
-  line-height: 1.2; letter-spacing: -0.015em; color: var(--emerald); max-width: 22ch;
+  line-height: 1.2; letter-spacing: -0.015em; color: var(--accent-2); max-width: 22ch;
 }
-.problem__part p:not(.problem__lead) { margin: 0; font-size: 1.05rem; line-height: 1.65; color: var(--ink-soft); max-width: 58ch; }
-.problem__part--1 { background: var(--mint-deep); border-color: transparent; }
-.problem__part--1 h3 .case-icon { background: #fff; }
+.problem__part p:not(.problem__lead) { margin: 0; font-size: 1.05rem; line-height: 1.65; color: var(--text-soft); max-width: 58ch; }
+.problem__part--1 { background: var(--accent-2-mid); border-color: transparent; }
+.problem__part--1 h3 .case-icon { background: var(--surface); }
 .problem__tags { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
 .problem__tags li {
   display: flex; align-items: center; gap: 10px; padding: 12px 14px;
-  border-radius: var(--card-radius-sm); background: #fff; color: var(--ink); font-weight: 600; font-size: 0.95rem; line-height: 1.3;
+  border-radius: var(--card-radius-sm); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.95rem; line-height: 1.3;
 }
-.problem__tags .case-icon { color: var(--emerald); }
+.problem__tags .case-icon { color: var(--accent-2); }
 @media (max-width: 860px) {
   .problem { grid-template-columns: 1fr; }
 }
@@ -64,29 +64,29 @@
   .problem__tags { grid-template-columns: 1fr; }
 }
 .step__note .case-icon { margin-top: 1px; }
-.step__note--usual .case-icon { color: #9a8a8e; }
-.step__note--cost .case-icon { color: var(--emerald); }
+.step__note--usual .case-icon { color: var(--icon-muted); }
+.step__note--cost .case-icon { color: var(--accent-2); }
 .problem__part--1 .problem__lead { max-width: 30ch; font-size: clamp(1.2rem, 1rem + 0.6vw, 1.45rem); }
 
 /* The problem: the gap in pink, the constraints on sand */
-.problem__part--0 { --card-tint: var(--burgundy); }
-.problem__part--0 h3, .problem__part--0 .problem__lead { color: var(--burgundy); }
-.problem__part--0 h3 .case-icon { background: var(--pink-soft); }
-.problem__part--1 { background: var(--cream-2); }
-.problem__part--1 h3, .problem__part--1 .problem__lead { color: #7a3a1f; }
-.problem__part--1 h3 .case-icon { color: var(--ember); }
-.problem__tags .case-icon { color: var(--ember); }
+.problem__part--0 { --card-tint: var(--accent); }
+.problem__part--0 h3, .problem__part--0 .problem__lead { color: var(--accent); }
+.problem__part--0 h3 .case-icon { background: var(--accent-soft); }
+.problem__part--1 { background: var(--page-alt); }
+.problem__part--1 h3, .problem__part--1 .problem__lead { color: var(--warm-strong); }
+.problem__part--1 h3 .case-icon { color: var(--warm); }
+.problem__tags .case-icon { color: var(--warm); }
 .case-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-.case-details__card { padding: clamp(22px, 3vw, 32px); border-radius: 24px; background: linear-gradient(135deg, #fafafa, #efefef); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04); }
+.case-details__card { padding: clamp(22px, 3vw, 32px); border-radius: 24px; background: linear-gradient(135deg, var(--surface-fade-start), var(--surface-fade-end)); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04); }
 .case-details__card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin: 0; }
-.case-details__card dt { font-size: 0.8rem; color: var(--ink-soft); }
-.case-details__card dd { margin: 4px 0 0; font-size: 1rem; line-height: 1.4; color: var(--ink); }
+.case-details__card dt { font-size: 0.8rem; color: var(--text-soft); }
+.case-details__card dd { margin: 4px 0 0; font-size: 1rem; line-height: 1.4; color: var(--text); }
 .case-details__role p { margin: 0; font-size: 1.1rem; line-height: 1.65; }
-.case-details__link { gap: 10px; margin-top: 24px; border: 0; background: var(--case-solid); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.case-details__link { gap: 10px; margin-top: 24px; border: 0; background: var(--case-solid); color: var(--on-accent); font: inherit; font-weight: 600; cursor: pointer; }
 .case-details__link:hover { background: color-mix(in srgb, var(--case-solid) 82%, #000); }
 .case-details__link:hover .arrow { transform: translateX(4px); }
 .case-details__link:focus-visible { outline-color: var(--case-solid); }
-.case-details__role .case-details__note { max-width: 46ch; margin-top: 14px; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+.case-details__role .case-details__note { max-width: 46ch; margin-top: 14px; font-size: 0.95rem; line-height: 1.5; color: var(--text-soft); }
 .cs-page--arithmetick { --case-solid: #0a5c3e; }
 .cs-page--quiz { --case-solid: #1f20aa; }
 @media (min-width: 821px) {

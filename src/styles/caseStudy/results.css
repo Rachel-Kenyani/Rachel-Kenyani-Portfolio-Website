@@ -1,5 +1,5 @@
 /* --- Testing: road to launch, a watch list, a pending note --- */
-.testing__intro { margin: 12px 0 0; max-width: 60ch; font-size: 1.1rem; line-height: 1.6; color: var(--ink-soft); }
+.testing__intro { margin: 12px 0 0; max-width: 60ch; font-size: 1.1rem; line-height: 1.6; color: var(--text-soft); }
 .testing { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 36px; }
 .road {
   display: grid; grid-template-columns: repeat(3, 1fr);
@@ -7,39 +7,39 @@
 }
 .road::before {
   content: ""; position: absolute; left: 12px; right: 33%; top: 11px;
-  border-top: 3px dotted color-mix(in srgb, var(--emerald) 40%, transparent);
+  border-top: 3px dotted color-mix(in srgb, var(--accent-2) 40%, transparent);
 }
 .road__stop { position: relative; display: flex; flex-direction: column; gap: 2px; padding-top: 34px; }
 .road__pin {
   position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--mint); border: 3px solid color-mix(in srgb, var(--emerald) 35%, transparent);
+  background: var(--accent-2-soft); border: 3px solid color-mix(in srgb, var(--accent-2) 35%, transparent);
 }
-.road__stop--now .road__pin { background: var(--emerald); border-color: var(--emerald); box-shadow: 0 0 0 6px color-mix(in srgb, var(--emerald) 15%, transparent); animation: cs-ping 2.4s var(--ease) infinite; }
-@keyframes cs-ping { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--emerald) 6%, transparent); } }
-.road__stop b { color: var(--emerald); font-size: 1.1rem; }
-.road__stop span { color: var(--ink-soft); font-size: 0.92rem; }
+.road__stop--now .road__pin { background: var(--accent-2); border-color: var(--accent-2); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-2) 15%, transparent); animation: cs-ping 2.4s var(--ease) infinite; }
+@keyframes cs-ping { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent-2) 6%, transparent); } }
+.road__stop b { color: var(--accent-2); font-size: 1.1rem; }
+.road__stop span { color: var(--text-soft); font-size: 0.92rem; }
 .road__stop em {
   align-self: flex-start; margin-top: 6px; padding: 2px 10px; border-radius: 999px;
-  background: var(--emerald); color: #fff; font-style: normal; font-size: 0.8rem; font-weight: 600;
+  background: var(--accent-2); color: var(--on-accent); font-style: normal; font-size: 0.8rem; font-weight: 600;
 }
 .road__stop--later { opacity: 0.7; }
 .watch { padding: clamp(22px, 3vw, 32px); border-radius: var(--card-radius-lg); }
-.watch h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; font-size: 1.1rem; color: var(--emerald); }
+.watch h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; font-size: 1.1rem; color: var(--accent-2); }
 .watch ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin: 0; padding: 0; list-style: none; counter-reset: watch; }
 .watch ul:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .watch li {
   counter-increment: watch; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start;
-  color: var(--ink); line-height: 1.5;
+  color: var(--text); line-height: 1.5;
 }
 .watch li::before {
   content: counter(watch); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-  background: var(--mint); color: var(--emerald); font-weight: 700; font-size: 0.85rem;
+  background: var(--accent-2-soft); color: var(--accent-2); font-weight: 700; font-size: 0.85rem;
 }
 .watch li::first-letter { text-transform: uppercase; }
 @media (max-width: 760px) {
   .watch ul, .watch ul:has(> :nth-child(4)) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .road { grid-template-columns: 1fr; gap: 18px; }
-  .road::before { left: 11px; right: auto; top: 12px; bottom: 12px; border-top: 0; border-left: 3px dotted color-mix(in srgb, var(--emerald) 40%, transparent); }
+  .road::before { left: 11px; right: auto; top: 12px; bottom: 12px; border-top: 0; border-left: 3px dotted color-mix(in srgb, var(--accent-2) 40%, transparent); }
   .road__stop { padding: 0 0 0 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -50,8 +50,8 @@
 .cs-page--mint :is(.prose, .built) > :is(.problem, .build, .testing, div) { max-width: none; }
 
 /* Testing: watch list in pink, pending note on sand */
-.watch { --card-tint: var(--burgundy); }
-.watch h3 { color: var(--burgundy); }
-.watch li::before { background: var(--pink-soft); color: var(--burgundy); }
-.cs-page--quiz .road__pin { background: #ffedfe; border-color: color-mix(in srgb, #a80080 40%, transparent); }
-.cs-page--quiz .road__stop--now .road__pin { background: #1f20aa; border-color: #1f20aa; }
+.watch { --card-tint: var(--accent); }
+.watch h3 { color: var(--accent); }
+.watch li::before { background: var(--accent-soft); color: var(--accent); }
+.cs-page--quiz .road__pin { background: var(--rk-warm-soft); border-color: color-mix(in srgb, var(--rk-warm) 40%, transparent); }
+.cs-page--quiz .road__stop--now .road__pin { background: var(--rk-cool); border-color: var(--rk-cool); }

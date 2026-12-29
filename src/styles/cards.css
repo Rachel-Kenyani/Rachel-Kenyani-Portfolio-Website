@@ -7,7 +7,7 @@
 .card {
   position: relative;
   border-radius: var(--card-radius);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--card-tint) 12%, transparent);
   box-shadow: 0 16px 30px -24px var(--card-shade);
   transition:
@@ -70,12 +70,12 @@
 .card__icon path { stroke-dasharray: 120; stroke-dashoffset: 0; }
 .card--flood :is(h3, h4, p) { transition: color var(--dur) var(--ease) 0.1s; }
 .card--flood:hover .card__icon {
-  background: rgba(255, 255, 255, 0.14); stroke: #fff; transform: rotate(-8deg) scale(1.08);
+  background: color-mix(in srgb, var(--on-accent) 14%, transparent); stroke: var(--on-accent); transform: rotate(-8deg) scale(1.08);
 }
 .card--flood:hover .card__icon path { animation: card-draw 0.9s var(--ease) both; }
-.card--flood:hover :is(h3, h4) { color: #fff; }
-.card--flood:hover p { color: rgba(255, 255, 255, 0.82); }
-.card--flood:hover .card__index { color: var(--pink); transform: translateY(-2px); }
+.card--flood:hover :is(h3, h4) { color: var(--on-accent); }
+.card--flood:hover p { color: color-mix(in srgb, var(--on-accent) 82%, transparent); }
+.card--flood:hover .card__index { color: var(--accent-mid); transform: translateY(-2px); }
 @keyframes card-draw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .card { --card-lift: 0px; }

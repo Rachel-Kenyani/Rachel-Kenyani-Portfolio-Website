@@ -1,5 +1,5 @@
 .approach {
-  background: var(--green-soft);
+  background: var(--accent-3-soft);
 }
 .approach {
   color: var(--cream);
@@ -39,9 +39,9 @@
   width: 92px;
   height: 92px;
   border-radius: 50%;
-  background: var(--sand);
-  color: var(--emerald);
-  box-shadow: 0 0 0 8px var(--emerald), 0 14px 28px rgba(0, 0, 0, 0.25);
+  background: var(--warm-soft);
+  color: var(--accent-2);
+  box-shadow: 0 0 0 8px var(--accent-2), 0 14px 28px rgba(0, 0, 0, 0.25);
   transition: transform 0.4s var(--ease), background 0.4s var(--ease);
 }
 .thread__art svg {
@@ -50,7 +50,7 @@
 }
 .thread__step:hover .thread__art {
   transform: translateY(-4px) rotate(-6deg);
-  background: var(--pink);
+  background: var(--accent-mid);
 }
 .thread__num {
   position: absolute;
@@ -61,7 +61,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--burgundy);
+  background: var(--accent);
   color: var(--cream);
   font-size: 0.8rem;
   font-weight: 700;
@@ -85,14 +85,14 @@
   padding: clamp(20px, 3vh, 28px) clamp(20px, 3vw, 32px);
   border: 3px dashed rgba(246, 220, 192, 0.55);
   border-radius: 999px;
-  background: var(--emerald-deep);
+  background: var(--accent-2-strong);
 }
 .thread__art--small {
   flex: none;
   width: 72px;
   height: 72px;
   background: var(--emerald-bright);
-  color: var(--emerald-deep);
+  color: var(--accent-2-strong);
   box-shadow: none;
 }
 .thread__art--small svg {
@@ -138,8 +138,8 @@
 
 /* Accessibility strip: calmer badge so the icon reads clearly */
 .thread__art--small {
-  background: var(--sand);
-  color: var(--emerald-deep);
+  background: var(--warm-soft);
+  color: var(--accent-2-strong);
 }
 .thread__through p + p {
   margin-top: 6px;
@@ -148,24 +148,24 @@
   font-weight: 600;
   color: var(--emerald-bright) !important;
 }
-.approach, .approach .section-head h2 { color: var(--ink); }
-.approach .section-head p { color: var(--ink-soft); }
+.approach, .approach .section-head h2 { color: var(--text); }
+.approach .section-head p { color: var(--text-soft); }
 .thread::before { border-top-color: rgba(0, 61, 43, 0.35); }
 .thread__art {
-  background: #fff;
-  color: var(--emerald);
-  box-shadow: 0 0 0 8px var(--mint), 0 10px 22px rgba(0, 61, 43, 0.14);
+  background: var(--surface);
+  color: var(--accent-2);
+  box-shadow: 0 0 0 8px var(--accent-2-soft), 0 10px 22px rgba(0, 61, 43, 0.14);
 }
-.thread__step h3 { color: var(--emerald); }
-.thread__step p { color: var(--ink-soft); }
+.thread__step h3 { color: var(--accent-2); }
+.thread__step p { color: var(--text-soft); }
 .thread__through {
-  background: var(--mint-deep);
-  border-color: rgba(0, 61, 43, 0.3);
+  background: var(--accent-2-mid);
+  border-color: color-mix(in srgb, var(--accent-2) 30%, transparent);
 }
-.thread__art--small { background: #fff; color: var(--emerald); }
-.thread__through h3 { color: var(--emerald); }
-.thread__through p { color: var(--ink-soft); }
-.thread__try { color: var(--emerald) !important; }
+.thread__art--small { background: var(--surface); color: var(--accent-2); }
+.thread__through h3 { color: var(--accent-2); }
+.thread__through p { color: var(--text-soft); }
+.thread__try { color: var(--accent-2) !important; }
 
 /* How I design: very faint texture, in emerald, revealed around the pointer like the other sections */
 .approach { position: relative; isolation: isolate; }
@@ -273,31 +273,31 @@
 }
 
 /* Journey icon hover: deep emerald with white icon */
-.thread__step:hover .thread__art { background: #003d2b; color: #fff; }
-.approach, .skills { --card-tint: var(--emerald); --card-shade: rgba(0, 61, 43, 0.5); }
+.thread__step:hover .thread__art { background: var(--accent-2); color: var(--on-accent); }
+.approach, .skills { --card-tint: var(--accent-2); --card-shade: rgba(0, 61, 43, 0.5); }
 
 /* Accessibility strip, accessible edition: solid emerald, readable measure, real button */
 .thread__through {
   border: 0;
   border-radius: var(--card-radius-lg);
-  background: var(--emerald);
+  background: var(--accent-2);
   padding: clamp(24px, 3vw, 36px) clamp(24px, 3.5vw, 44px);
   align-items: flex-start;
 }
 .thread__through > div { max-width: 62ch; }
-.thread__through h3 { color: #fff; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); }
-.thread__through p { color: #fff; opacity: 1; font-size: 1rem; line-height: 1.6; }
-.thread__art--small { background: #fff; color: var(--emerald); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16); }
+.thread__through h3 { color: var(--on-accent); font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); }
+.thread__through p { color: var(--on-accent); opacity: 1; font-size: 1rem; line-height: 1.6; }
+.thread__art--small { background: var(--surface); color: var(--accent-2); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16); }
 .thread__try {
   display: inline-flex; align-items: center; gap: 8px;
   margin-top: 16px; padding: 10px 18px;
-  border: 2px solid #fff; border-radius: 999px;
-  background: transparent; color: #fff !important;
+  border: 2px solid var(--on-accent); border-radius: 999px;
+  background: transparent; color: var(--on-accent) !important;
   font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer;
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.thread__try:hover { background: #fff; color: var(--emerald) !important; }
-.thread__try:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.thread__try:hover { background: var(--surface); color: var(--accent-2) !important; }
+.thread__try:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 3px; }
 @media (max-width: 640px) {
   .thread__through { flex-direction: column; }
 }

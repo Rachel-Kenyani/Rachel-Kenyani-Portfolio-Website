@@ -29,8 +29,8 @@ html {
 }
 body {
   margin: 0;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--page);
+  color: var(--text);
   font-family: var(--font);
   font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   line-height: 1.6;
@@ -60,7 +60,7 @@ a {
   color: inherit;
 }
 :focus-visible {
-  outline: 3px solid var(--burgundy);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 12px;
 }
@@ -71,8 +71,8 @@ a {
   z-index: 20;
   padding: 10px 18px;
   border-radius: 999px;
-  background: var(--burgundy);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   text-decoration: none;
 }
 .skip-link:focus {
@@ -107,18 +107,18 @@ main > section,
   transform: translateY(-2px);
 }
 .btn--primary {
-  background: var(--burgundy);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .btn--primary:hover {
-  background: var(--burgundy-deep);
+  background: var(--accent-strong);
 }
 .btn--soft {
-  background: var(--pink-soft);
-  color: var(--burgundy-deep);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 .btn--soft:hover {
-  background: var(--pink);
+  background: var(--accent-mid);
 }
 
 /* Section heads */
@@ -133,13 +133,13 @@ main > section,
 }
 .section-head p {
   margin-top: 12px;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: 1.1rem;
 }
 .summary {
   padding: clamp(28px, 4vw, 44px);
   border-radius: var(--round);
-  background: #fff;
+  background: var(--surface);
 }
 .summary dl {
   display: grid;
@@ -149,7 +149,7 @@ main > section,
 }
 .summary dt {
   font-size: 0.85rem;
-  color: var(--ink-soft);
+  color: var(--text-soft);
 }
 .summary dd {
   margin: 4px 0 0;
@@ -423,7 +423,7 @@ html[data-links="underline"] a {
   --card-radius-sm: 16px;
   --card-radius-lg: 28px;
   --card-pad: clamp(20px, 1.8vw, 24px);
-  --card-tint: var(--burgundy);
+  --card-tint: var(--accent);
   --card-shade: rgba(60, 20, 30, 0.55);
   --card-lift: -6px;
   --dur-fast: 0.25s;
@@ -436,12 +436,12 @@ html[data-links="underline"] a {
    Case study, mint theme (ArithmeTick): one pastel green ground, calm hero,
    woven texture, white cards from the card system, pastel footer
    ========================================================================== */
-html[data-page="mint"], html[data-page="mint"] body { background: var(--mint); }
+html[data-page="mint"], html[data-page="mint"] body { background: var(--accent-2-soft); }
 .cs-page--mint {
-  --card-tint: var(--emerald);
+  --card-tint: var(--accent-2);
   --card-shade: rgba(0, 61, 43, 0.45);
-  background: var(--mint);
-  color: var(--ink);
+  background: var(--accent-2-soft);
+  color: var(--text);
 }
 .steps__screen {
   grid-area: 1 / 1;
@@ -453,7 +453,7 @@ html[data-page="mint"], html[data-page="mint"] body { background: var(--mint); }
 }
 
 /* ArithmeTick: pastel green hero only; the reading part of the page is white */
-html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background: #fff; }
+html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background: var(--surface); }
 .cs-page--mint .cs-hero h1,
 .cs-page--mint .cs-hero .karibu__nav,
 .cs-page--mint .cs-hero .karibu__mark { color: var(--burgundy-deep); }
@@ -461,7 +461,7 @@ html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background
 /* ==========================================================================
    Case study top: white page, centred title, bento of tiles, then details
    ========================================================================== */
-html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background: #fff; }
+html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background: var(--surface); }
 @media (max-width: 860px) {
   html { scroll-padding-top: 5rem; }
 }

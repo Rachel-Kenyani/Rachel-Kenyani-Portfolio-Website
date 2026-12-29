@@ -134,39 +134,39 @@
 
 /* Footer on the mint page: pastel green, same layout and cowries */
 .tuongee.tuongee--mint {
-  background: var(--mint-deep); color: var(--ink);
-  border-top: 2px dashed color-mix(in srgb, var(--emerald) 30%, transparent);
+  background: var(--accent-2-mid); color: var(--text);
+  border-top: 2px dashed color-mix(in srgb, var(--accent-2) 30%, transparent);
 }
-.tuongee--mint h2, .tuongee--mint .tuongee__next { color: var(--emerald); }
-.tuongee--mint .tuongee__inner > p:first-of-type, .tuongee--mint .tuongee__small { color: var(--ink-soft); }
+.tuongee--mint h2, .tuongee--mint .tuongee__next { color: var(--accent-2); }
+.tuongee--mint .tuongee__inner > p:first-of-type, .tuongee--mint .tuongee__small { color: var(--text-soft); }
 .tuongee--mint .tuongee__links a {
-  background: rgba(255, 255, 255, 0.6); border-color: color-mix(in srgb, var(--emerald) 30%, transparent); color: var(--emerald);
+  background: color-mix(in srgb, var(--surface) 60%, transparent); border-color: color-mix(in srgb, var(--accent-2) 30%, transparent); color: var(--accent-2);
 }
-.tuongee--mint .tuongee__links a:hover { background: var(--emerald); border-color: var(--emerald); color: #fff; }
-.tuongee--mint .copy-email { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.tuongee--mint .tuongee__links a:hover { background: var(--accent-2); border-color: var(--accent-2); color: var(--on-accent); }
+.tuongee--mint .copy-email { background: var(--accent-2); border-color: var(--accent-2); color: var(--on-accent); }
 .tuongee--mint .copy-email:hover { background: #00543b; }
 .tuongee--mint .tuongee__cowrie { filter: drop-shadow(0 14px 18px rgba(0, 61, 43, 0.3)); }
-.tuongee--mint :is(a, button):focus-visible { outline-color: var(--emerald); }
+.tuongee--mint :is(a, button):focus-visible { outline-color: var(--accent-2); }
 
 /* Footer: solid pink with burgundy, like the home page's pink scenes */
-.tuongee.tuongee--mint { background: var(--pink); border-top: 0; --card-tint: var(--burgundy); }
-.tuongee--mint h2, .tuongee--mint .tuongee__next { color: var(--burgundy-deep); }
-.tuongee--mint .tuongee__inner > p:first-of-type, .tuongee--mint .tuongee__small { color: #4a2a31; }
-.tuongee--mint .tuongee__links a { background: rgba(255, 255, 255, 0.55); border-color: rgba(122, 30, 51, 0.3); color: var(--burgundy-deep); }
-.tuongee--mint .tuongee__links a:hover { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-.tuongee--mint .copy-email { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-.tuongee--mint .copy-email:hover { background: var(--burgundy-deep); }
+.tuongee.tuongee--mint { background: var(--accent-mid); border-top: 0; --card-tint: var(--accent); }
+.tuongee--mint h2, .tuongee--mint .tuongee__next { color: var(--accent-strong); }
+.tuongee--mint .tuongee__inner > p:first-of-type, .tuongee--mint .tuongee__small { color: var(--text-on-pink); }
+.tuongee--mint .tuongee__links a { background: color-mix(in srgb, var(--surface) 55%, transparent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent-strong); }
+.tuongee--mint .tuongee__links a:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tuongee--mint .copy-email { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tuongee--mint .copy-email:hover { background: var(--accent-strong); }
 .tuongee--mint .tuongee__cowrie { filter: drop-shadow(0 14px 18px rgba(92, 20, 38, 0.3)); }
-.tuongee--mint :is(a, button):focus-visible { outline-color: var(--burgundy); }
+.tuongee--mint :is(a, button):focus-visible { outline-color: var(--accent); }
 .cs-page--mint .tuongee::before {
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%237A1E33' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23B8452B'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
 }
 .tuongee.tuongee--mint { background: var(--app-purple); --card-tint: var(--app-sun); }
-.tuongee--mint h2 { color: #fff; }
+.tuongee--mint h2 { color: var(--on-accent); }
 .tuongee--mint .tuongee__next { color: var(--app-sun); }
 .tuongee--mint .tuongee__inner > p:first-of-type, .tuongee--mint .tuongee__small { color: var(--app-purple-100); }
-.tuongee--mint .tuongee__links a { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.45); color: #fff; }
-.tuongee--mint .tuongee__links a:hover { background: #fff; border-color: #fff; color: var(--app-ink); }
+.tuongee--mint .tuongee__links a { background: color-mix(in srgb, var(--surface) 8%, transparent); border-color: color-mix(in srgb, var(--on-accent) 45%, transparent); color: var(--on-accent); }
+.tuongee--mint .tuongee__links a:hover { background: var(--surface); border-color: var(--on-accent); color: var(--app-ink); }
 .tuongee--mint .copy-email { background: var(--app-sun); border-color: var(--app-sun); color: var(--app-ink); }
 .tuongee--mint .copy-email:hover { background: #ffe58a; }
 .tuongee--mint .tuongee__cowrie { filter: drop-shadow(0 18px 24px rgba(20, 5, 45, 0.55)); }
@@ -177,15 +177,15 @@
 }
 
 /* Case study footer back to solid pink with burgundy */
-.tuongee.tuongee--mint { background: var(--pink); --card-tint: var(--burgundy); }
-.tuongee--mint h2, .tuongee--mint .tuongee__next { color: var(--burgundy-deep); }
-.tuongee--mint .tuongee__inner > p:first-of-type, .tuongee--mint .tuongee__small { color: #4a2a31; }
-.tuongee--mint .tuongee__links a { background: rgba(255, 255, 255, 0.55); border-color: rgba(122, 30, 51, 0.3); color: var(--burgundy-deep); }
-.tuongee--mint .tuongee__links a:hover { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-.tuongee--mint .copy-email { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-.tuongee--mint .copy-email:hover { background: var(--burgundy-deep); }
+.tuongee.tuongee--mint { background: var(--accent-mid); --card-tint: var(--accent); }
+.tuongee--mint h2, .tuongee--mint .tuongee__next { color: var(--accent-strong); }
+.tuongee--mint .tuongee__inner > p:first-of-type, .tuongee--mint .tuongee__small { color: var(--text-on-pink); }
+.tuongee--mint .tuongee__links a { background: color-mix(in srgb, var(--surface) 55%, transparent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent-strong); }
+.tuongee--mint .tuongee__links a:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tuongee--mint .copy-email { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tuongee--mint .copy-email:hover { background: var(--accent-strong); }
 .tuongee--mint .tuongee__cowrie { filter: drop-shadow(0 14px 18px rgba(92, 20, 38, 0.3)); }
-.tuongee--mint :is(a, button):focus-visible { outline-color: var(--burgundy); }
+.tuongee--mint :is(a, button):focus-visible { outline-color: var(--accent); }
 .cs-page--mint .tuongee::before {
   mix-blend-mode: multiply; opacity: 0.12;
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%237A1E33' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23B8452B'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");

@@ -2,13 +2,13 @@
 
 .work-card {
   position: relative; display: grid; overflow: hidden;
-  border-radius: clamp(24px, 3vw, 36px); background: var(--card-tint); color: var(--ink);
+  border-radius: clamp(24px, 3vw, 36px); background: var(--card-tint); color: var(--text);
 }
 .work-card--arithmetick { --card-tint: #d4eeea; --card-solid: #0a5c3e; }
 .work-card--quiz-night-drama { --card-tint: #e0e0f3; --card-solid: #1f20aa; }
 
 .work-card__text { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 7cqi, 32px); }
-.work-card__category { font-size: 0.95rem; color: var(--ink-soft); }
+.work-card__category { font-size: 0.95rem; color: var(--text-soft); }
 .work-card h3 { margin-top: 6px; font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.7rem); }
 .work-card__summary { max-width: 34ch; margin-top: 14px; font-size: 1.08rem; line-height: 1.5; }
 
@@ -18,10 +18,10 @@
 }
 .work-card__figures { padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--card-solid) 22%, transparent); list-style: none; }
 .work-card__figures strong { display: block; color: var(--card-solid); margin-bottom: 4px; font-size: clamp(1.7rem, 1.4rem + 1vw, 2.2rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
-.work-card__facts dt { color: var(--ink-soft); }
+.work-card__facts dt { color: var(--text-soft); }
 .work-card__facts dd { margin: 2px 0 0; }
 
-.work-card__link { gap: 10px; margin-top: 28px; background: var(--card-solid); color: #fff; }
+.work-card__link { gap: 10px; margin-top: 28px; background: var(--card-solid); color: var(--on-accent); }
 .work-card__link:hover { transform: none; }
 .work-card__link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
 .work-card__link:focus-visible { outline-color: var(--card-solid); }

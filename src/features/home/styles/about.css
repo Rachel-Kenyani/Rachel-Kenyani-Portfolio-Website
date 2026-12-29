@@ -29,14 +29,14 @@
   font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
   font-weight: 500;
   line-height: 1.4;
-  color: var(--burgundy);
+  color: var(--accent);
 }
 .about__text p + p {
   margin-top: 12px;
 }
 .about__text p:not(.about__lead) {
   max-width: 62ch;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: 1.02rem;
   line-height: 1.6;
 }
@@ -51,7 +51,7 @@
 
 /* Colour for every slide */
 .about {
-  background: var(--pink-soft);
+  background: var(--accent-soft);
 }
 
 /* ===== Round 5: numbers, approach, experience rows, skills ===== */
@@ -61,7 +61,7 @@
   gap: 24px;
   margin: 28px 0 0;
   padding-top: 22px;
-  border-top: 1px solid rgba(122, 30, 51, 0.18);
+  border-top: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
 }
 .numbers div {
   min-width: 0;
@@ -71,11 +71,11 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: var(--burgundy);
+  color: var(--accent);
 }
 .numbers dd {
   margin: 6px 0 0;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: 0.92rem;
   line-height: 1.4;
 }
@@ -101,7 +101,7 @@
   inset: 13%;
   width: 74%;
   height: 74%;
-  box-shadow: 0 0 0 6px var(--pink-soft);
+  box-shadow: 0 0 0 6px var(--accent-soft);
 }
 
 /* About: the texture's pink beads turn white so they read on the pink background */
@@ -130,8 +130,8 @@
   height: 30px;
   border-radius: 3px 0 0 3px;
   background:
-    repeating-linear-gradient(90deg, var(--burgundy) 0 1.5px, transparent 1.5px 50px) 0 0 / 100% 14px no-repeat,
-    repeating-linear-gradient(90deg, var(--burgundy) 0 1px, transparent 1px 10px) 0 0 / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, var(--accent) 0 1.5px, transparent 1.5px 50px) 0 0 / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 10px) 0 0 / 100% 7px no-repeat,
     #f3d38a;
   box-shadow: 0 6px 14px rgba(122, 30, 51, 0.12);
   rotate: -0.6deg;
@@ -150,7 +150,7 @@
 .numbers--tape div {
   position: relative;
   padding-left: 16px;
-  border-left: 2px solid var(--burgundy);
+  border-left: 2px solid var(--accent);
 }
 .numbers--tape div::before {
   content: "";
@@ -159,7 +159,7 @@
   left: -2px;
   width: 2px;
   height: 24px;
-  background: var(--burgundy);
+  background: var(--accent);
 }
 .numbers--tape div::after {
   content: "";
@@ -169,7 +169,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--burgundy);
+  background: var(--accent);
   box-shadow: 0 0 0 3px #f3d38a;
 }
 @media (max-height: 820px) and (min-width: 861px) {
@@ -179,20 +179,20 @@ html[data-contrast="high"] .about,
 html[data-contrast="high"] .xp,
 html[data-contrast="high"] .work2,
 html[data-contrast="high"] .skills {
-  color: #000;
+  color: var(--text-max);
 }
 
 /* About: industries set large, Lilit-style band under the tape */
 .industries {
   margin-top: 28px;
   padding-top: 18px;
-  border-top: 1px solid rgba(122, 30, 51, 0.22);
+  border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .industries__label {
   margin: 0 0 10px;
   font-size: 0.8rem; font-weight: 700;
   letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--burgundy);
+  color: var(--accent);
 }
 .industries__list {
   display: flex; flex-wrap: wrap; align-items: baseline;
@@ -202,14 +202,14 @@ html[data-contrast="high"] .skills {
   font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem);
   font-weight: 800; line-height: 1.1;
   letter-spacing: -0.03em;
-  color: var(--ink);
+  color: var(--text);
 }
 .industries__list li + li::before {
   content: "";
   display: inline-block;
   width: 0.28em; height: 0.28em; margin: 0 0.45em;
   vertical-align: middle;
-  background: var(--pink);
+  background: var(--accent-mid);
   transform: rotate(45deg);
 }
 .about > .industries {

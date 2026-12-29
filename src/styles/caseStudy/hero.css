@@ -1,7 +1,7 @@
 .case-top--arithmetick { --top-tint: #dcefe3; --top-solid: #0a5c3e; }
 .case-top--quiz { --top-tint: #e0e0f3; --top-solid: #1f20aa; --frame: #1c1a2b; }
 .case-top__status { margin-top: 22px; font-weight: 600; color: var(--top-solid); }
-.case-top__status span { margin-right: 8px; font-weight: 400; color: var(--ink-soft); }
+.case-top__status span { margin-right: 8px; font-weight: 400; color: var(--text-soft); }
 
 .case-top__stage {
   position: relative; overflow: hidden; aspect-ratio: 1 / 1.05;
@@ -37,4 +37,4 @@
   .case-top--quiz .phone { right: 5%; width: 17%; transform: translateY(8%); }
 }
 
-.cs-page--quiz #journey :is(h2, .case-top__accent) { color: #1f20aa; }
+.cs-page--quiz #journey :is(h2, .case-top__accent) { color: var(--rk-cool); }

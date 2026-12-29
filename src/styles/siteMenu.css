@@ -236,14 +236,14 @@ html[data-font="readable"] .menu__links {
 .menu__strand--2 img, .menu__strand--3 img { width: 52px; height: 52px; bottom: -32px; }
 
 /* Nav on a light ground */
-.cs-page--mint .karibu__nav, .cs-page--mint .karibu__mark { color: var(--emerald); }
-.cs-page--mint .menu-btn__icon { background: var(--emerald); }
-.cs-page--mint .menu-btn__icon i { background: var(--mint); }
-.cs-page--mint .cs-hero .karibu__nav, .cs-page--mint .cs-hero .karibu__mark { color: #fff; }
+.cs-page--mint .karibu__nav, .cs-page--mint .karibu__mark { color: var(--accent-2); }
+.cs-page--mint .menu-btn__icon { background: var(--accent-2); }
+.cs-page--mint .menu-btn__icon i { background: var(--accent-2-soft); }
+.cs-page--mint .cs-hero .karibu__nav, .cs-page--mint .cs-hero .karibu__mark { color: var(--on-accent); }
 .cs-page--mint .cs-hero .menu-btn__icon { background: var(--app-sun); }
 .cs-page--mint .cs-hero .menu-btn__icon i { background: var(--app-ink); }
-.cs-page--mint .cs-hero .menu-btn__icon { background: var(--burgundy); }
-.cs-page--mint .cs-hero .menu-btn__icon i { background: #fff; }
+.cs-page--mint .cs-hero .menu-btn__icon { background: var(--accent); }
+.cs-page--mint .cs-hero .menu-btn__icon i { background: var(--surface); }
 
 /* Nav: résumé link beside Accessibility and Menu */
 .nav-resume {
@@ -256,10 +256,10 @@ html[data-font="readable"] .menu__links {
 @media (max-width: 600px) {
   .nav-actions .nav-resume { font-size: 0.78rem; letter-spacing: 0.08em; padding: 0 2px; }
 }
-.case-top .karibu__nav { color: var(--burgundy-deep); }
-.case-top .karibu__mark { color: var(--burgundy-deep); }
-.case-top .menu-btn__icon { background: var(--burgundy); }
-.case-top .menu-btn__icon i { background: #fff; }
+.case-top .karibu__nav { color: var(--accent-strong); }
+.case-top .karibu__mark { color: var(--accent-strong); }
+.case-top .menu-btn__icon { background: var(--accent); }
+.case-top .menu-btn__icon i { background: var(--surface); }
 
 /* Navbar stays on one line: name left, actions right */
 @media (min-width: 761px) {
@@ -269,10 +269,10 @@ html[data-font="readable"] .menu__links {
 
 /* Project pages: sticky white navbar */
 .case-top .karibu__nav--fixed {
-  background-color: rgba(255, 255, 255, 0.88); color: var(--burgundy-deep);
+  background-color: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--accent-strong);
   box-shadow: 0 1px 0 rgba(31, 23, 25, 0.06);
 }
-.case-top .karibu__nav--fixed .karibu__mark { color: var(--burgundy-deep); }
+.case-top .karibu__nav--fixed .karibu__mark { color: var(--accent-strong); }
 
 /* Navbar: direct links on desktop, the full menu on smaller screens */
 .nav-links { display: none; align-items: center; gap: clamp(14px, 2vw, 28px); margin: 0; padding: 0; list-style: none; }

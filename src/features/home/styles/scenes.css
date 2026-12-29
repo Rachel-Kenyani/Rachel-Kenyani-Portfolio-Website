@@ -16,11 +16,11 @@
   transition: background-color 0.5s var(--ease);
 }
 html[data-scene="night"] { --scene-bg: var(--night); }
-html[data-scene="pink"] { --scene-bg: var(--pink-soft); }
-html[data-scene="green"] { --scene-bg: var(--green-soft); }
-html[data-scene="cream"] { --scene-bg: var(--cream); }
-html[data-scene="sand"] { --scene-bg: var(--sand); }
-html[data-scene="cream2"] { --scene-bg: var(--cream-2); }
+html[data-scene="pink"] { --scene-bg: var(--accent-soft); }
+html[data-scene="green"] { --scene-bg: var(--accent-3-soft); }
+html[data-scene="cream"] { --scene-bg: var(--page); }
+html[data-scene="sand"] { --scene-bg: var(--warm-soft); }
+html[data-scene="cream2"] { --scene-bg: var(--page-alt); }
 html[data-scene="burgundy"] { --scene-bg: var(--burgundy); }
 html[data-scene="foot"] { --scene-bg: #3a1820; }
 .home > section,
@@ -41,13 +41,13 @@ html[data-scene="hero"] .karibu__nav--fixed {
   background-color: transparent;
 }
 html:is([data-scene="pink"], [data-scene="green"], [data-scene="cream"], [data-scene="sand"], [data-scene="cream2"]) .karibu__nav--fixed {
-  color: var(--burgundy);
+  color: var(--accent);
 }
 html:is([data-scene="pink"], [data-scene="green"], [data-scene="cream"], [data-scene="sand"], [data-scene="cream2"]) .karibu__nav--fixed .menu-btn__icon {
-  background: var(--burgundy);
+  background: var(--accent);
 }
 html:is([data-scene="pink"], [data-scene="green"], [data-scene="cream"], [data-scene="sand"], [data-scene="cream2"]) .karibu__nav--fixed .menu-btn__icon i {
-  background: var(--cream);
+  background: var(--page);
 }
 .home > section {
   padding-top: max(96px, 10vh);
@@ -64,7 +64,7 @@ html[data-scene="emerald"] { --scene-bg: var(--emerald); }
   background:
     radial-gradient(70% 60% at 12% 0%, rgba(255, 255, 255, 0.1), transparent 70%),
     radial-gradient(80% 70% at 100% 100%, rgba(0, 0, 0, 0.1), transparent 70%),
-    linear-gradient(118deg, transparent 32%, rgba(255, 255, 255, 0.06) 44%, transparent 52%, rgba(255, 255, 255, 0.04) 64%, transparent 74%);
+    linear-gradient(118deg, transparent 32%, color-mix(in srgb, var(--surface) 6%, transparent) 44%, transparent 52%, color-mix(in srgb, var(--surface) 4%, transparent) 64%, transparent 74%);
 }
 
 /* Emerald gets its own deep jewel glow */
@@ -86,10 +86,10 @@ html[data-scene="emerald"] .home-bg::before {
 html[data-scene="emerald"] .home-bg::after {
   opacity: 0.35;
 }
-html[data-scene="green"] { --scene-bg: var(--mint); }
+html[data-scene="green"] { --scene-bg: var(--accent-2-soft); }
 
 /* ===== Selected Work, round 2: white section, white cards, media on its own panel ===== */
-html[data-scene="sand"] { --scene-bg: #ffffff; }
+html[data-scene="sand"] { --scene-bg: var(--surface); }
 .words .section-head { text-align: center; margin-inline: auto; }
 
 /* ===== Tighter rhythm between sections ===== */

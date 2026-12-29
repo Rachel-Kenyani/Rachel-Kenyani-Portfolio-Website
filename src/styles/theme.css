@@ -1,0 +1,45 @@
+:root {
+  --page: var(--cream);
+  --page-alt: var(--cream-2);
+  --surface: #fff;
+  --surface-quiet: #f6f4f1;
+  --surface-hover: #faf8f5;
+  --surface-cool: #f4f6f5;
+  --surface-media: #eef7f3;
+  --surface-fade-start: #fafafa;
+  --surface-fade-end: #efefef;
+
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --text-muted: #6d5d61;
+  --text-max: #000;
+  --text-on-pink: #4a2a31;
+  --placeholder: #7d6d71;
+  --icon-muted: #9a8a8e;
+  --control-off: #cdbfc2;
+  --error: #a1122f;
+  --success: #0a7a4f;
+
+  --accent: var(--burgundy);
+  --accent-strong: var(--burgundy-deep);
+  --accent-mid: var(--pink);
+  --accent-soft: var(--pink-soft);
+  --on-accent: #fff;
+
+  --accent-2: var(--emerald);
+  --accent-2-strong: var(--emerald-deep);
+  --accent-2-mid: var(--mint-deep);
+  --accent-2-soft: var(--mint);
+
+  --accent-3: var(--green);
+  --accent-3-soft: var(--green-soft);
+
+  --warm: var(--ember);
+  --warm-strong: #7a3a1f;
+  --warm-soft: var(--sand);
+  --lilac: #5a3596;
+  --lilac-mid: #ece4f8;
+  --lilac-soft: #efe8fa;
+  --sun: #7a5600;
+  --sun-soft: #fff2c2;
+}

@@ -34,7 +34,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--pink);
+  background: var(--accent-mid);
 }
 .phone--tablet {
   aspect-ratio: 5 / 8;
@@ -51,23 +51,23 @@
   padding-inline: max(var(--pad), calc((100% - var(--max)) / 2));
 }
 .cs-band--sand {
-  background: var(--sand);
+  background: var(--warm-soft);
 }
 .cs-band--cream {
-  background: var(--cream);
+  background: var(--page);
 }
 .cs-band--pink-soft {
-  background: var(--pink-soft);
+  background: var(--accent-soft);
 }
 .cs-band--green-soft {
-  background: var(--green-soft);
+  background: var(--accent-3-soft);
 }
 .cs-band--green {
-  background: var(--green);
+  background: var(--accent-3);
   color: var(--sand);
 }
 .cs-band--burgundy {
-  background: var(--burgundy);
+  background: var(--accent);
   color: var(--sand);
 }
 .cs-band--green h2,
@@ -79,25 +79,25 @@
   color: rgba(246, 220, 192, 0.9);
 }
 .cs-band--burgundy li::before {
-  background: var(--pink);
+  background: var(--accent-mid);
 }
 .cs .prose__body blockquote,
 .cs .prose__body aside {
-  color: var(--ink);
+  color: var(--text);
 }
 
 /* Bands: no colour of their own, the page is one ground */
 .cs-page--mint .cs > section.cs-band {
-  background: transparent; color: var(--ink);
+  background: transparent; color: var(--text);
   padding-block: clamp(40px, 5vw, 72px);
 }
-.cs-page--mint .cs h2 { color: var(--emerald); }
+.cs-page--mint .cs h2 { color: var(--accent-2); }
 
 /* Prose sections sit in white panels with a readable measure */
 .cs-page--mint .panel {
   max-width: none; padding: clamp(28px, 4vw, 48px);
-  border-radius: var(--card-radius-lg); background: #fff;
-  border: 1px solid color-mix(in srgb, var(--emerald) 12%, transparent);
+  border-radius: var(--card-radius-lg); background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 12%, transparent);
   box-shadow: 0 16px 30px -24px var(--card-shade);
 }
 .cs-page--mint .panel > :not(h2) { max-width: 62ch; }
@@ -128,21 +128,21 @@ html[data-page="mint"] .up__label { background: var(--emerald); }
   }
   .cs--toc > section.cs-band, .cs-page--mint .cs--toc > section.cs-band { padding-left: max(284px, calc((100% - var(--max)) / 2)); }
 }
-.cs-page--quiz { --rk-cool: #1f20aa; --rk-cool-2: #6a48e0; --rk-cool-soft: #e0e0f3; --rk-warm: #a80080; --rk-warm-2: #ff7ef6; --rk-warm-soft: #ffedfe; }
+.cs-page--quiz { --rk-cool: #1f20aa; --rk-cool-2: #6a48e0; --rk-cool-soft: #e0e0f3; --rk-cool-tint: #e0e0f3; --rk-cool-bright: #6a48e0; --rk-cool-wash: #faf7fe; --rk-warm: #a80080; --rk-warm-2: #ff7ef6; --rk-warm-soft: #ffedfe; --rk-warm-strong: #8f006d; }
 .cs-page--quiz .case-toc a[aria-current="location"] { background: var(--rk-cool-soft); color: var(--rk-cool); }
 .cs-page--quiz .case-toc__bar span { background: var(--rk-warm); }
 
 /* Quiz Night Drama palette: journey, decisions, build, results */
 .cs-page--quiz :is(#summary, #problem, #personas, #interviews, #journey, #insights, #competitors, #decisions, #product, #built, #results) {
-  --emerald: #1f20aa; --emerald-deep: #17187f; --emerald-bright: #6a48e0;
-  --burgundy: #a80080; --burgundy-deep: #8f006d;
-  --pink: #ff7ef6; --pink-soft: #ffedfe;
-  --green: #6a48e0; --green-soft: #e0e0f3; --mint-deep: #e0e0f3;
+  --accent: var(--rk-warm); --accent-strong: var(--rk-warm-strong);
+  --accent-mid: var(--rk-warm-2); --accent-soft: var(--rk-warm-soft);
+  --accent-2: var(--rk-cool); --accent-2-strong: var(--app-purple-700); --accent-2-mid: var(--rk-cool-soft);
+  --accent-3: var(--rk-cool-2); --accent-3-soft: var(--rk-cool-soft);
 }
-.cs-page--quiz .cs-band--cream#decisions { background: #fff; }
-.cs-page--quiz .cs-band--burgundy#built { background: #fff; }
-.cs-page--quiz .cs-band--burgundy#built h2 { color: var(--emerald); }
-.cs-page .cs-band--pink-soft#results { background: #fff; }
+.cs-page--quiz .cs-band--cream#decisions { background: var(--surface); }
+.cs-page--quiz .cs-band--burgundy#built { background: var(--surface); }
+.cs-page--quiz .cs-band--burgundy#built h2 { color: var(--accent-2); }
+.cs-page .cs-band--pink-soft#results { background: var(--surface); }
 
 /* Back to top on Quiz Night Drama */
 html:has(.cs-page--quiz) .up { background: radial-gradient(circle at 35% 30%, #6a48e0, #1f20aa); }

@@ -4,13 +4,13 @@
   padding-bottom: clamp(32px, 4vw, 56px);
 }
 .cs-page--mint .cs-hero h1 {
-  order: 1; color: var(--emerald);
+  order: 1; color: var(--accent-2);
   font-size: clamp(2.8rem, 1.8rem + 3.6vw, 4.8rem); line-height: 1; letter-spacing: -0.035em;
 }
-.cs-page--mint .section-head p, .cs-page--mint .prose__body, .cs-page--mint .cs li { color: var(--ink-soft); }
-.cs-page--mint .summary dl > div + div { padding-left: 20px; border-left: 1px solid color-mix(in srgb, var(--emerald) 14%, transparent); }
-.cs-page--mint .summary dt { color: var(--emerald); font-weight: 600; font-size: 0.85rem; }
-.cs-page--mint :is(.summary__delivered, .decision__usual, .decision__cost, .pending) b { color: var(--emerald); }
+.cs-page--mint .section-head p, .cs-page--mint .prose__body, .cs-page--mint .cs li { color: var(--text-soft); }
+.cs-page--mint .summary dl > div + div { padding-left: 20px; border-left: 1px solid color-mix(in srgb, var(--accent-2) 14%, transparent); }
+.cs-page--mint .summary dt { color: var(--accent-2); font-weight: 600; font-size: 0.85rem; }
+.cs-page--mint :is(.summary__delivered, .decision__usual, .decision__cost, .pending) b { color: var(--accent-2); }
 @media (max-width: 760px) {
   .cs-page--mint .summary dl { grid-template-columns: 1fr 1fr; }
   .cs-page--mint .summary dl > div:nth-child(odd) { padding-left: 0; border-left: 0; }
@@ -19,7 +19,7 @@
 
 /* On white, white surfaces need a tint or a stronger edge to read as cards */
 .cs-page--mint :is(.fact, .problem__part--0, .call, .build__step, .watch) {
-  border-color: color-mix(in srgb, var(--emerald) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent-2) 16%, transparent);
 }
 
 /* ==========================================================================
@@ -41,7 +41,7 @@
   mix-blend-mode: screen; opacity: 0.35;
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%237E4FCB' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%23FFD54A'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
 }
-.cs-page--mint .cs-hero h1 { color: #fff; }
+.cs-page--mint .cs-hero h1 { color: var(--on-accent); }
 
 /* Case study heroes: footer pink with burgundy ink, both themes */
 .cs-page--mint .cs-hero { background: var(--pink); color: var(--burgundy-deep); }
@@ -49,10 +49,10 @@
   mix-blend-mode: multiply; opacity: 0.22;
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%237A1E33' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%237A1E33'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
 }
-.case-top { --top-tint: var(--pink-soft); --top-solid: var(--burgundy); --top-on-solid: #fff; background: #fff; color: var(--ink); padding-bottom: clamp(24px, 4vw, 48px); }
+.case-top { --top-tint: var(--accent-soft); --top-solid: var(--accent); --top-on-solid: var(--on-accent); background: var(--surface); color: var(--text); padding-bottom: clamp(24px, 4vw, 48px); }
 .case-top__intro { max-width: 52rem; margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--pad) clamp(32px, 4vw, 48px); text-align: center; }
-.case-top h1 { margin: 18px 0 0; font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
-.case-top__lede { margin: 22px auto 0; max-width: 44rem; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.65; color: var(--ink-soft); }
+.case-top h1 { margin: 18px 0 0; font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); }
+.case-top__lede { margin: 22px auto 0; max-width: 44rem; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.65; color: var(--text-soft); }
 .case-top__intro { padding-top: clamp(130px, 14vw, 170px); }
 .case-top__accent {
   display: inline-block; padding: 0.02em 0.25em 0.08em; margin-left: 0.1em;
@@ -65,11 +65,11 @@
    Case study research, v2. Two accents per project: --rk-cool and --rk-warm.
    ArithmeTick: emerald and orange. Quiz Night Drama: indigo and magenta.
    ========================================================================== */
-.cs-page { --rk-cool: #0a5c3e; --rk-cool-2: #34b98a; --rk-cool-soft: #e3f3ea; --rk-warm: #7a1e33; --rk-warm-2: #e88aa3; --rk-warm-soft: #fbe4ea; }
+.cs-page { --rk-cool: #0a5c3e; --rk-cool-2: #34b98a; --rk-cool-soft: #e3f3ea; --rk-cool-tint: #dcefe3; --rk-cool-bright: #0a7a52; --rk-cool-wash: #f3faf6; --rk-warm: #7a1e33; --rk-warm-2: #e88aa3; --rk-warm-soft: #fbe4ea; --rk-warm-strong: #5c2a0c; }
 .not-found__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
-.not-found__links .btn:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+.not-found__links .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-.page-error { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 48px var(--pad); background: var(--mint); text-align: center; }
+.page-error { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 48px var(--pad); background: var(--accent-2-soft); text-align: center; }
 .page-error > p { max-width: 34rem; }
 .page-error__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .page-error .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }

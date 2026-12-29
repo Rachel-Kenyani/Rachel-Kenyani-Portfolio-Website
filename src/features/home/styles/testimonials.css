@@ -1,14 +1,14 @@
 .words {
-  background: var(--burgundy);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .words .section-head h2 {
   color: var(--sand);
 }
 
 /* ===== Testimonials: Experience's cream and texture, a stacked card deck ===== */
-.words { background: var(--cream); color: var(--ink); }
-.words .section-head h2 { color: var(--ink); }
+.words { background: var(--page); color: var(--text); }
+.words .section-head h2 { color: var(--text); }
 .deck {
   position: relative;
   width: min(100%, 640px);
@@ -22,8 +22,8 @@
   margin: 0;
   padding: clamp(24px, 3.4vw, 40px);
   border-radius: 28px;
-  background: #fff;
-  border: 1px solid rgba(122, 30, 51, 0.1);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);
   box-shadow: 0 30px 60px -36px rgba(60, 20, 30, 0.45);
   transform-origin: 50% 100%;
   transition: transform 0.6s var(--ease), opacity 0.6s var(--ease), filter 0.6s var(--ease);
@@ -36,37 +36,37 @@
 .deck__head {
   display: flex; align-items: center; gap: 14px;
   padding-bottom: 20px; margin-bottom: 20px;
-  border-bottom: 1px solid rgba(122, 30, 51, 0.12);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .deck__photo {
   width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
-  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--pink);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent-mid);
 }
 .deck__who { display: grid; gap: 2px; }
-.deck__who b { font-size: 1.05rem; color: var(--ink); }
-.deck__who span { font-size: 0.92rem; color: var(--ink-soft); }
+.deck__who b { font-size: 1.05rem; color: var(--text); }
+.deck__who span { font-size: 0.92rem; color: var(--text-soft); }
 .deck__company {
   margin-left: auto;
-  font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; color: var(--burgundy);
+  font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; color: var(--accent);
 }
 .deck__mark {
   display: block; height: 0.55em;
-  font-size: 4rem; line-height: 1; font-weight: 800; color: var(--pink);
+  font-size: 4rem; line-height: 1; font-weight: 800; color: var(--accent-mid);
 }
 .deck__quote {
   margin: 12px 0 0;
-  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem); line-height: 1.6; color: var(--ink);
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem); line-height: 1.6; color: var(--text);
 }
 .deck__arrow {
   position: absolute; top: calc(50% - 28px - 26px);
   display: grid; place-items: center;
   width: 52px; height: 52px; border-radius: 50%;
-  border: 1px solid rgba(122, 30, 51, 0.15); background: #fff; color: var(--burgundy);
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent); background: var(--surface); color: var(--accent);
   box-shadow: 0 10px 20px -12px rgba(60, 20, 30, 0.45);
   cursor: pointer; z-index: 4;
   transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
 }
-.deck__arrow:hover { background: var(--burgundy); color: #fff; }
+.deck__arrow:hover { background: var(--accent); color: var(--on-accent); }
 .deck__arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .deck__arrow--prev { left: -84px; }
 .deck__arrow--next { right: -84px; }
@@ -81,11 +81,11 @@
 }
 .deck__dot::before {
   content: ""; width: 10px; height: 10px; border-radius: 5px;
-  background: rgba(122, 30, 51, 0.6);
+  background: color-mix(in srgb, var(--accent) 60%, transparent);
   transition: width 0.3s var(--ease), background 0.3s var(--ease);
 }
-.deck__dot[aria-current="true"]::before { width: 28px; background: var(--burgundy); }
-.deck__arrow:focus-visible, .deck__dot:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; }
+.deck__dot[aria-current="true"]::before { width: 28px; background: var(--accent); }
+.deck__arrow:focus-visible, .deck__dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .deck__dot:focus-visible { outline-offset: -4px; }
 @media (max-width: 860px) {
   .deck__arrow { top: auto; bottom: -12px; width: 44px; height: 44px; }
@@ -103,8 +103,8 @@
 .words .deck .deck__who { text-align: left; }
 .words .deck .deck__company { align-self: center; }
 main > section.words { min-height: 0; justify-content: flex-start; }
-.words .deck .deck__who b { color: var(--ink); font-weight: 700; }
-.words .deck .deck__who span { color: var(--ink-soft); }
+.words .deck .deck__who b { color: var(--text); font-weight: 700; }
+.words .deck .deck__who span { color: var(--text-soft); }
 
 /* Testimonials: company logo top-right */
 .deck__logo {
