@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 
-import { resetA11ySettings, restoreA11ySettings, setA11ySetting } from "./a11y.js";
+import { getA11ySettings, resetA11ySettings, restoreA11ySettings, setA11ySetting } from "./a11y.js";
 
 let device;
 let saved;
@@ -46,12 +46,31 @@ test("a chosen theme wins over the device, and is still there on the next visit"
   assert.equal(root.dataset.scheme, "dark");
 });
 
-test("choosing System or resetting goes back to following the device", () => {
+test("the panel shows the theme in use, including when the device changes", () => {
+  device.matches = true;
   restoreA11ySettings();
-  setA11ySetting("theme", "dark");
-  setA11ySetting("theme", "system");
-  assert.equal(root.dataset.scheme, undefined);
+  resetA11ySettings();
+  assert.equal(getA11ySettings().scheme, "dark");
 
+  device.matches = false;
+  device.change();
+  assert.equal(getA11ySettings().scheme, "light");
+
+  setA11ySetting("theme", "dark");
+  assert.equal(getA11ySettings().scheme, "dark");
+});
+
+test("changing another setting does not lock in the device's theme", () => {
+  device.matches = true;
+  restoreA11ySettings();
+  setA11ySetting("text", "large");
+  device.matches = false;
+  device.change();
+  assert.equal(root.dataset.scheme, undefined);
+});
+
+test("resetting goes back to following the device", () => {
+  restoreA11ySettings();
   setA11ySetting("theme", "light");
   device.matches = true;
   resetA11ySettings();

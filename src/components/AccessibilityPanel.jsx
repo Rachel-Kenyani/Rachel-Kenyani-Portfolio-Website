@@ -7,7 +7,6 @@ import {
 import { setMotionPaused, useMotionPaused } from "../lib/motion.js";
 
 const THEMES = [
-  { value: "system", label: "System", hint: "System, match my device" },
   { value: "light", label: "Light", hint: "Light" },
   { value: "dark", label: "Dark", hint: "Dark" },
 ];
@@ -165,7 +164,7 @@ export default function AccessibilityPanel() {
           <Choices
             label="Theme"
             options={THEMES}
-            value={settings.theme}
+            value={settings.scheme}
             onChange={(value) => setA11ySetting("theme", value)}
           />
           <Choices

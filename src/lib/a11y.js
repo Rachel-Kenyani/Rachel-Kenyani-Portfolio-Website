@@ -26,6 +26,11 @@ const applyScheme = () => {
   }
 };
 
+const notify = () => {
+  snapshot = null;
+  listeners.forEach((listener) => listener());
+};
+
 const read = () => {
   const root = document.documentElement;
   return Object.fromEntries(Object.entries(A11Y_OPTIONS).map(([name, values]) => [name, root.dataset[name] ?? values[0]]));
@@ -52,7 +57,10 @@ export function restoreA11ySettings() {
     // Blocked or broken storage: keep the defaults.
     apply({});
   }
-  deviceDarkMode().addEventListener("change", applyScheme);
+  deviceDarkMode().addEventListener("change", () => {
+    applyScheme();
+    notify();
+  });
 }
 
 export function setA11ySetting(name, value) {
@@ -63,8 +71,7 @@ export function setA11ySetting(name, value) {
   } catch {
     // The choice still holds for this visit.
   }
-  snapshot = null;
-  listeners.forEach((listener) => listener());
+  notify();
 }
 
 export function resetA11ySettings() {
@@ -74,8 +81,7 @@ export function resetA11ySettings() {
   } catch {
     // Nothing saved to remove.
   }
-  snapshot = null;
-  listeners.forEach((listener) => listener());
+  notify();
 }
 
 const subscribe = (listener) => {
@@ -83,13 +89,16 @@ const subscribe = (listener) => {
   return () => listeners.delete(listener);
 };
 
-const getSnapshot = () => {
-  snapshot ??= read();
+export function getA11ySettings() {
+  snapshot ??= { ...read(), scheme: document.documentElement.dataset.scheme ?? "light" };
   return snapshot;
+}
+
+const serverSnapshot = {
+  ...Object.fromEntries(Object.entries(A11Y_OPTIONS).map(([name, values]) => [name, values[0]])),
+  scheme: "light",
 };
 
-const serverSnapshot = Object.fromEntries(Object.entries(A11Y_OPTIONS).map(([name, values]) => [name, values[0]]));
-
 export function useA11ySettings() {
-  return useSyncExternalStore(subscribe, getSnapshot, () => serverSnapshot);
+  return useSyncExternalStore(subscribe, getA11ySettings, () => serverSnapshot);
 }
