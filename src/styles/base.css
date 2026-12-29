@@ -363,6 +363,9 @@ html[data-contrast="high"] blockquote {
   color: inherit !important;
   opacity: 1 !important;
 }
+html[data-contrast="high"] :is(.card--flood:hover, .thread__through, .flow__step--last) :is(p, .card__index) {
+  color: var(--on-accent) !important;
+}
 html[data-contrast="high"] .home-bg::before,
 html[data-contrast="high"] .home-bg::after,
 html[data-contrast="high"] :is(.karibu__stage, .about, .xp, .work2, .words, .tuongee, .cs-hero, .cs-band, .approach)::before {

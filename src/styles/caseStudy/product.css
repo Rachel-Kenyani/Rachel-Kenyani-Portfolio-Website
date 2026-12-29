@@ -91,6 +91,8 @@
 .card--flood:hover .build__icon { background: color-mix(in srgb, var(--on-accent) 16%, transparent) !important; color: var(--on-accent) !important; }
 .cs-page--mint .build__step.card--flood:hover .card__index { color: color-mix(in srgb, var(--on-accent) 75%, transparent); }
 
+.build__step:nth-child(3).card--flood:hover :is(p, .card__index) { color: var(--on-accent); }
+
 /* "How I built it": the fourth card in violet (from the ArithmeTick owl), apart from pink, emerald and ember */
 .build__step:nth-child(4) { --card-tint: var(--lilac); }
 .build__step:nth-child(4) .build__icon { background: var(--lilac-mid); color: var(--lilac); }
