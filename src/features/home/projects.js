@@ -16,7 +16,7 @@ export const PROJECTS = [
     // video: "/media/arithmetick/reel.mp4",
     figures: [
       ["12", "testers in Google Play's closed test"],
-      ["15 min", "limit on each play session"],
+      ["15 min", "daily play limit to start, set by parents"],
     ],
     screens: [
       { src: "/media/arithmetick/profiles.webp", alt: "ArithmeTick's welcome screen, where each child picks their own profile" },

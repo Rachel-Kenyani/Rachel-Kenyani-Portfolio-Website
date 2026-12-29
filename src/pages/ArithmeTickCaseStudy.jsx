@@ -194,7 +194,7 @@ const study = {
     {
       title: "Every adult is short on time or confidence",
       text: "Parents get home late and are short on time; house managers are there, but worry about their own maths.",
-      ledTo: "capped sessions at 15 minutes, wrote jargon-free voice prompts, and kept updates for adults short.",
+      ledTo: "set a 15-minute daily limit that parents can change, wrote jargon-free voice prompts, and kept updates for adults short.",
     },
   ],
   journey: {
@@ -237,7 +237,7 @@ const study = {
         short: "A badge for steady practice.",
         screen: m("badges.webp"),
         alt: "Badges a child has earned",
-        detail: "Badges reward steady practice, not speed. The session stops at 15 minutes, while it still feels like a game.",
+        detail: "Badges reward steady practice, not speed. Play stops at the daily limit, 15 minutes to start, while it still feels like a game.",
       },
       {
         title: "Parent catches up",
