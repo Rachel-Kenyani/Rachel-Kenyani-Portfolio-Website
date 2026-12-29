@@ -154,7 +154,7 @@
 .thread__art {
   background: var(--surface);
   color: var(--accent-2);
-  box-shadow: 0 0 0 8px var(--accent-2-soft), 0 10px 22px rgba(0, 61, 43, 0.14);
+  box-shadow: 0 0 0 8px var(--accent-2-soft), 0 10px 22px color-mix(in srgb, var(--shade, rgb(0, 61, 43)) 14%, transparent);
 }
 .thread__step h3 { color: var(--accent-2); }
 .thread__step p { color: var(--text-soft); }
@@ -198,7 +198,7 @@
     position: absolute; top: 101px; z-index: 1;
     width: 52px; height: 52px; max-width: none;
     transform: translate(-50%, -50%) rotate(var(--turn, 0deg));
-    filter: drop-shadow(0 6px 8px rgba(0, 61, 43, 0.25));
+    filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--shade, rgb(0, 61, 43)) 25%, transparent));
     pointer-events: none;
   }
   .journey__cowrie:nth-of-type(odd) { --turn: 36deg; }
@@ -220,7 +220,7 @@
     position: absolute; height: 16px;
     transform-origin: 0 50%;
     background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='16' viewBox='0 0 26 16'><g fill='none' stroke='%235a2e1c' stroke-width='1.6' stroke-linecap='round'><path d='M0 4.5C4.5 12 8.5 12.5 13 8C17.4 3.6 21.6 4 26 11.5' fill='%23c9a877'/><path d='M0 11.5C4.5 4 8.6 3.6 13 8C17.4 12.4 21.4 12 26 4.5' fill='%23b08d5a'/><path d='M5.5 7l1.2 2.2M19.2 7.4l1.1 2.4' stroke-width='1' opacity='.6'/></g></svg>") left center / 26px 16px repeat-x;
-    filter: drop-shadow(0 3px 3px rgba(0, 61, 43, 0.18));
+    filter: drop-shadow(0 3px 3px color-mix(in srgb, var(--shade, rgb(0, 61, 43)) 18%, transparent));
   }
   .journey .journey__cowrie { z-index: 1; }
 }
@@ -274,7 +274,7 @@
 
 /* Journey icon hover: deep emerald with white icon */
 .thread__step:hover .thread__art { background: var(--accent-2); color: var(--on-accent); }
-.approach, .skills { --card-tint: var(--accent-2); --card-shade: rgba(0, 61, 43, 0.5); }
+.approach, .skills { --card-tint: var(--accent-2); --card-shade: color-mix(in srgb, var(--shade, rgb(0, 61, 43)) 50%, transparent); }
 
 /* Accessibility strip, accessible edition: solid emerald, readable measure, real button */
 .thread__through {
@@ -297,7 +297,7 @@
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 .thread__try:hover { background: var(--surface); color: var(--accent-2) !important; }
-.thread__try:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 3px; }
+.thread__try:focus-visible { outline: 3px solid var(--accent-mark); outline-offset: 3px; }
 @media (max-width: 640px) {
   .thread__through { flex-direction: column; }
 }

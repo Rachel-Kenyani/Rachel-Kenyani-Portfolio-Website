@@ -34,7 +34,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--accent-mid);
+  background: var(--accent-mark);
 }
 .phone--tablet {
   aspect-ratio: 5 / 8;
@@ -79,7 +79,7 @@
   color: rgba(246, 220, 192, 0.9);
 }
 .cs-band--burgundy li::before {
-  background: var(--accent-mid);
+  background: var(--accent-mark);
 }
 .cs .prose__body blockquote,
 .cs .prose__body aside {
@@ -135,14 +135,14 @@ html[data-page="mint"] .up__label { background: var(--emerald); }
 /* Quiz Night Drama palette: journey, decisions, build, results */
 .cs-page--quiz :is(#summary, #problem, #personas, #interviews, #journey, #insights, #competitors, #decisions, #product, #built, #results) {
   --accent: var(--rk-warm); --accent-strong: var(--rk-warm-strong);
-  --accent-mid: var(--rk-warm-2); --accent-soft: var(--rk-warm-soft);
+  --accent-mid: var(--rk-warm-2); --accent-mark: var(--rk-warm-2); --accent-soft: var(--rk-warm-soft);
   --accent-2: var(--rk-cool); --accent-2-strong: var(--app-purple-700); --accent-2-mid: var(--rk-cool-soft);
   --accent-3: var(--rk-cool-2); --accent-3-soft: var(--rk-cool-soft);
 }
-.cs-page--quiz .cs-band--cream#decisions { background: var(--surface); }
-.cs-page--quiz .cs-band--burgundy#built { background: var(--surface); }
+.cs-page--quiz .cs-band--cream#decisions { background: var(--page-plain); }
+.cs-page--quiz .cs-band--burgundy#built { background: var(--page-plain); }
 .cs-page--quiz .cs-band--burgundy#built h2 { color: var(--accent-2); }
-.cs-page .cs-band--pink-soft#results { background: var(--surface); }
+.cs-page .cs-band--pink-soft#results { background: var(--page-plain); }
 
 /* Back to top on Quiz Night Drama */
 html:has(.cs-page--quiz) .up { background: radial-gradient(circle at 35% 30%, #6a48e0, #1f20aa); }

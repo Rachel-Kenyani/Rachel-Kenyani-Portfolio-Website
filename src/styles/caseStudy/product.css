@@ -40,7 +40,7 @@
 /* Gallery: phones lift on hover */
 .cs-page--mint .gallery__row { padding-block: 24px 32px; }
 .gallery__item--lift > :first-child { transition: transform var(--dur) var(--ease), filter var(--dur) var(--ease); }
-.gallery__item--lift:hover > :first-child { transform: translateY(var(--card-lift)) rotate(-1deg); filter: drop-shadow(0 22px 24px rgba(0, 61, 43, 0.25)); }
+.gallery__item--lift:hover > :first-child { transform: translateY(var(--card-lift)) rotate(-1deg); filter: drop-shadow(0 22px 24px color-mix(in srgb, var(--shade, rgb(0, 61, 43)) 25%, transparent)); }
 .cs-page--mint .caption { color: var(--text-soft); }
 .cs-page--mint .cs :is(.prose__body, .built) li::before { background: var(--accent-2); box-shadow: 0 0 0 4px var(--accent-2-soft); width: 9px; height: 9px; top: 0.6em; }
 .cs-page--mint .built ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; }

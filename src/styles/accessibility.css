@@ -45,7 +45,7 @@
   border-radius: 22px;
   background: var(--page);
   color: var(--text);
-  box-shadow: 0 24px 60px rgba(27, 17, 19, 0.3);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--shade, rgb(27, 17, 19)) 30%, transparent);
   font-size: 0.95rem;
   letter-spacing: normal;
   text-transform: none;
@@ -63,6 +63,9 @@
   padding: 12px 0;
   border-top: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
 }
+.a11y-panel__row--stack {
+  flex-wrap: wrap;
+}
 .a11y-panel__row label,
 .a11y-panel__row > span {
   font-weight: 600;
@@ -79,6 +82,7 @@
 .a11y-sizes button {
   min-width: 48px;
   min-height: 40px;
+  padding: 0 12px;
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   border-radius: 12px;
   background: var(--surface);
@@ -108,7 +112,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--control-knob);
   transition: transform 0.2s;
 }
 .a11y-switch[aria-checked="true"] {
@@ -119,7 +123,7 @@
 }
 .a11y-panel button:focus-visible,
 .a11y-btn:focus-visible {
-  outline: 3px solid var(--accent-mid);
+  outline: 3px solid var(--pink);
   outline-offset: 3px;
 }
 .a11y-panel__reset {
@@ -166,7 +170,7 @@
   100% { box-shadow: 0 0 0 14px rgba(242, 184, 198, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .a11y-btn--ping { animation: none; outline: 3px solid var(--accent-mid); }
+  .a11y-btn--ping { animation: none; outline: 3px solid var(--pink); }
 }
 
 /* Case study hero: frosted-glass Accessibility button, like the home page nav,
@@ -189,7 +193,7 @@
 }
 .a11y-btn--icon::after {
   content: attr(data-tooltip); position: absolute; top: calc(100% + 10px); left: 50%; transform: translate(-50%, -4px);
-  padding: 6px 10px; border-radius: 8px; background: var(--ink); color: #fff;
+  padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--page-plain);
   font-size: 0.78rem; font-weight: 500; letter-spacing: 0; text-transform: none; white-space: nowrap;
   opacity: 0; pointer-events: none; transition: opacity 0.15s var(--ease), transform 0.15s var(--ease);
 }

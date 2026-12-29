@@ -169,7 +169,7 @@
 
 /* ArithmeTick, round 4: no mascot/tags/swirl in the hero, bare mock-ups in key decisions, purple footer */
 .cs-page--mint .steps__screens { background: transparent; box-shadow: none; padding: 0; }
-.cs-page--quiz .steps__screen .phone { box-shadow: 0 30px 50px -28px rgba(28, 26, 43, 0.45); }
+.cs-page--quiz .steps__screen .phone { box-shadow: 0 30px 50px -28px color-mix(in srgb, var(--shade, rgb(28, 26, 43)) 45%, transparent); }
 .cs-page--quiz .step__note--cost { background: var(--rk-cool-wash); border-color: color-mix(in srgb, var(--rk-cool) 30%, transparent); }
 
 /* Quiz Night Drama: inactive circles in pink, not green */

@@ -259,7 +259,7 @@ html[data-font="readable"] .menu__links {
 .case-top .karibu__nav { color: var(--accent-strong); }
 .case-top .karibu__mark { color: var(--accent-strong); }
 .case-top .menu-btn__icon { background: var(--accent); }
-.case-top .menu-btn__icon i { background: var(--surface); }
+.case-top .menu-btn__icon i { background: var(--on-accent); }
 
 /* Navbar stays on one line: name left, actions right */
 @media (min-width: 761px) {
@@ -269,8 +269,8 @@ html[data-font="readable"] .menu__links {
 
 /* Project pages: sticky white navbar */
 .case-top .karibu__nav--fixed {
-  background-color: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--accent-strong);
-  box-shadow: 0 1px 0 rgba(31, 23, 25, 0.06);
+  background-color: color-mix(in srgb, var(--page-plain) 88%, transparent); color: var(--accent-strong);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
 }
 .case-top .karibu__nav--fixed .karibu__mark { color: var(--accent-strong); }
 

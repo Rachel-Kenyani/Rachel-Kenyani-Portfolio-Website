@@ -32,7 +32,7 @@
 .work-card__cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .work-card__stage .work-card__phone {
   position: absolute; bottom: 0; width: 34%; border-width: 5px; border-radius: 26px;
-  box-shadow: 0 20px 44px -20px color-mix(in srgb, var(--card-solid) 55%, transparent);
+  box-shadow: 0 20px 44px -20px color-mix(in srgb, var(--shade, var(--card-solid)) 55%, transparent);
 }
 .work-card__stage .work-card__phone img { border-radius: 21px; }
 .work-card--arithmetick .work-card__phone:nth-child(1) { left: 5%; transform: translateY(30%); }
@@ -40,7 +40,7 @@
 .work-card--arithmetick .work-card__phone:nth-child(3) { right: 5%; transform: translateY(30%); }
 .work-card__screen {
   position: absolute; left: 6%; bottom: 38%; width: 88%; border-radius: 14px;
-  box-shadow: 0 20px 44px -20px color-mix(in srgb, var(--card-solid) 55%, transparent);
+  box-shadow: 0 20px 44px -20px color-mix(in srgb, var(--shade, var(--card-solid)) 55%, transparent);
 }
 .work-card__screen + .work-card__screen {
   bottom: 0; width: 58%; aspect-ratio: 3 / 2; border: 5px solid #1c1a2b; object-fit: cover; object-position: top;

@@ -99,7 +99,7 @@
 }
 .job__now::before {
   content: ""; width: 8px; height: 8px; border-radius: 50%;
-  background: currentColor; box-shadow: 0 0 0 4px rgba(0, 105, 74, 0.18);
+  background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, var(--shade, rgb(0, 105, 74)) 18%, transparent);
 }
 .job__head { display: flex; align-items: center; gap: 18px; }
 .job__logo {
@@ -126,7 +126,7 @@
 }
 .job__points li::before {
   content: ""; position: absolute; left: 0; top: 0.62em;
-  width: 7px; height: 7px; border-radius: 50%; background: var(--accent-mid);
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent-mark);
 }
 @media (max-width: 760px) {
   .job { grid-template-columns: 1fr; gap: 14px; }
@@ -306,7 +306,7 @@
     radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px),
     radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px),
     radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle, var(--accent-mid) 0 6px, transparent 6.5px),
+    radial-gradient(circle, var(--accent-mark) 0 6px, transparent 6.5px),
     radial-gradient(circle, #f4ede4 0 6px, transparent 6.5px),
     radial-gradient(circle, var(--accent) 0 6px, transparent 6.5px);
 }

@@ -95,7 +95,7 @@
   height: 100%;
   object-fit: cover;
   clip-path: circle(45.5%);
-  filter: drop-shadow(0 20px 28px rgba(31, 23, 25, 0.25));
+  filter: drop-shadow(0 20px 28px color-mix(in srgb, var(--shade, rgb(31, 23, 25)) 25%, transparent));
 }
 .about__portrait img:not(.about__mat) {
   inset: 13%;
@@ -130,10 +130,10 @@
   height: 30px;
   border-radius: 3px 0 0 3px;
   background:
-    repeating-linear-gradient(90deg, var(--accent) 0 1.5px, transparent 1.5px 50px) 0 0 / 100% 14px no-repeat,
-    repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 10px) 0 0 / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, var(--burgundy) 0 1.5px, transparent 1.5px 50px) 0 0 / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--burgundy) 0 1px, transparent 1px 10px) 0 0 / 100% 7px no-repeat,
     #f3d38a;
-  box-shadow: 0 6px 14px rgba(122, 30, 51, 0.12);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--shade, rgb(122, 30, 51)) 12%, transparent);
   rotate: -0.6deg;
 }
 .numbers--tape::after {
@@ -169,7 +169,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--burgundy);
   box-shadow: 0 0 0 3px #f3d38a;
 }
 @media (max-height: 820px) and (min-width: 861px) {
@@ -209,7 +209,7 @@ html[data-contrast="high"] .skills {
   display: inline-block;
   width: 0.28em; height: 0.28em; margin: 0 0.45em;
   vertical-align: middle;
-  background: var(--accent-mid);
+  background: var(--accent-mark);
   transform: rotate(45deg);
 }
 .about > .industries {

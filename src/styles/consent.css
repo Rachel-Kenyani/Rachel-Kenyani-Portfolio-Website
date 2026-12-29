@@ -2,7 +2,7 @@
   position: fixed; z-index: 61; left: clamp(12px, 2.5vw, 32px); bottom: clamp(12px, 2.5vw, 32px);
   width: min(26rem, 100% - 24px); padding: 18px 20px; border-radius: 20px;
   background: var(--surface); color: var(--text);
-  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent); box-shadow: 0 18px 40px -16px rgba(30, 10, 15, 0.45);
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent); box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--shade, rgb(30, 10, 15)) 45%, transparent);
 }
 .consent p { margin: 0; font-size: 0.95rem; line-height: 1.5; }
 .consent a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }

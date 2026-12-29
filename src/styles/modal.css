@@ -7,7 +7,7 @@
   margin: auto; padding: 0;
   border: 0; border-radius: var(--card-radius-lg);
   background: var(--warm-soft); color: var(--text);
-  box-shadow: 0 50px 100px -40px rgba(30, 10, 15, 0.7);
+  box-shadow: 0 50px 100px -40px color-mix(in srgb, var(--shade, rgb(30, 10, 15)) 70%, transparent);
   overflow: hidden;
 }
 .cv-modal::backdrop { background: rgba(31, 23, 25, 0.62); backdrop-filter: blur(4px); }

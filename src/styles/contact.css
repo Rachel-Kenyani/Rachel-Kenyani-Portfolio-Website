@@ -15,7 +15,7 @@
 .contact__lede { margin: 14px auto 26px; max-width: 30rem; color: var(--text-soft); line-height: 1.6; }
 .contact__card {
   padding: clamp(18px, 3vw, 28px); border-radius: 24px; background: var(--surface); text-align: left;
-  box-shadow: 0 30px 60px -40px rgba(60, 20, 30, 0.45);
+  box-shadow: 0 30px 60px -40px color-mix(in srgb, var(--shade, rgb(60, 20, 30)) 45%, transparent);
 }
 .contact__note { margin: 0 0 16px; font-size: 0.8rem; color: var(--text-soft); }
 .contact__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

@@ -6,11 +6,40 @@ import {
 } from "../lib/a11y.js";
 import { setMotionPaused, useMotionPaused } from "../lib/motion.js";
 
+const THEMES = [
+  { value: "system", label: "System", hint: "System, match my device" },
+  { value: "light", label: "Light", hint: "Light" },
+  { value: "dark", label: "Dark", hint: "Dark" },
+];
+
 const TEXT_SIZES = [
   { value: "default", label: "A", hint: "Default text size" },
   { value: "large", label: "A+", hint: "Large text" },
   { value: "larger", label: "A++", hint: "Larger text" },
 ];
+
+function Choices({ label, options, value, onChange }) {
+  const id = useId();
+  return (
+    <div className="a11y-panel__row a11y-panel__row--stack">
+      <span id={id}>{label}</span>
+      <div className="a11y-sizes" role="radiogroup" aria-labelledby={id}>
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            role="radio"
+            aria-checked={value === option.value}
+            aria-label={option.hint}
+            onClick={() => onChange(option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function Switch({ label, description, checked, onChange }) {
   const id = useId();
@@ -34,7 +63,7 @@ function Switch({ label, description, checked, onChange }) {
   );
 }
 
-/** A nav button that opens display settings: text size, contrast, a plainer font, underlined links, the standard cursor and motion. */
+/** A nav button that opens display settings: theme, text size, contrast, a plainer font, underlined links, the standard cursor and motion. */
 export default function AccessibilityPanel() {
   const settings = useA11ySettings();
   const paused = useMotionPaused();
@@ -133,27 +162,18 @@ export default function AccessibilityPanel() {
             </button>
           </div>
 
-          <div className="a11y-panel__row a11y-panel__row--stack">
-            <span id={`${panelId}-text`}>Text size</span>
-            <div
-              className="a11y-sizes"
-              role="radiogroup"
-              aria-labelledby={`${panelId}-text`}
-            >
-              {TEXT_SIZES.map((size) => (
-                <button
-                  key={size.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={settings.text === size.value}
-                  aria-label={size.hint}
-                  onClick={() => setA11ySetting("text", size.value)}
-                >
-                  {size.label}
-                </button>
-              ))}
-            </div>
-          </div>
+          <Choices
+            label="Theme"
+            options={THEMES}
+            value={settings.theme}
+            onChange={(value) => setA11ySetting("theme", value)}
+          />
+          <Choices
+            label="Text size"
+            options={TEXT_SIZES}
+            value={settings.text}
+            onChange={(value) => setA11ySetting("text", value)}
+          />
 
           <Switch
             label="High contrast"

@@ -424,7 +424,7 @@ html[data-links="underline"] a {
   --card-radius-lg: 28px;
   --card-pad: clamp(20px, 1.8vw, 24px);
   --card-tint: var(--accent);
-  --card-shade: rgba(60, 20, 30, 0.55);
+  --card-shade: color-mix(in srgb, var(--shade, rgb(60, 20, 30)) 55%, transparent);
   --card-lift: -6px;
   --dur-fast: 0.25s;
   --dur: 0.45s;
@@ -439,7 +439,7 @@ html[data-links="underline"] a {
 html[data-page="mint"], html[data-page="mint"] body { background: var(--accent-2-soft); }
 .cs-page--mint {
   --card-tint: var(--accent-2);
-  --card-shade: rgba(0, 61, 43, 0.45);
+  --card-shade: color-mix(in srgb, var(--shade, rgb(0, 61, 43)) 45%, transparent);
   background: var(--accent-2-soft);
   color: var(--text);
 }
@@ -453,7 +453,7 @@ html[data-page="mint"], html[data-page="mint"] body { background: var(--accent-2
 }
 
 /* ArithmeTick: pastel green hero only; the reading part of the page is white */
-html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background: var(--surface); }
+html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background: var(--page-plain); }
 .cs-page--mint .cs-hero h1,
 .cs-page--mint .cs-hero .karibu__nav,
 .cs-page--mint .cs-hero .karibu__mark { color: var(--burgundy-deep); }
@@ -461,7 +461,7 @@ html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background
 /* ==========================================================================
    Case study top: white page, centred title, bento of tiles, then details
    ========================================================================== */
-html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background: var(--surface); }
+html[data-page="mint"], html[data-page="mint"] body, .cs-page--mint { background: var(--page-plain); }
 @media (max-width: 860px) {
   html { scroll-padding-top: 5rem; }
 }

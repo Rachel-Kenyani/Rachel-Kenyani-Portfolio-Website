@@ -49,7 +49,7 @@
   mix-blend-mode: multiply; opacity: 0.22;
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%237A1E33' stroke-width='2.2' stroke-linecap='round'><path d='M0 8l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6'/><path d='M6 18v8M12 18v8M18 18v8'/><path d='M30 18l6 8 6-8'/></g><g fill='%237A1E33'><circle cx='9' cy='38' r='2'/><circle cx='24' cy='38' r='2'/><circle cx='39' cy='38' r='2'/><path d='M30 46l6-7 6 7z'/></g></svg>");
 }
-.case-top { --top-tint: var(--accent-soft); --top-solid: var(--accent); --top-on-solid: var(--on-accent); background: var(--surface); color: var(--text); padding-bottom: clamp(24px, 4vw, 48px); }
+.case-top { --top-tint: var(--accent-soft); --top-solid: var(--accent); --top-on-solid: var(--on-accent); background: var(--page-plain); color: var(--text); padding-bottom: clamp(24px, 4vw, 48px); }
 .case-top__intro { max-width: 52rem; margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--pad) clamp(32px, 4vw, 48px); text-align: center; }
 .case-top h1 { margin: 18px 0 0; font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); }
 .case-top__lede { margin: 22px auto 0; max-width: 44rem; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.65; color: var(--text-soft); }

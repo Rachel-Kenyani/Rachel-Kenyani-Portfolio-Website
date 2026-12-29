@@ -47,6 +47,7 @@ export function useTurnstile(active) {
         widgetIdRef.current = turnstile.render(containerRef.current, {
           sitekey: SITE_KEY,
           appearance: "interaction-only",
+          theme: document.documentElement.dataset.scheme ?? "light",
           size: containerRef.current.clientWidth < FULL_WIDGET_WIDTH ? "compact" : "flexible",
           callback: (token) => gate.settle(token),
           "expired-callback": () => gate.reset(),

@@ -89,7 +89,7 @@ html[data-scene="emerald"] .home-bg::after {
 html[data-scene="green"] { --scene-bg: var(--accent-2-soft); }
 
 /* ===== Selected Work, round 2: white section, white cards, media on its own panel ===== */
-html[data-scene="sand"] { --scene-bg: var(--surface); }
+html[data-scene="sand"] { --scene-bg: var(--page-plain); }
 .words .section-head { text-align: center; margin-inline: auto; }
 
 /* ===== Tighter rhythm between sections ===== */

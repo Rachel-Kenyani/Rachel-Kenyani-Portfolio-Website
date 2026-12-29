@@ -1,6 +1,7 @@
 :root {
   --page: var(--cream);
   --page-alt: var(--cream-2);
+  --page-plain: #fff;
   --surface: #fff;
   --surface-quiet: #f6f4f1;
   --surface-hover: #faf8f5;
@@ -17,12 +18,14 @@
   --placeholder: #7d6d71;
   --icon-muted: #9a8a8e;
   --control-off: #cdbfc2;
+  --control-knob: #fff;
   --error: #a1122f;
   --success: #0a7a4f;
 
   --accent: var(--burgundy);
   --accent-strong: var(--burgundy-deep);
   --accent-mid: var(--pink);
+  --accent-mark: var(--pink);
   --accent-soft: var(--pink-soft);
   --on-accent: #fff;
 

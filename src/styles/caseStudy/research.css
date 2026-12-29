@@ -16,14 +16,14 @@
 /* Who it's for */
 .personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 22px; }
 .persona:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.persona { display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 8%, transparent); box-shadow: 0 24px 48px -36px rgba(31, 23, 25, 0.45); }
+.persona { display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 8%, transparent); box-shadow: 0 24px 48px -36px color-mix(in srgb, var(--shade, rgb(31, 23, 25)) 45%, transparent); }
 .persona__hero {
   --tint: var(--rk-cool-soft); --ink-a: var(--rk-cool);
   position: relative; display: flex; align-items: flex-end; gap: 14px; min-height: 210px; padding: 20px 22px 18px;
   background: radial-gradient(circle at calc(100% - var(--spot-x, 84px)) var(--spot-y, 38%), var(--surface) 0 var(--spot, 70px), transparent calc(var(--spot, 70px) + 1px)), var(--tint);
 }
 .persona--warm .persona__hero { --tint: var(--rk-warm-soft); --ink-a: var(--rk-warm); }
-.persona__img { position: absolute; right: 14px; bottom: -6px; height: 200px; width: auto; filter: drop-shadow(0 12px 14px rgba(31, 23, 25, 0.18)); }
+.persona__img { position: absolute; right: 14px; bottom: -6px; height: 200px; width: auto; filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--shade, rgb(31, 23, 25)) 18%, transparent)); }
 @media (max-width: 480px) {
   .persona__hero { --spot-x: 66px; --spot: 58px; }
   .persona__img { right: 8px; height: 176px; }
@@ -79,7 +79,7 @@
 /* Key insights: finding, then the response */
 .insights { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 @media (min-width: 761px) { .insights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.insight { display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 8%, transparent); box-shadow: 0 24px 48px -40px rgba(31, 23, 25, 0.5); }
+.insight { display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 8%, transparent); box-shadow: 0 24px 48px -40px color-mix(in srgb, var(--shade, rgb(31, 23, 25)) 50%, transparent); }
 .insight__finding { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 16px; align-content: start; align-items: center; padding: 24px 24px 28px; }
 .insight__num { grid-area: 1 / 2; font-family: "Agu Display", var(--font); font-size: 3.4rem; line-height: 1; color: var(--rk-warm-soft); -webkit-text-stroke: 1.5px var(--rk-warm-2); }
 .insight__finding h3 { grid-area: 1 / 1; font-size: 1.2rem; line-height: 1.3; color: var(--rk-cool); }

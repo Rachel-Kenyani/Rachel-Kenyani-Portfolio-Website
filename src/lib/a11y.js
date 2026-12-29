@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 
 /** Visitor display preferences, saved between visits and applied as data attributes on <html>. */
 export const A11Y_OPTIONS = {
+  theme: ["system", "light", "dark"],
   text: ["default", "large", "larger"],
   contrast: ["default", "high"],
   font: ["default", "readable"],
@@ -12,6 +13,18 @@ export const A11Y_OPTIONS = {
 const KEY = "a11y";
 const listeners = new Set();
 let snapshot = null;
+
+const deviceDarkMode = () => window.matchMedia("(prefers-color-scheme: dark)");
+
+const applyScheme = () => {
+  const root = document.documentElement;
+  const { theme } = root.dataset;
+  if (theme === "dark" || (!theme && deviceDarkMode().matches)) {
+    root.dataset.scheme = "dark";
+  } else {
+    delete root.dataset.scheme;
+  }
+};
 
 const read = () => {
   const root = document.documentElement;
@@ -28,6 +41,7 @@ const apply = (settings) => {
       root.dataset[name] = value;
     }
   }
+  applyScheme();
 };
 
 /** Applies saved preferences before first paint. */
@@ -36,7 +50,9 @@ export function restoreA11ySettings() {
     apply(JSON.parse(localStorage.getItem(KEY) ?? "{}"));
   } catch {
     // Blocked or broken storage: keep the defaults.
+    apply({});
   }
+  deviceDarkMode().addEventListener("change", applyScheme);
 }
 
 export function setA11ySetting(name, value) {

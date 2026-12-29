@@ -20,7 +20,7 @@
   .case-toc {
     width: 208px; padding: 18px 14px 14px; border-radius: 20px;
     background: color-mix(in srgb, var(--surface) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 24px 48px -28px rgba(31, 23, 25, 0.35);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 24px 48px -28px color-mix(in srgb, var(--shade, rgb(31, 23, 25)) 35%, transparent);
     border: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
   }
   .case-toc__title { margin: 0 6px 10px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-soft); }
