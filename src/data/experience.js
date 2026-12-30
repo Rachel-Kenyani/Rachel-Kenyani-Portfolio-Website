@@ -55,7 +55,6 @@ export const experience = [
     logo: "/media/logos/angaza-elimu.webp",
     points: [
       "Redesigned the interface of Kalamu, a literacy and numeracy platform used in Kenyan public primary schools, to suit its youngest learners.",
-      "Brought African cultural elements into the characters, illustrations and backgrounds, within the existing brand guidelines.",
       "Added rewards, progress tracking and visual feedback that support the learning activity.",
       "Delivered high-fidelity designs, interactive prototypes and illustration files, refined through informal usability reviews.",
       "Worked with a senior designer, taking on their feedback and improving the designs with each round.",
