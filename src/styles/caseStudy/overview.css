@@ -98,3 +98,19 @@
 @media (max-width: 480px) {
   .case-details__card dl { grid-template-columns: 1fr; }
 }
+
+.figures { margin: 24px 0 0; }
+.figures figcaption { margin-bottom: 14px; font-weight: 600; line-height: 1.4; color: var(--text); }
+.figures ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.figures li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 5.5rem; gap: 12px; align-items: center; margin: 0; color: var(--text); }
+.figures__track { height: 14px; border-radius: 7px; background: var(--accent-soft); overflow: hidden; }
+.figures__track span { display: block; height: 100%; border-radius: 7px; background: var(--accent); }
+.problem__part .figures p.figures__source:not(.problem__lead) { margin-top: 14px; font-size: 0.9rem; }
+.source-link { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.challenge { margin-top: 16px; padding: clamp(24px, 3vw, 36px); border-radius: var(--card-radius-lg); background: var(--accent-2-soft); }
+.challenge h3 { margin: 0 0 10px; font-size: 0.95rem; color: var(--accent-2); }
+.challenge p { max-width: 46ch; margin: 0; font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem); font-weight: 600; line-height: 1.35; color: var(--text); }
+@media (max-width: 480px) {
+  .figures li { grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .figures__track { grid-row: 2; grid-column: 1 / -1; }
+}

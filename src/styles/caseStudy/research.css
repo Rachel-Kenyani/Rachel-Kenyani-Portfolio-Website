@@ -212,3 +212,11 @@
   .compare--matrix tbody td.compare__ours { display: grid !important; grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; row-gap: 4px; }
   .compare--matrix tbody td.compare__ours::before { grid-column: 1 / -1; }
 }
+
+.desk__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px clamp(24px, 4vw, 56px); padding: 26px 0; border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+.desk__item h3 { line-height: 1.35; color: var(--rk-cool); }
+.desk__item p { max-width: 60ch; margin: 0 0 10px; font-size: 1.05rem; line-height: 1.6; }
+.desk__item .source-link { font-size: 0.92rem; color: var(--text-soft); }
+@media (max-width: 760px) {
+  .desk__item { grid-template-columns: minmax(0, 1fr); }
+}

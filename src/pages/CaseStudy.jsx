@@ -8,7 +8,7 @@ import Cursor from "../components/Cursor.jsx";
 import SiteMenu from "../components/SiteMenu.jsx";
 import Tuongee from "../components/Tuongee.jsx";
 import CaseContents from "../components/CaseContents.jsx";
-import { Competitors, Insights, Interviews, JourneyMap, Personas } from "../components/CaseResearch.jsx";
+import { Competitors, DeskResearch, FigureBars, Insights, Interviews, JourneyMap, Personas } from "../components/CaseResearch.jsx";
 import { homeMenuLinks } from "../data/menu.js";
 import { pageTitle } from "../data/site.js";
 import "../styles/caseStudy/index.css";
@@ -75,6 +75,7 @@ function contentsFor(study) {
   return [
     { id: "summary", label: "Overview" },
     { id: "problem", label: "The problem" },
+    study.deskResearch && { id: "desk-research", label: "Desk research" },
     study.personas && { id: "personas", label: "Who it's for" },
     study.interviews && { id: "interviews", label: "Interviews" },
     study.journey && { id: "journey", label: "User journey" },
@@ -288,6 +289,7 @@ export default function CaseStudy({ study }) {
                     </h3>
                     <p className="problem__lead">{part.lead}</p>
                     {part.text && <p>{part.text}</p>}
+                    {part.figures && <FigureBars figures={part.figures} />}
                     {part.tags && (
                       <ul className="problem__tags">
                         {part.tags.map((tag) => (
@@ -301,6 +303,12 @@ export default function CaseStudy({ study }) {
                   </Reveal>
                 ))}
               </div>
+              {study.challenge && (
+                <Reveal className="challenge">
+                  <h3>The design challenge</h3>
+                  <p>{study.challenge}</p>
+                </Reveal>
+              )}
             </>
           ) : (
           <Reveal className={themed ? "panel" : undefined}>
@@ -310,6 +318,7 @@ export default function CaseStudy({ study }) {
           )}
         </section>
 
+        {study.deskResearch && <DeskResearch research={study.deskResearch} />}
         {study.personas && <Personas personas={study.personas} intro={study.personasIntro} />}
         {study.interviews && <Interviews interviews={study.interviews} />}
         {study.journey && <JourneyMap journey={study.journey} />}
