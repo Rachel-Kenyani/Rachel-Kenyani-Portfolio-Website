@@ -5,7 +5,20 @@ import { ArrowIcon, CV_PATH } from "./soft.jsx";
 import { trackEvent } from "../lib/analytics.js";
 import { CV_OPEN_EVENT as OPEN_EVENT } from "../lib/cv.js";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 
 /** "2025-03" → "Mar 2025"; null → "Present". */
 function formatMonth(value) {
@@ -24,7 +37,7 @@ const ROLES = [
     note: "Full-time",
     start: "2023-11",
     end: null,
-    text: "Design and build client web and mobile apps in React, React Native and TypeScript, with PHP backends, LLM workflows, Salesforce sync and automated tests.",
+    text: "Design and build client web and mobile apps in React, React Native and TypeScript, with PHP backends, LLM workflows and automated tests.",
   },
   {
     role: "Product Designer",
@@ -37,6 +50,7 @@ const ROLES = [
   {
     role: "UI/UX Designer",
     org: "Elimu Shop",
+    note: "Contract",
     start: "2025-08",
     end: "2025-11",
     text: "Redesigned a gamified maths experience with teacher, parent and admin dashboards, plus original mascots and a visual system.",
@@ -44,6 +58,7 @@ const ROLES = [
   {
     role: "Product Designer Associate",
     org: "Angaza Elimu",
+    note: "Contract",
     start: "2025-03",
     end: "2025-04",
     text: "Led the UI/UX of a literacy and numeracy game for early learners, with African visuals and characters children recognise.",
@@ -51,6 +66,7 @@ const ROLES = [
   {
     role: "UI/UX Designer",
     org: "Esoma Kids",
+    note: "Contract",
     start: "2024-08",
     end: "2024-10",
     text: "Designed a gamified learning app for low-bandwidth phones, contributing to a 25% increase in user retention.",
@@ -73,27 +89,57 @@ const PROJECTS = [
 ];
 
 const STRENGTHS = [
-  { title: "Understand", items: ["User interviews", "Usability testing", "Information architecture"] },
-  { title: "Shape", items: ["Interaction design", "Design systems and tokens", "Rapid prototyping"] },
-  { title: "Build", items: ["React and React Native", "TypeScript, Next.js and Laravel", "WCAG accessibility"] },
+  {
+    title: "Understand",
+    items: ["User interviews", "Usability testing", "Information architecture"],
+  },
+  {
+    title: "Shape",
+    items: [
+      "Interaction design",
+      "Design systems and tokens",
+      "Rapid prototyping",
+    ],
+  },
+  {
+    title: "Build",
+    items: [
+      "React and React Native",
+      "TypeScript, Next.js and Laravel",
+      "WCAG accessibility",
+    ],
+  },
 ];
 
-const TOOLS = "Figma · Miro · Jira · Maze · TypeScript · React · React Native · Next.js · Tailwind CSS · Framer Motion · Jest · Git";
+const TOOLS =
+  "Figma · Miro · Jira · Maze · TypeScript · React · React Native · Next.js · Tailwind CSS · Framer Motion · Jest · Git";
 
 const COURSES = [
-  { name: "Design Systems & Token Architecture", by: "Design System University" },
-  { name: "Data-Driven UX & AI Product Design", by: "Interaction Design Foundation" },
+  {
+    name: "Design Systems & Token Architecture",
+    by: "Design System University",
+  },
+  {
+    name: "Data-Driven UX & AI Product Design",
+    by: "Interaction Design Foundation",
+  },
   { name: "WCAG 2.2 Accessibility", by: "W3C / edX" },
 ];
 
 function trackDownload(location) {
-  trackEvent("resume_click", { file_name: "Rachel Kenyani CV.pdf", link_location: location });
+  trackEvent("resume_click", {
+    file_name: "Rachel Kenyani CV.pdf",
+    link_location: location,
+  });
 }
 
 /** A numbered section: index badge, small label and a heading whose last words sit in the hand-drawn face. */
 function Part({ index, label, title, accent, tone, children }) {
   return (
-    <section className={`resume__part resume__part--${tone}`} aria-labelledby={`resume-part-${index}`}>
+    <section
+      className={`resume__part resume__part--${tone}`}
+      aria-labelledby={`resume-part-${index}`}
+    >
       <header className="resume__head">
         <span className={`resume__num resume__num--${tone}`} aria-hidden="true">
           {String(index).padStart(2, "0")}
@@ -141,16 +187,48 @@ export default function CvModal() {
           </div>
           <div className="cv-modal__actions">
             <div className="resume__download">
-              <a className="btn btn--primary" href={CV_PATH} download="Rachel Kenyani CV.pdf" onClick={() => trackDownload("cv_modal_download")}>
-                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                  <path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+              <a
+                className="btn btn--primary"
+                href={CV_PATH}
+                download="Rachel Kenyani CV.pdf"
+                onClick={() => trackDownload("cv_modal_download")}
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  width="18"
+                  height="18"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
                 Download ATS résumé
               </a>
             </div>
-            <button type="button" className="cv-modal__close" onClick={close} aria-label="Close résumé">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <button
+              type="button"
+              className="cv-modal__close"
+              onClick={close}
+              aria-label="Close résumé"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 6l12 12M18 6L6 18"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
               </svg>
             </button>
           </div>
@@ -158,11 +236,18 @@ export default function CvModal() {
 
         <div className="resume__body">
           <p className="resume__intro">
-            Product Designer and Software Developer in Nairobi. 3+ years designing and building EdTech and SaaS products, from research and
+            Product Designer and Software Developer in Nairobi. 3+ years
+            designing and building EdTech and SaaS products, from research and
             design systems to production React and React Native.
           </p>
 
-          <Part index={1} label="Experience" title="Designing" accent="& building, end to end." tone="green">
+          <Part
+            index={1}
+            label="Experience"
+            title="Designing"
+            accent="& building, end to end."
+            tone="green"
+          >
             <ol className="resume__roles">
               {ROLES.map((item) => (
                 <li key={`${item.org}-${item.start}`}>
@@ -182,7 +267,13 @@ export default function CvModal() {
             </ol>
           </Part>
 
-          <Part index={2} label="Selected projects" title="From first research" accent="to release." tone="pink">
+          <Part
+            index={2}
+            label="Selected projects"
+            title="From first research"
+            accent="to release."
+            tone="pink"
+          >
             <ul className="resume__projects">
               {PROJECTS.map((project) => (
                 <li key={project.name}>
@@ -197,7 +288,13 @@ export default function CvModal() {
             </ul>
           </Part>
 
-          <Part index={3} label="What I bring" title="Research, craft" accent="& code." tone="sand">
+          <Part
+            index={3}
+            label="What I bring"
+            title="Research, craft"
+            accent="& code."
+            tone="sand"
+          >
             <div className="resume__strengths">
               {STRENGTHS.map((group) => (
                 <div key={group.title}>
@@ -216,7 +313,13 @@ export default function CvModal() {
             </div>
           </Part>
 
-          <Part index={4} label="Learning" title="Always learning," accent="always shipping." tone="pink">
+          <Part
+            index={4}
+            label="Learning"
+            title="Always learning,"
+            accent="always shipping."
+            tone="pink"
+          >
             <ul className="resume__courses">
               {COURSES.map((course) => (
                 <li key={course.name}>
@@ -227,7 +330,12 @@ export default function CvModal() {
             </ul>
             <div className="resume__more">
               <p>Want every role, bullet and keyword in one place?</p>
-              <a href={CV_PATH} target="_blank" rel="noreferrer" onClick={() => trackDownload("cv_modal_open")}>
+              <a
+                href={CV_PATH}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackDownload("cv_modal_open")}
+              >
                 Read the full ATS résumé <ArrowIcon />
               </a>
             </div>
