@@ -133,7 +133,7 @@ export default function Hero() {
                 </strong>{" "}
                 For 3+ years, I've designed and built web and mobile products
                 for EdTech, SaaS, sustainability, and nonprofit teams. Depending
-                on the project, I've handled UX research,interface design, and
+                on the project, I've handled UX research, UI design, and
                 production code.
               </p>
               <div className="karibu__cta">
