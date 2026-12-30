@@ -11,7 +11,7 @@ export const experience = [
     end: null,
     logo: "/media/logos/pixeledge.webp",
     points: [
-      "Work directly with clients to turn loose requirements into user flows and wireframes, then build the features myself in React, React Native and TypeScript.",
+      "Work directly with clients to turn loose requirements into user flows and wireframes, then build the features in React, React Native and TypeScript.",
       "Design for work that takes time: people can follow a long-running job as it progresses, cancel it, and see what to do next when something fails or comes back empty.",
       "Turn dense data into screens people can act on, using interactive maps, trend charts and reports they can edit.",
       "Replaced one-off interface patterns with shared form dialogs, status labels and messages, so people don't have to relearn each screen.",

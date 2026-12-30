@@ -56,7 +56,7 @@ export function IterateIcon() {
     <svg {...common}>
       <path d="M50 30a18 18 0 1 0-4 14" />
       <path d="M52 20v10H42" />
-      <path d="M24 38v-6M31 38v-11M38 38v-8" />
+      <path d="M24 33l6 6 11-12" />
     </svg>
   );
 }

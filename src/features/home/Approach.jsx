@@ -30,12 +30,12 @@ const HOW_I_WORK = [
   {
     title: "Build with engineering",
     Icon: BuildIcon,
-    text: "I weigh trade-offs early, hand over specs and working components, and can build features myself across the frontend and backend.",
+    text: "I weigh trade-offs early, hand over specs and working components, and can build features across the frontend and backend.",
   },
   {
-    title: "Measure and iterate",
+    title: "Test and iterate",
     Icon: IterateIcon,
-    text: "After launch I check usage data and feedback against the goal we set, and use it to decide what to improve next.",
+    text: "I put prototypes and working builds in front of the people who will use them, watch where they get stuck, fix it and test again.",
   },
 ];
 
@@ -53,7 +53,7 @@ export default function Approach() {
         <p>
           The same approach runs through every product I work on, whatever
           the industry: understand the problem, design the whole system,
-          build it with engineering and learn from how it is used.
+          build it with engineering, then test and improve it.
         </p>
       </Reveal>
       <div className="journey" ref={journeyRef}>
