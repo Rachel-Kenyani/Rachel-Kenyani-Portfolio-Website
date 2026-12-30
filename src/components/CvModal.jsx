@@ -69,7 +69,7 @@ const ROLES = [
     note: "Contract",
     start: "2024-08",
     end: "2024-10",
-    text: "Designed a gamified learning app for low-bandwidth phones, contributing to a 25% increase in user retention.",
+    text: "Designed mobile and web interfaces for a gamified literacy and numeracy platform, built for low-bandwidth phones.",
   },
 ];
 

@@ -30,7 +30,7 @@ A product designer who can build. She designs the whole system (multi-user flows
 - An existing Vite and React single-page app deployed on Vercel, with deep links (`/projects/...`), analytics events (`src/lib/analytics.js`), SEO metadata, a sitemap and security headers. Keep all of these.
 - Two full case studies: **ArithmeTick** (the lead project) and **Quiz Night Drama**.
 - Cut: Explainable Loan, Nafaka Agric, Etaka, MTRH and RoyalTech.
-- Experience, newest first: PixelEdge, Software Developer (Nov 2023 – present, under NDA, so describe concepts only); Recess, Product Designer (Mar – Dec 2025); Elimu Shop, UI/UX Designer (Aug – Nov 2025); Angaza Elimu, Product Designer Associate (Mar – Apr 2025); Esoma Kids, UI/UX Designer (Aug – Oct 2024; credited with a 25% increase in user retention). Each EdTech role is listed separately. The Pan African Girls Fund is removed.
+- Experience, newest first: PixelEdge, Software Developer (Nov 2023 – present, under NDA, so describe concepts only); Recess, Product Designer (Mar – Dec 2025); Elimu Shop, UI/UX Designer (Aug – Nov 2025); Angaza Elimu, Product Designer Associate (Mar – Apr 2025); Esoma Kids, UI/UX Designer (Aug – Oct 2024). Each EdTech role is listed separately. The Pan African Girls Fund is removed.
 - Contact: rachelkenyani@gmail.com, LinkedIn, Behance, Upwork, and the CV PDF at `public/Rachel Kenyani CV.pdf`.
 
 ## Brand Commitments

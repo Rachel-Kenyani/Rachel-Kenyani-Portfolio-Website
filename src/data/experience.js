@@ -69,9 +69,10 @@ export const experience = [
     end: "2024-10",
     logo: "/media/logos/esoma-kids.webp",
     points: [
-      "Designed a gamified literacy and numeracy app for low-bandwidth phones, contributing to a 25% increase in user retention.",
-      "Created diagnostic flows, quizzes and personalised learning paths that support skill progression.",
-      "Worked with product stakeholders to design more than 10 core features aligned with educational goals.",
+      "Designed mobile and web interfaces for Esoma Kids, a gamified literacy and numeracy platform, with separate experiences for children, parents and teachers.",
+      "Designed for low-bandwidth phones, so slow connections were a constraint from the start.",
+      "Created quizzes and personalised learning paths that help each child build on what they already know.",
+      "Took features from early mockups through prototypes to high-fidelity designs, working with the product team to meet its learning goals.",
     ],
   },
 ];
