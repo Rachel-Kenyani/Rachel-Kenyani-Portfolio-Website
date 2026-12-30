@@ -10,8 +10,18 @@ const MotionDiv = motion.div;
 const mood = (file) => `/media/mood/${file}`;
 
 const MATS = [
-  { src: mood("kiondo-basket.webp"), ratio: "435 / 438", side: "left", drift: -90 },
-  { src: mood("mat-orange.webp"), ratio: "600 / 618", side: "right", drift: 90 },
+  {
+    src: mood("kiondo-basket.webp"),
+    ratio: "435 / 438",
+    side: "left",
+    drift: -90,
+  },
+  {
+    src: mood("mat-orange.webp"),
+    ratio: "600 / 618",
+    side: "right",
+    drift: 90,
+  },
 ];
 
 /** A woven mat in a hero corner: slow ambient spin and scroll parallax. */
@@ -41,7 +51,10 @@ function Mat({ mat, progress, reduce, settled }) {
         {/* A background, not an <img>, so Safari Reader leaves the decoration out. */}
         <span
           className={`mat__img mat__img--${mat.side}`}
-          style={{ backgroundImage: `url("${mat.src}")`, aspectRatio: mat.ratio }}
+          style={{
+            backgroundImage: `url("${mat.src}")`,
+            aspectRatio: mat.ratio,
+          }}
         />
       </MotionDiv>
     </MotionDiv>
@@ -64,7 +77,9 @@ export default function Hero() {
 
   return (
     <header id="top" className="karibu" ref={heroRef} data-scene="hero">
-      <h1 className="visually-hidden">Rachel Kenyani, Product Designer and Software Developer</h1>
+      <h1 className="visually-hidden">
+        Rachel Kenyani, Product Designer and Software Developer
+      </h1>
       <MotionDiv className="karibu__stage" style={{ opacity: stageOpacity }}>
         {MATS.map((mat) => (
           <Mat
@@ -95,7 +110,9 @@ export default function Hero() {
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             >
               <Headline still={reduce || showIntro} />
-              <p className="karibu__sub">Karibu Sana — welcome to my portfolio.</p>
+              <p className="karibu__sub">
+                Karibu Sana — welcome to my portfolio.
+              </p>
             </MotionDiv>
           </MotionDiv>
           <MotionDiv
@@ -111,12 +128,13 @@ export default function Hero() {
             <div className="karibu__words karibu__words--intro">
               <p className="karibu__intro">
                 <strong>
-                  I'm Rachel Kenyani, a Product Designer and Software
-                  Developer from Nairobi.
+                  I'm Rachel Kenyani, a Product Designer and Software Developer
+                  from Nairobi.
                 </strong>{" "}
-                For 3+ years I've designed and built web and mobile products
-                for EdTech, SaaS, sustainability and nonprofit teams, carrying
-                each one from first research to production.
+                For 3+ years, I've designed and built web and mobile products
+                for EdTech, SaaS, sustainability, and nonprofit teams. Depending
+                on what a team needs, I've handled work ranging from UX research
+                and interface design to design systems and production code.
               </p>
               <div className="karibu__cta">
                 <button
