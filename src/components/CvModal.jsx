@@ -53,7 +53,7 @@ const ROLES = [
     note: "Contract",
     start: "2025-08",
     end: "2025-11",
-    text: "Redesigned a gamified maths experience with teacher, parent and admin dashboards, plus original mascots and a visual system.",
+    text: "Redesigned the interface of a maths game for early learners, led design of the marketing website and refreshed the visual identity.",
   },
   {
     role: "Product Designer Associate",

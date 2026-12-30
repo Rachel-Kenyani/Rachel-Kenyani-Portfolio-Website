@@ -21,14 +21,15 @@ export const experience = [
   {
     company: "Elimu Shop",
     role: "UI/UX Designer",
+    type: "Contract",
     start: "2025-08",
     end: "2025-11",
     logo: "/media/logos/elimu-shop.webp",
     points: [
-      "Redesigned a gamified maths learning experience, making it easier for early learners through visual-first interactions.",
-      "Designed teacher and parent dashboards that track progress without daily micromanagement.",
-      "Created original mascots and a visual system to keep learners motivated.",
-      "Designed an admin dashboard that brings engagement data from the student, teacher and parent platforms into one place.",
+      "Redesigned the interface of Equation Explorer, a maths game for early learners, so children can play with less reading and clearer visual cues.",
+      "Led design across the product, from the responsive marketing website to tools for the adults who support each child's learning.",
+      "Refreshed the visual identity and created original characters that reflect the children who play.",
+      "Worked closely with the founder, CTO and game developers, handing over designs ready to build.",
     ],
   },
   {
@@ -48,6 +49,7 @@ export const experience = [
   {
     company: "Angaza Elimu",
     role: "Product Designer Associate",
+    type: "Contract",
     start: "2025-03",
     end: "2025-04",
     logo: "/media/logos/angaza-elimu.webp",
@@ -61,6 +63,7 @@ export const experience = [
   {
     company: "Esoma Kids",
     role: "UI/UX Designer",
+    type: "Contract",
     start: "2024-08",
     end: "2024-10",
     logo: "/media/logos/esoma-kids.webp",
