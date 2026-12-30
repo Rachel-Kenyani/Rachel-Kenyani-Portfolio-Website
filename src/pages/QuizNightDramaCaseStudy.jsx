@@ -24,8 +24,16 @@ const study = {
         src={m("screen-question-timer.webp")}
         alt="The venue screen showing a question, four answers and a countdown"
       />
-      <img className="case-top__host" src={m("host-nights.webp")} alt="The host's list of quiz nights" />
-      <Phone eager src={m("phone-question.webp")} alt="A team's phone showing the same question" />
+      <img
+        className="case-top__host"
+        src={m("host-nights.webp")}
+        alt="The host's list of quiz nights"
+      />
+      <Phone
+        eager
+        src={m("phone-question.webp")}
+        alt="A team's phone showing the same question"
+      />
     </>
   ),
   facts: [
@@ -143,8 +151,8 @@ const study = {
     },
     {
       src: m("phone-round-marked.webp"),
-      alt: "A poll shown while the host marks a round",
-      caption: "While the host marks a round, teams answer a quick poll.",
+      alt: "A check-in question shown while the host marks a round",
+      caption: "While the host marks a round, teams answer a quick check-in.",
     },
   ],
   problem: (
@@ -214,7 +222,7 @@ const study = {
               "They sit in old files. I'd love to reuse the good ones, but I can't remember which venue has already heard what.",
           },
           {
-            q: "Where did the tools you've used fall short?",
+            q: "What have you used to run a quiz night, and how did it go?",
             heard:
               "quiz.com was quick to start, but the data wasn't mine and I couldn't rebuild a night from past questions. I'd also like to offer this to other hosts.",
           },
@@ -286,11 +294,11 @@ const study = {
       },
       {
         title: "Wait for the marks",
-        short: "A quick poll while the host marks.",
+        short: "A quick check-in while the host marks.",
         screen: m("phone-round-marked.webp"),
-        alt: "A poll shown while the host marks a round",
+        alt: "A check-in question shown while the host marks a round",
         detail:
-          "While Diya marks the round, teams answer a quick poll. If Kevo disagrees with a mark, he flags it with a note for her to settle.",
+          "While Diya marks the round, teams answer a quick check-in about how it went. If Kevo disagrees with a mark, he flags it with a note for her to settle.",
       },
       {
         title: "See the final scores",
