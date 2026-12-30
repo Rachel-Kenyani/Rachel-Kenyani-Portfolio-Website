@@ -34,16 +34,16 @@ export const experience = [
   },
   {
     company: "Recess",
-    role: "Product Designer",
+    role: "UI/UX Designer",
     type: "Contract",
     start: "2025-03",
     end: "2025-12",
     logo: "/media/logos/recess.webp",
     points: [
-      "Designed student learning features and admin workflows for assessments, communication and performance tracking.",
-      "Led the UX of a research and analytics dashboard with regional and school-level insights.",
-      "Built flows for multi-curriculum support, leaderboards and content consumption tracking.",
-      "Kept design tokens in line with the frontend code and worked closely with engineering on accessibility and consistency.",
+      "Led the design of responsive web interfaces that connect students, teachers, parents and school administrators in one learning platform.",
+      "Turned data-heavy requirements into clear dashboards, working with company leadership and developers from user flows to handoff.",
+      "Defined the product's visual identity, including brand guidelines, illustration and interface copy.",
+      "Checked the built frontend against the Figma designs and design tokens, and worked with engineers to fix differences.",
     ],
   },
   {
@@ -54,10 +54,11 @@ export const experience = [
     end: "2025-04",
     logo: "/media/logos/angaza-elimu.webp",
     points: [
-      "Led the UI/UX of a personalised literacy and numeracy game for early learners.",
-      "Brought African cultural elements into the visuals, characters and backgrounds so children could see themselves in it.",
-      "Applied gamification, such as rewards, progress tracking and playful feedback, to keep learners going.",
-      "Ran usability reviews to make navigation and gameplay intuitive for children.",
+      "Redesigned the interface of Kalamu, a literacy and numeracy platform used in Kenyan public primary schools, to suit its youngest learners.",
+      "Brought African cultural elements into the characters, illustrations and backgrounds, within the existing brand guidelines.",
+      "Added rewards, progress tracking and visual feedback that support the learning activity.",
+      "Delivered high-fidelity designs, interactive prototypes and illustration files, refined through informal usability reviews.",
+      "Worked with a senior designer, taking on their feedback and improving the designs with each round.",
     ],
   },
   {

@@ -40,12 +40,12 @@ const ROLES = [
     text: "Design and build client web and mobile apps in React, React Native and TypeScript, with PHP backends, LLM workflows and automated tests.",
   },
   {
-    role: "Product Designer",
+    role: "UI/UX Designer",
     org: "Recess",
     note: "Contract",
     start: "2025-03",
     end: "2025-12",
-    text: "Designed student learning features, multi-curriculum admin workflows and an analytics dashboard, keeping design tokens in step with the code.",
+    text: "Designed student learning features, admin workflows and an analytics dashboard, keeping design tokens in step with the code.",
   },
   {
     role: "UI/UX Designer",
@@ -61,7 +61,7 @@ const ROLES = [
     note: "Contract",
     start: "2025-03",
     end: "2025-04",
-    text: "Led the UI/UX of a literacy and numeracy game for early learners, with African visuals and characters children recognise.",
+    text: "Redesigned the interface of Kalamu, a literacy and numeracy platform for primary schools, with African visuals and characters children recognise.",
   },
   {
     role: "UI/UX Designer",
