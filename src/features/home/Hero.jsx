@@ -78,7 +78,7 @@ export default function Hero() {
   return (
     <header id="top" className="karibu" ref={heroRef} data-scene="hero">
       <h1 className="visually-hidden">
-        Rachel Kenyani, Product Designer and Software Developer
+        Rachel Kenyani, Product Designer with a strong front-end background
       </h1>
       <MotionDiv className="karibu__stage" style={{ opacity: stageOpacity }}>
         {MATS.map((mat) => (
@@ -128,8 +128,8 @@ export default function Hero() {
             <div className="karibu__words karibu__words--intro">
               <p className="karibu__intro">
                 <strong>
-                  I'm Rachel Kenyani, a Product Designer and Software Developer
-                  from Nairobi.
+                  I'm Rachel Kenyani, a Product Designer from Nairobi with a
+                  strong front-end background.
                 </strong>{" "}
                 For 3+ years, I've designed and built web and mobile products
                 for EdTech, SaaS, sustainability, and nonprofit teams. Depending

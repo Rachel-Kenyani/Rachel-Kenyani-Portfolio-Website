@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-The personal portfolio of Rachel Kenyani, a Design Engineer based in Nairobi, Kenya. It exists to get her interviews. Success is a reader leaving with this belief: Rachel designs robust systems and builds interfaces that are intuitive and her own.
+The personal portfolio of Rachel Kenyani, a Product Designer with a strong front-end background, based in Nairobi, Kenya. It exists to get her interviews. Success is a reader leaving with this belief: Rachel designs robust systems and builds interfaces that are intuitive and her own.
 
 ## Positioning
 

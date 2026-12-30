@@ -236,9 +236,9 @@ export default function CvModal() {
 
         <div className="resume__body">
           <p className="resume__intro">
-            Product Designer and Software Developer in Nairobi. 3+ years
-            designing and building EdTech and SaaS products, from research and
-            design systems to production React and React Native.
+            Product Designer in Nairobi with a strong front-end background. 3+
+            years designing EdTech and SaaS products, from research and design
+            systems to production React and React Native.
           </p>
 
           <Part

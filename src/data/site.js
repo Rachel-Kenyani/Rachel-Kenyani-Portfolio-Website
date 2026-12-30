@@ -1,5 +1,5 @@
 export const SITE = "https://rachelkenyani.com";
-export const HOME_TITLE = "Rachel Kenyani | Product Designer & Software Developer";
+export const HOME_TITLE = "Rachel Kenyani | Product Designer, Design Systems & Frontend";
 export const pageTitle = (page) => `${page} | Rachel Kenyani, Product Designer`;
 
 export const notFound = {

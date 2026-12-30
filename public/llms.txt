@@ -1,6 +1,6 @@
 # Rachel Kenyani, Product Designer
 
-> Rachel Kenyani is a Product Designer and Software Developer based in Nairobi, Kenya, designing and building EdTech and SaaS systems, bridging Figma, UX and code. She designs products end to end (research, UX, UI, design systems, prototyping and accessibility) and builds them herself in React, React Native and TypeScript. Open to product design roles, remote or in Nairobi.
+> Rachel Kenyani is a Product Designer based in Nairobi, Kenya, with a strong front-end background, designing EdTech and SaaS products and bridging Figma, UX and code. She designs products end to end (research, UX, UI, design systems, prototyping and accessibility) and builds them herself in React, React Native and TypeScript. Open to product design roles, remote or in Nairobi.
 
 ## Case studies
 
