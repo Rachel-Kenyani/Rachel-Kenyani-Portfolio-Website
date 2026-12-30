@@ -48,7 +48,7 @@ export const PROJECTS = [
     // video: "/media/quiz-night-drama/reel.mp4",
     figures: [
       ["3", "connected apps in one live system"],
-      ["7 weeks", "to design and build"],
+      ["0", "accounts or downloads needed to play"],
     ],
     screens: [
       {
