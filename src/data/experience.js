@@ -5,7 +5,7 @@
 export const experience = [
   {
     company: "PixelEdge",
-    role: "Software Developer",
+    role: "Software Developer & Product Designer",
     type: "Full-time",
     start: "2023-11",
     end: null,

@@ -8,7 +8,7 @@ export const caseStudies = [
     lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. It uses no camera, and once installed the games play without a connection on low-cost phones.",
     facts: [
       ["Role", "Sole designer and mobile developer"],
-      ["Timeline", "Sep 2026 – present"],
+      ["Timeline", "Sep 2026 – Dec 2026"],
       ["Built with", "Figma, React Native, Expo"],
       ["Status", "In closed testing on Google Play"],
     ],

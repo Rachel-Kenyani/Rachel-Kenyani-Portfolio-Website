@@ -32,7 +32,7 @@ function formatMonth(value) {
 /** Roles, newest first, each in one line. The ATS PDF carries the full detail. */
 const ROLES = [
   {
-    role: "Software Developer",
+    role: "Software Developer & Product Designer",
     org: "PixelEdge",
     note: "Full-time",
     start: "2023-11",

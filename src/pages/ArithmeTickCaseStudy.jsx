@@ -27,7 +27,7 @@ const study = {
   heroLink: { label: "Visit the live site", href: "https://arithmetick.rachelkenyani.com/" },
   facts: [
     ["Role", "Sole designer and mobile developer"],
-    ["Timeline", "Sep 2026 – present"],
+    ["Timeline", "Sep 2026 – Dec 2026"],
     ["Built with", "Figma, React Native, Expo"],
     ["Status", "14-day closed test, 12 testers"],
   ],
