@@ -76,7 +76,7 @@ const study = {
       tags: [
         { icon: "phone", label: "Low-cost phones" },
         { icon: "wifiOff", label: "Often offline" },
-        { icon: "book", label: "Follows the CBC curriculum" },
+        { icon: "book", label: "Follows the Kenyan CBC curriculum" },
         { icon: "lock", label: "Each child's data stays private" },
       ],
     },
