@@ -27,7 +27,7 @@ export const experience = [
     logo: "/media/logos/elimu-shop.webp",
     points: [
       "Redesigned the interface of Equation Explorer, a maths game for early learners, so children can play with less reading and clearer visual cues.",
-      "Led the design of the responsive marketing website.",
+      "Led design across the product, from the responsive marketing website to tools for the adults who support each child's learning.",
       "Refreshed the visual identity and created original characters that reflect the children who play.",
       "Worked closely with the founder, CTO and game developers, handing over designs ready to build.",
     ],
