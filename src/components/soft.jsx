@@ -6,6 +6,7 @@ const MotionPath = motion.path;
 
 export const EMAIL = "rachelkenyani@gmail.com";
 export const CV_PATH = "/Rachel Kenyani CV.pdf";
+export const CV_DOWNLOAD_PATH = `${CV_PATH}?download=1`;
 
 /** Fades and lifts its children once as they scroll into view. */
 export function Reveal({ children, delay = 0, className, as = "div" }) {

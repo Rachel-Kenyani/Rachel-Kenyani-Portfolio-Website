@@ -2,6 +2,11 @@
   "redirects": [{ "source": "/cv", "destination": "/", "permanent": false }],
   "headers": [
     {
+      "source": "/(.*)\\.pdf",
+      "has": [{ "type": "query", "key": "download", "value": "1" }],
+      "headers": [{ "key": "Content-Disposition", "value": "attachment; filename=\"Rachel Kenyani CV.pdf\"" }]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
-import { ArrowIcon, CV_PATH } from "./soft.jsx";
+import { ArrowIcon, CV_DOWNLOAD_PATH, CV_PATH } from "./soft.jsx";
 import { trackEvent } from "../lib/analytics.js";
 import { CV_OPEN_EVENT as OPEN_EVENT } from "../lib/cv.js";
 
@@ -189,7 +189,7 @@ export default function CvModal() {
             <div className="resume__download">
               <a
                 className="btn btn--primary"
-                href={CV_PATH}
+                href={CV_DOWNLOAD_PATH}
                 download="Rachel Kenyani CV.pdf"
                 onClick={() => trackDownload("cv_modal_download")}
               >
