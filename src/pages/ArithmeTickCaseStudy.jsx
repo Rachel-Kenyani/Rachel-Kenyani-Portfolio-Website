@@ -12,7 +12,7 @@ const study = {
   tagline: "Maths that starts on the",
   accent: "table",
   status: "In closed testing on Google Play",
-  lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. It uses no camera, and once installed the games play without a connection on low-cost phones.",
+  lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. Once installed the games play without a connection on low-cost phones.",
   heroArt: (
     <>
       <Phone
@@ -223,7 +223,7 @@ const study = {
               "Fingers first, but they run out after ten. Bottle tops and sweets are better because I can move them around.",
           },
           {
-            q: 'Tell me about the last time you got something wrong in a game. What happened next?',
+            q: "Tell me about the last time you got something wrong in a game. What happened next?",
             heard:
               "Bad, like I'm stupid. I just want to stop playing or close the game.",
           },

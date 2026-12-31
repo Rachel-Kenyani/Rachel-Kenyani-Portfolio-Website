@@ -5,16 +5,14 @@ export const caseStudies = [
     name: "ArithmeTick",
     description:
       "How Rachel Kenyani designed and built ArithmeTick, a maths app for Kenyan children aged 6 to 10 whose games play offline on low-cost phones.",
-    lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. It uses no camera, and once installed the games play without a connection on low-cost phones.",
+    lede: "A maths app for Kenyan children aged 6 to 10. Children count real bottle caps and fingers with a grown-up, and the app checks what they understood. Once installed the games play without a connection on low-cost phones.",
     facts: [
       ["Role", "Sole designer and mobile developer"],
       ["Timeline", "Sep 2026 – Dec 2026"],
       ["Built with", "Figma, React Native, Expo"],
       ["Status", "In closed testing on Google Play"],
     ],
-    links: [
-      ["Visit the live site", "https://arithmetick.rachelkenyani.com/"],
-    ],
+    links: [["Visit the live site", "https://arithmetick.rachelkenyani.com/"]],
   },
   {
     slug: "quiz-night-drama",
