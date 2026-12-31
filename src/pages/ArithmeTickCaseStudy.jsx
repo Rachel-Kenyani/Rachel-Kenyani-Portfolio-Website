@@ -107,7 +107,7 @@ const study = {
     {
       icon: "phone",
       title: "The constraints",
-      lead: "The families I designed for have low-cost phones that are often offline.",
+      lead: "What the design had to work with",
       tags: [
         { icon: "phone", label: "Low-cost phones" },
         { icon: "wifiOff", label: "Often offline" },
