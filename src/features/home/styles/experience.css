@@ -233,7 +233,6 @@
   width: 52px; height: 52px;
   left: -64px;
   top: clamp(12px, 1.8vw, 24px);
-  background: url("/art/cowries.webp") center / contain no-repeat;
   box-shadow: none;
   -webkit-mask: none; mask: none;
   mix-blend-mode: multiply;
@@ -243,9 +242,6 @@
 }
 .job::before {
   width: 60px; height: 60px; left: -68px;
-  background:
-    url("/art/cowries.webp") center / 100% no-repeat,
-    radial-gradient(circle, var(--page) 0 62%, transparent 63%);
   mix-blend-mode: normal;
 }
 
@@ -268,11 +264,6 @@
 }
 
 /* Leather thong in place of the sisal cord; cowries shown whole */
-.job::before {
-  background:
-    url("/art/cowries.webp") center / contain no-repeat,
-    radial-gradient(circle, var(--page) 0 46%, transparent 47%);
-}
 .jobs::before {
   width: 7px;
   border-radius: 4px;
